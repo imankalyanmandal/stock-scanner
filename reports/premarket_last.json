@@ -1,0 +1,141 @@
+{
+  "at": "2026-12-01T19:19:28",
+  "session": "2026-12-01",
+  "checked": [
+    {
+      "symbol": "GLAND",
+      "verdict": "neutral",
+      "method": "gemini",
+      "headline": "Stock markets witness selling across sectors, fail to sustain initial gains - The Statesman",
+      "reason": "General market news, not specific to Gland Pharma or its fundamentals.",
+      "keyword_alert": false,
+      "items": 1
+    },
+    {
+      "symbol": "MANKIND",
+      "verdict": "positive",
+      "method": "gemini",
+      "headline": "Coca-Cola Partners Mankind Pharma To Enter Men's Wellness Drinks Market - BW Businessworld",
+      "reason": "Partnership with Coca-Cola for men's wellness drinks market indicates new growth avenues and brand expansion.",
+      "keyword_alert": false,
+      "items": 2
+    }
+  ],
+  "global": {
+    "risk": "elevated",
+    "summary": "Higher US yields, oil price volatility and rupee pressure create headwinds but no immediate shock to Indian equities.",
+    "sector_impacts": [
+      {
+        "sector": "Oil Gas & Consumable Fuels",
+        "direction": "positive",
+        "reason": "Oil price jump lifts earnings"
+      },
+      {
+        "sector": "Information Technology",
+        "direction": "positive",
+        "reason": "Weaker rupee boosts export competitiveness"
+      },
+      {
+        "sector": "Automobile and Auto Components",
+        "direction": "negative",
+        "reason": "Higher oil costs curb demand"
+      },
+      {
+        "sector": "Financial Services",
+        "direction": "negative",
+        "reason": "Rising yields may trigger FII outflows"
+      },
+      {
+        "sector": "Fast Moving Consumer Goods",
+        "direction": "negative",
+        "reason": "Input cost inflation from oil rise"
+      }
+    ],
+    "method": "groq",
+    "llm_risk": "elevated",
+    "rule_risk": "elevated",
+    "rule_reasons": [
+      "12 shock headlines"
+    ],
+    "moves": {
+      "sp500": {
+        "close": 7406.73,
+        "chg1_pct": 0.84,
+        "chg5_pct": 2.34,
+        "chg1_abs": 62.0,
+        "date": "2026-12-01"
+      },
+      "nasdaq": {
+        "close": 24789.193,
+        "chg1_pct": 1.27,
+        "chg5_pct": 2.9,
+        "chg1_abs": 309.982,
+        "date": "2026-12-01"
+      },
+      "brent": {
+        "close": 92.07,
+        "chg1_pct": -3.75,
+        "chg5_pct": 3.02,
+        "chg1_abs": -3.59,
+        "date": "2026-12-01"
+      },
+      "usdinr": {
+        "close": 92.49,
+        "chg1_pct": -0.54,
+        "chg5_pct": -0.46,
+        "chg1_abs": -0.498,
+        "date": "2026-12-01"
+      },
+      "us10y": {
+        "close": 5.052,
+        "chg1_pct": 2.62,
+        "chg5_pct": 2.72,
+        "chg1_abs": 0.129,
+        "date": "2026-12-01"
+      },
+      "dxy": {
+        "close": 104.705,
+        "chg1_pct": 0.3,
+        "chg5_pct": 0.37,
+        "chg1_abs": 0.315,
+        "date": "2026-12-01"
+      },
+      "nikkei": {
+        "close": 60070.75,
+        "chg1_pct": 2.32,
+        "chg5_pct": 6.44,
+        "chg1_abs": 1359.641,
+        "date": "2026-11-30"
+      },
+      "hangseng": {
+        "close": 22902.43,
+        "chg1_pct": 0.92,
+        "chg5_pct": 2.32,
+        "chg1_abs": 207.66,
+        "date": "2026-11-30"
+      }
+    },
+    "headline_count": 40,
+    "query_status": {
+      "Federal Reserve interest rates": 51,
+      "Wall Street stocks": 42,
+      "crude oil prices": 100,
+      "US tariffs India": 78,
+      "war geopolitical tensions": 33,
+      "FII outflows India": 8,
+      "rupee dollar": 100,
+      "China economy": 56,
+      "global recession": 46
+    },
+    "top_headlines": [
+      "BofA sees similar GDP growth to 2026 with AI capex as downside risk - Seeking Alpha",
+      "US takes the most UAE crude in over 17 years post-OPEC exit - Quantum Commodity Intelligence",
+      "Trump says tariffs making US rich, claims over $22 trillion in manufacturing investments - Dailyhunt",
+      "Trump claims over $22 trillion investments for manufacturing in US; says tariffs are 'making America rich' - The New Indian Express",
+      "Strategy Had a Negative November, but Michael Saylor's Holding His Bitcoin: Where's the Floor for MSTR Stock? - 24/7 Wall St."
+    ]
+  },
+  "telegram": {
+    "sendMessage": "ok"
+  }
+}
