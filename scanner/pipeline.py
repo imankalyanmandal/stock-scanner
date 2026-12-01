@@ -7,6 +7,7 @@ import pandas as pd
 
 from . import journal as J
 from . import report
+from . import tracker as T
 from .data import download_prices, fetch_delivery
 from .enrich import upcoming_events
 from .news import bse_code_map, check_stock
@@ -75,6 +76,20 @@ def _vix_at(vix, ts):
     return float(v.iloc[-1]) if len(v) else None
 
 
+def tracker_prices(trades: list[dict], feats: dict) -> dict:
+    """Daily bars for every active tracked stock; downloads any that fell out of the universe."""
+    want = {r["symbol"] for r in trades if r["status"] in T.ACTIVE}
+    out = {s: feats[s] for s in want if s in feats}
+    missing = sorted(want - set(out))
+    if missing:
+        try:
+            raw = download_prices(missing, period="6mo")
+            out.update({s: df.rename(columns=str.lower) for s, df in raw.items()})
+        except Exception as e:  # noqa: BLE001 - tracking must never break the scan
+            log.warning("tracker: price download failed for %s: %s", missing, e)
+    return out
+
+
 def exit_plan_text(p: dict, cfg: dict) -> str:
     ex = cfg["exits"]
     return (f"Buy-stop {p['trigger']:.2f} (skip if it opens above {p['max_entry']:.2f}). "
@@ -105,6 +120,12 @@ def run(cfg: dict, with_news: bool = True, limit: int | None = None, force: bool
     # journal: replay open trades with the new prices before adding today's picks
     jdf = J.update(J.load(jcfg["path"]), feats, cfg)
     duplicate = (not force) and J.last_session(jcfg["state_path"]) == session
+
+    # trade tracker: move every tracked BUY forward with the new prices (target / stoploss)
+    tcfg = T.settings(cfg)
+    trades = T.load(tcfg["path"]) if tcfg["enabled"] else None
+    if trades:
+        T.update(trades, tracker_prices(trades, feats), cfg, cutoff=expected)
     stale = pd.Timestamp(session).date() < expected
 
     regime = regime_at(_bench_at(benchmarks, last_ts),
@@ -274,6 +295,10 @@ def run(cfg: dict, with_news: bool = True, limit: int | None = None, force: bool
         if not blocked:   # log vetoed trades too, to measure whether the veto saves money
             jdf = J.add_picks(jdf, vetoed, session, regime, vetoed=True)
     J.save(jdf, jcfg["path"])
+    if trades is not None:
+        if not duplicate:
+            trades = T.add_picks(trades, picks, session)
+        T.save(trades, cfg)
     J.mark_session(jcfg["state_path"], session)
 
     if stale:
@@ -291,7 +316,9 @@ def run(cfg: dict, with_news: bool = True, limit: int | None = None, force: bool
                                "reason": p["news"].get("reason"),
                                "headline": p["news"].get("key_headline"),
                                "method": p["news"].get("method")} for p in vetoed],
-              "journal": J.summary(jdf)}
+              "journal": J.summary(jdf),
+              "tracker": {"summary": T.summary(trades), "lines": T.summary_lines(trades)}
+              if trades is not None else None}
     report.write(result, out_cfg["dir"])
     log.info("Done: %d picks, %d passed gates, %d rejected", len(picks), len(passed), len(rejected))
     return result

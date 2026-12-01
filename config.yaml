@@ -260,7 +260,17 @@ notify:
     max_picks: 5
     send_report_file: true
 
+# Trade tracker: every Telegram pick is logged as a BUY in reports/trades.{csv,json,html} and
+# followed daily until it hits the target or the stoploss (then a Telegram alert is sent).
+tracker:
+  enabled: true
+  target_pct: 15              # exit in profit at entry + 15%
+  stoploss_pct: 5             # exit at entry - 5%
+  wait_sessions: 5            # buy-stop not triggered in this many sessions -> cancelled
+  path: reports/trades        # writes trades.csv, trades.json and trades.html
+
 output:
+  delete_daily_reports: true  # delete reports/scan_<date>.* after the scan goes out on Telegram
   dir: reports
   log_dir: logs
   data_dir: data

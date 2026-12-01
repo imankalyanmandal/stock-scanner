@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swing trades tracker</title>
+<style>
+:root{--bg:#f6f7f9;--panel:#fff;--ink:#1b1f24;--mute:#6b7280;--line:#e5e7eb;--up:#0f8a4b;--down:#c2352b;
+--wait:#b7791f;--open:#2563eb;--chip:#f1f3f6}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1115;--panel:#171a21;--ink:#e7e9ee;--mute:#9aa1ad;--line:#262b35;
+--up:#34c47c;--down:#f0675c;--wait:#e0a943;--open:#6b9cff;--chip:#20242d}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:22px;margin:0 0 4px}.sub{color:var(--mute);margin-bottom:22px}
+.rules{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 22px}
+.rules span{background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:12.5px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:28px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.lbl{color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.val{font-size:24px;font-weight:650;margin-top:4px;font-variant-numeric:tabular-nums}
+h2{font-size:16px;margin:28px 0 10px}
+.tbl{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:640px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:12px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.03em;background:var(--chip)}
+tr:last-child td{border-bottom:none}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.up{color:var(--up)}.down{color:var(--down)}
+.sym{font-weight:650}.co{color:var(--mute);font-size:12px}
+.empty{color:var(--mute);text-align:center;padding:22px}
+.pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.pill.win{background:color-mix(in srgb,var(--up) 15%,transparent);color:var(--up)}
+.pill.loss{background:color-mix(in srgb,var(--down) 15%,transparent);color:var(--down)}
+.pill.wait{background:color-mix(in srgb,var(--wait) 15%,transparent);color:var(--wait)}
+.pill.open{background:color-mix(in srgb,var(--open) 15%,transparent);color:var(--open)}
+.pill.muted{background:var(--chip);color:var(--mute)}
+.prog{min-width:150px}
+.bar{position:relative;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--down),var(--line) 35%,var(--line) 65%,var(--up))}
+.bar .dot{position:absolute;top:50%;width:12px;height:12px;border-radius:50%;background:var(--ink);
+border:2px solid var(--panel);transform:translate(-50%,-50%)}
+.bar .entry{position:absolute;top:-3px;width:2px;height:12px;background:var(--mute)}
+.barlbl{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:4px}
+.foot{color:var(--mute);font-size:12px;margin-top:26px}
+</style></head><body><div class="wrap">
+<h1>Swing trades tracker</h1>
+<div class="sub">Every stock recommended on Telegram, tracked from buy to exit · updated 01 Dec 2026, 23:55</div>
+<div class="rules"><span>Action: BUY on buy-stop trigger</span><span>Target +15%</span>
+<span>Stoploss −5%</span><span>Cancel if not bought in 5 sessions</span></div>
+<div class="cards"><div class="card"><div class="lbl">Open trades</div><div class="val ">3</div></div><div class="card"><div class="lbl">Waiting to buy</div><div class="val ">0</div></div><div class="card"><div class="lbl">Closed</div><div class="val ">0</div></div><div class="card"><div class="lbl">Win rate</div><div class="val ">–</div></div><div class="card"><div class="lbl">Total P&amp;L (sum)</div><div class="val ">–</div></div><div class="card"><div class="lbl">Avg per trade</div><div class="val ">–</div></div></div>
+<h2>Open trades</h2>
+<div class="tbl"><table><thead><tr><th>Stock</th><th>Bought on</th><th class="num">Entry</th><th class="num">Last close</th>
+<th class="num">Change</th><th class="num">Target</th><th class="num">Stoploss</th><th>Stoploss → target</th><th class="num">Sessions</th></tr></thead>
+<tbody><tr><td><div class="sym">GLAND</div><div class="co">Gland Pharma Ltd.</div></td><td>2026-12-01</td><td class='num'>3,500.10</td><td class='num'>3,506.80</td><td class="num up">+0.19%</td><td class='num'>4,025.11</td><td class='num'>3,325.09</td><td class='prog'><div class="bar"><div class="entry" style="left:25.0%"></div><div class="dot" style="left:26.0%"></div></div><div class="barlbl"><span>SL 3,325.09</span><span>T 4,025.11</span></div></td><td class='num'>0</td></tr><tr><td><div class="sym">FEDERALBNK</div><div class="co">Federal Bank Ltd.</div></td><td>2026-12-01</td><td class='num'>378.00</td><td class='num'>–</td><td>–</td><td class='num'>434.70</td><td class='num'>359.10</td><td class='prog'></td><td class='num'>0</td></tr><tr><td><div class="sym">MANKIND</div><div class="co">Mankind Pharma Ltd.</div></td><td>2026-12-01</td><td class='num'>2,746.30</td><td class='num'>2,748.90</td><td class="num up">+0.09%</td><td class='num'>3,158.24</td><td class='num'>2,608.99</td><td class='prog'><div class="bar"><div class="entry" style="left:25.0%"></div><div class="dot" style="left:25.5%"></div></div><div class="barlbl"><span>SL 2,608.99</span><span>T 3,158.24</span></div></td><td class='num'>0</td></tr></tbody></table></div>
+<h2>Waiting to buy</h2>
+<div class="tbl"><table><thead><tr><th>Stock</th><th>Recommended</th><th class="num">Buy above</th><th class="num">Skip if opens above</th>
+<th class="num">Last close</th><th class="num">Sessions waited</th></tr></thead><tbody><tr><td colspan="6" class="empty">Nothing waiting</td></tr></tbody></table></div>
+<h2>Closed &amp; cancelled</h2>
+<div class="tbl"><table><thead><tr><th>Stock</th><th>Result</th><th>Recommended</th><th>Bought</th><th class="num">Entry</th>
+<th>Exited</th><th class="num">Exit</th><th class="num">P&amp;L</th><th class="num">Sessions</th></tr></thead><tbody><tr><td colspan="9" class="empty">No closed trades yet</td></tr></tbody></table></div>
+<div class="foot">Prices are daily (open/high/low/close). If a stock opens beyond the target or stoploss the exit is at the open;
+if one day touches both, the stoploss is counted first. Total P&amp;L is the simple sum of each closed trade's %.</div>
+</div></body></html>
