@@ -1,1 +1,4 @@
 session,symbol,company,industry,setup,score,regime,size_mult,trigger,max_entry,stop,t1,risk_per_share,qty,status,fill_date,fill_price,exit_date,exit_price,exit_reason,r_multiple,pct_return,bars_held,updated,news_verdict,news_headline,vetoed,premarket_news
+2026-11-30,GLAND,Gland Pharma Ltd.,Healthcare,breakout,78.7,strong,0.5,3500.1,3552.6,3364.46,3771.37,135.64,36,pending,,,,,,,,,,positive,Gland Pharma Ltd. 52 Week High Streak: What It Shows Now - Univest,False,
+2026-11-30,FEDERALBNK,Federal Bank Ltd.,Financial Services,breakout,76.4,strong,0.5,377.98,383.65,361.57,410.79,16.4,304,pending,,,,,,,,,,neutral,No relevant headline found for Federal Bank Ltd.,False,
+2026-11-30,MANKIND,Mankind Pharma Ltd.,Healthcare,breakout,69.2,strong,0.5,2745.34,2786.52,2668.7,2898.63,76.64,65,pending,,,,,,,,,,positive,Coca-Cola Partners Mankind Pharma To Enter Men's Wellness Drinks Market - BW Businessworld,False,

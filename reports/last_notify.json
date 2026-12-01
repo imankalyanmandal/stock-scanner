@@ -1,5 +1,6 @@
 {
-  "session": "2026-11-27",
-  "at": "2026-11-28T09:31:11",
-  "sendMessage": "skipped: session already alerted (run with --force to resend)"
+  "session": "2026-11-30",
+  "at": "2026-12-01T10:09:53",
+  "sendMessage": "ok",
+  "sendDocument": "ok"
 }
