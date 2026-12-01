@@ -42,6 +42,25 @@ The default runs **Tue–Sat**, so each run scans the previous Mon–Fri session
 `schedule.day_of_week: "*"` in `config.yaml` to run literally every day. The Sunday and
 Monday runs would just re-scan Friday's session.
 
+## Trade tracker (target +15% / stoploss −5%)
+
+Every stock sent on Telegram is logged as a **BUY** in one file set:
+`reports/trades.csv`, `reports/trades.json` and `reports/trades.html` (the readable view).
+
+- **Entry:** the buy-stop from the scan. The trade is bought on the first session that trades
+  above it (skipped if it opens above the "skip above" price; cancelled if not bought within
+  `tracker.wait_sessions` sessions).
+- **Exit:** target = entry +15%, stoploss = entry −5%, checked every day from the session after
+  entry. A gap through either level exits at the open; if one day touches both, the stoploss counts.
+- **Alert:** when a trade hits either level you get a separate Telegram message, e.g.
+  "✅ Trade profitable: GLAND … Profit +15.00%" with the running total across closed trades.
+  The daily scan message also lists open trades with their current %.
+- A stock already being tracked isn't added again when it shows up in a later scan.
+
+The per-day `reports/scan_<date>.*` files are deleted once that day's scan has gone out on
+Telegram (kept only if the send failed). Turn this off with `output.delete_daily_reports: false`.
+Percentages and rules live under `tracker:` in `config.yaml`.
+
 ## Telegram notifications
 
 After each scan you get a summary message (regime, size multiplier, picks with buy-stop, stop, T1

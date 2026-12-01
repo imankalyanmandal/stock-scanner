@@ -10,6 +10,7 @@ import yaml
 
 from scanner import journal as J
 from scanner import notify
+from scanner import tracker as T
 from scanner.pipeline import run
 
 
@@ -20,6 +21,36 @@ def setup_logging(log_dir: str) -> None:
         format="%(asctime)s %(levelname)s %(name)s: %(message)s",
         handlers=[logging.StreamHandler(), logging.FileHandler(Path(log_dir) / "scanner.log")],
     )
+
+
+def send_exit_alerts(cfg: dict) -> str:
+    """One Telegram message per tracked trade that hit its target or stoploss."""
+    tcfg = T.settings(cfg)
+    if not tcfg["enabled"]:
+        return "skipped: tracker disabled"
+    rows = T.load(tcfg["path"])
+    todo = [r for r in rows if r["status"] in T.CLOSED and not r["alerted"]]
+    sent = 0
+    for r in todo:
+        if notify._call("sendMessage", {"parse_mode": "HTML", "text": T.exit_message(r, rows)}):
+            r["alerted"] = True
+            sent += 1
+    if todo:
+        T.save(rows, cfg)
+    return f"{sent}/{len(todo)} sent"
+
+
+def delete_daily_reports(out_dir: str, keep: str | None = None) -> list[Path]:
+    """Remove the per-day scan_<date>.{html,csv,json} files once they have gone out on Telegram.
+
+    keep: a session date whose files stay (used when this run's Telegram send failed).
+    """
+    removed = []
+    for p in Path(out_dir).glob("scan_*"):
+        if p.suffix in (".html", ".csv", ".json") and not (keep and p.stem == f"scan_{keep}"):
+            p.unlink()
+            removed.append(p)
+    return removed
 
 
 def scan_and_notify(cfg: dict, with_news: bool = True, limit: int | None = None,
@@ -56,6 +87,13 @@ def scan_and_notify(cfg: dict, with_news: bool = True, limit: int | None = None,
     else:
         html_path = Path(cfg["output"]["dir"]) / f"scan_{res['session']}.html"
         status = notify.send_scan(res, cfg, html_path)
+    if send:
+        status["exit_alerts"] = send_exit_alerts(cfg)
+        if cfg["output"].get("delete_daily_reports", True):
+            failed = str(status.get("sendMessage", "")).startswith("error")
+            removed = delete_daily_reports(cfg["output"]["dir"],
+                                           keep=res["session"] if failed else None)
+            status["deleted_daily_files"] = len(removed)
     res["notify"] = status
     out = Path(cfg["output"]["dir"]) / "last_notify.json"
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -87,7 +125,11 @@ def main() -> None:
     if o.get("trades"):
         print(f"Journal: {o['trades']} closed, win {o['win_rate_pct']}%, "
               f"expectancy {o['expectancy_r']}R")
-    print(f"Reports in {cfg['output']['dir']}/scan_{res['session']}.*")
+    tr = res.get("tracker")
+    if tr:
+        t = tr["summary"]
+        print(f"Tracker: {t['open']} open, {t['waiting']} waiting, {t['closed']} closed, "
+              f"total {t['total_pnl_pct']:+.2f}%  ->  {T.settings(cfg)['path']}.{{csv,json,html}}")
 
 
 if __name__ == "__main__":

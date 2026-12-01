@@ -295,6 +295,7 @@ def _cfg(tmp_path):
     cfg["results"]["enabled"] = False    # network; tested separately with mocks
     cfg["ownership"]["enabled"] = cfg["deals"]["enabled"] = False   # network; tested with FakeNSE
     cfg["ownership"]["cache_dir"] = str(tmp_path / "ownership")
+    cfg["tracker"]["path"] = str(tmp_path / "reports" / "trades")
     return cfg
 
 
@@ -1375,3 +1376,73 @@ def test_holdings_baseline_marks_seen_without_sending(monkeypatch, tmp_path):
     assert H.run(cfg, datetime(2026, 11, 10, 19, 5), send=lambda t: True, slot_guard=True)["skipped"]
     res = H.run(cfg, datetime(2026, 11, 11, 7, 35), send=lambda t: True)
     assert not calls and all(r["verdict"] == "none" for r in res["results"])
+
+
+# ------------------------------------------------------------------ trade tracker
+from scanner import tracker as T
+
+
+def _tbars(rows, start="2026-12-01"):
+    idx = pd.bdate_range(start, periods=len(rows))
+    return pd.DataFrame(rows, columns=["open", "high", "low", "close"], index=idx)
+
+
+def _pick(sym="AAA", trigger=100.0, max_entry=102.0):
+    return {"symbol": sym, "company": sym + " Ltd", "industry": "X", "setup": "breakout",
+            "trigger": trigger, "max_entry": max_entry}
+
+
+def test_tracker_fill_then_target(tmp_path):
+    cfg = {"tracker": {"path": str(tmp_path / "trades")}}
+    rows = T.add_picks([], [_pick()], "2026-11-30")
+    rows = T.add_picks(rows, [_pick()], "2026-12-01")          # already tracked: not added again
+    assert len(rows) == 1 and rows[0]["action"] == "BUY" and rows[0]["status"] == "WAITING"
+    px = {"AAA": _tbars([[99, 101, 98, 100.5],                    # fills at the buy-stop 100
+                        [101, 106, 99, 105],                      # no exit
+                        [106, 116, 105, 114]])}                   # high >= 115 -> target
+    closed = T.update(rows, px, cfg)
+    r = rows[0]
+    assert r["entry_price"] == 100 and r["target"] == 115 and r["stoploss"] == 95
+    assert closed == [r] and r["status"] == "TARGET_HIT" and r["exit_price"] == 115
+    assert r["pnl_pct"] == 15 and r["days_held"] == 2 and r["alerted"] is False
+    msg = T.exit_message(r, rows)
+    assert "Trade profitable: AAA" in msg and "+15.00%" in msg
+    T.save(rows, cfg)
+    again = T.load(cfg["tracker"]["path"])
+    assert again[0]["status"] == "TARGET_HIT" and again[0]["recommended_on"] == "2026-11-30"
+    assert (tmp_path / "trades.html").exists() and (tmp_path / "trades.json").exists()
+    assert T.update(again, px, cfg) == []                         # nothing processed twice
+
+
+def test_tracker_stop_gap_and_expiry(tmp_path):
+    cfg = {"tracker": {"path": str(tmp_path / "trades"), "wait_sessions": 2}}
+    rows = T.add_picks([], [_pick("AAA"), _pick("BBB"), _pick("CCC")], "2026-11-30")
+    px = {"AAA": _tbars([[100.5, 101, 99, 100], [96, 97, 94, 95]]),   # fill 100.5, then low < 95.475
+          "BBB": _tbars([[103, 104, 102, 103]]),                       # opens above skip level
+          "CCC": _tbars([[98, 99, 97, 98], [98, 99, 97, 98]])}         # never triggers
+    T.update(rows, px, cfg)
+    a, b, c = rows
+    assert a["status"] == "STOPLOSS_HIT" and a["exit_price"] == a["stoploss"] and a["pnl_pct"] == -5
+    assert b["status"] == "SKIPPED_GAP" and c["status"] == "NOT_TRIGGERED"
+    assert "Stoploss hit: AAA" in T.exit_message(a, rows)
+    sm = T.summary(rows)
+    assert sm["closed"] == 1 and sm["losses"] == 1 and sm["not_bought"] == 2
+
+
+def test_exit_alert_sent_once_and_daily_files_deleted(monkeypatch, tmp_path):
+    import run_scan
+    cfg = _cfg(tmp_path)
+    rows = T.add_picks([], [_pick()], "2026-11-30")
+    T.update(rows, {"AAA": _tbars([[100, 100, 99, 100], [100, 120, 99, 118]])}, cfg)
+    T.save(rows, cfg)
+    out = tmp_path / "reports"
+    for name in ("scan_2026-11-27.html", "scan_2026-11-27.csv", "scan_2026-11-30.json"):
+        (out / name).write_text("x")
+    monkeypatch.setattr(run_scan, "run", lambda *a, **k: {"session": "2026-11-30", "duplicate": True, "stale": None})
+    sent = []
+    monkeypatch.setattr(run_scan.notify, "_call", lambda m, d, **k: sent.append(d["text"]) or True)
+    r = run_scan.scan_and_notify(cfg)
+    run_scan.scan_and_notify(cfg)
+    assert len(sent) == 1 and "Trade profitable: AAA" in sent[0]
+    assert r["notify"]["exit_alerts"] == "1/1 sent" and r["notify"]["deleted_daily_files"] == 3
+    assert not list(out.glob("scan_*")) and (out / "trades.csv").exists()
