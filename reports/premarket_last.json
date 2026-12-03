@@ -1,138 +1,123 @@
 {
-  "at": "2026-12-01T19:19:28",
+  "at": "2026-12-03T00:31:58",
   "session": "2026-12-01",
   "checked": [
     {
       "symbol": "GLAND",
-      "verdict": "neutral",
-      "method": "gemini",
-      "headline": "Stock markets witness selling across sectors, fail to sustain initial gains - The Statesman",
-      "reason": "General market news, not specific to Gland Pharma or its fundamentals.",
+      "verdict": "none",
+      "method": "-",
+      "headline": "",
+      "reason": "no news in window",
       "keyword_alert": false,
-      "items": 1
+      "items": 0
     },
     {
       "symbol": "MANKIND",
-      "verdict": "positive",
+      "verdict": "neutral",
       "method": "gemini",
-      "headline": "Coca-Cola Partners Mankind Pharma To Enter Men's Wellness Drinks Market - BW Businessworld",
-      "reason": "Partnership with Coca-Cola for men's wellness drinks market indicates new growth avenues and brand expansion.",
+      "headline": "[Upstox, 7.0h ago] SAI PARENTERALS LIMITED Share Price - Live NSE: SAIPARENT Stock Price & Chart - Upstox",
+      "reason": "The headline refers to an unrelated company, Sai Parenterals Limited, and provides no news on Mankind Pharma.",
       "keyword_alert": false,
-      "items": 2
+      "items": 1
     }
   ],
   "global": {
     "risk": "elevated",
-    "summary": "Higher US yields, oil price volatility and rupee pressure create headwinds but no immediate shock to Indian equities.",
+    "summary": "Geopolitical conflict in the Middle East spiking crude oil prices and a weakening rupee create macro headwinds.",
     "sector_impacts": [
       {
         "sector": "Oil Gas & Consumable Fuels",
         "direction": "positive",
-        "reason": "Oil price jump lifts earnings"
-      },
-      {
-        "sector": "Information Technology",
-        "direction": "positive",
-        "reason": "Weaker rupee boosts export competitiveness"
+        "reason": "Higher crude oil prices benefit upstream exploration and production companies."
       },
       {
         "sector": "Automobile and Auto Components",
         "direction": "negative",
-        "reason": "Higher oil costs curb demand"
-      },
-      {
-        "sector": "Financial Services",
-        "direction": "negative",
-        "reason": "Rising yields may trigger FII outflows"
-      },
-      {
-        "sector": "Fast Moving Consumer Goods",
-        "direction": "negative",
-        "reason": "Input cost inflation from oil rise"
+        "reason": "Rising crude prices and a weaker rupee inflate input and operational costs."
       }
     ],
-    "method": "groq",
+    "method": "gemini",
     "llm_risk": "elevated",
     "rule_risk": "elevated",
     "rule_reasons": [
-      "12 shock headlines"
+      "6 shock headlines"
     ],
     "moves": {
       "sp500": {
-        "close": 7406.73,
-        "chg1_pct": 0.84,
-        "chg5_pct": 2.34,
-        "chg1_abs": 62.0,
-        "date": "2026-12-01"
+        "close": 7401.26,
+        "chg1_pct": -0.04,
+        "chg5_pct": 2.78,
+        "chg1_abs": -2.94,
+        "date": "2026-12-02"
       },
       "nasdaq": {
-        "close": 24789.193,
-        "chg1_pct": 1.27,
-        "chg5_pct": 2.9,
-        "chg1_abs": 309.982,
-        "date": "2026-12-01"
+        "close": 24689.012,
+        "chg1_pct": -0.45,
+        "chg5_pct": 4.03,
+        "chg1_abs": -111.039,
+        "date": "2026-12-02"
       },
       "brent": {
-        "close": 92.07,
-        "chg1_pct": -3.75,
-        "chg5_pct": 3.02,
-        "chg1_abs": -3.59,
-        "date": "2026-12-01"
+        "close": 92.85,
+        "chg1_pct": -2.05,
+        "chg5_pct": 1.59,
+        "chg1_abs": -1.94,
+        "date": "2026-12-02"
       },
       "usdinr": {
-        "close": 92.49,
-        "chg1_pct": -0.54,
-        "chg5_pct": -0.46,
-        "chg1_abs": -0.498,
-        "date": "2026-12-01"
+        "close": 92.525,
+        "chg1_pct": 0.28,
+        "chg5_pct": -0.3,
+        "chg1_abs": 0.256,
+        "date": "2026-12-02"
       },
       "us10y": {
-        "close": 5.052,
-        "chg1_pct": 2.62,
-        "chg5_pct": 2.72,
-        "chg1_abs": 0.129,
-        "date": "2026-12-01"
+        "close": 5.076,
+        "chg1_pct": 0.44,
+        "chg5_pct": 3.51,
+        "chg1_abs": 0.022,
+        "date": "2026-12-02"
       },
       "dxy": {
-        "close": 104.705,
-        "chg1_pct": 0.3,
-        "chg5_pct": 0.37,
-        "chg1_abs": 0.315,
-        "date": "2026-12-01"
+        "close": 104.842,
+        "chg1_pct": 0.12,
+        "chg5_pct": 0.99,
+        "chg1_abs": 0.122,
+        "date": "2026-12-02"
       },
       "nikkei": {
-        "close": 60070.75,
-        "chg1_pct": 2.32,
-        "chg5_pct": 6.44,
-        "chg1_abs": 1359.641,
-        "date": "2026-11-30"
+        "close": 60809.922,
+        "chg1_pct": 0.75,
+        "chg5_pct": 6.66,
+        "chg1_abs": 454.07,
+        "date": "2026-12-03"
       },
       "hangseng": {
-        "close": 22902.43,
-        "chg1_pct": 0.92,
-        "chg5_pct": 2.32,
-        "chg1_abs": 207.66,
-        "date": "2026-11-30"
+        "close": 22800.891,
+        "chg1_pct": -0.44,
+        "chg5_pct": 2.62,
+        "chg1_abs": -101.539,
+        "date": "2026-12-01"
       }
     },
     "headline_count": 40,
     "query_status": {
-      "Federal Reserve interest rates": 51,
-      "Wall Street stocks": 42,
+      "Federal Reserve interest rates": 58,
+      "Wall Street stocks": 38,
       "crude oil prices": 100,
-      "US tariffs India": 78,
-      "war geopolitical tensions": 33,
-      "FII outflows India": 8,
-      "rupee dollar": 100,
-      "China economy": 56,
-      "global recession": 46
+      "US tariffs India": 48,
+      "war geopolitical tensions": 24,
+      "FII outflows India": 7,
+      "rupee dollar": 82,
+      "China economy": "error: HTTPError",
+      "global recession": 45
     },
     "top_headlines": [
-      "BofA sees similar GDP growth to 2026 with AI capex as downside risk - Seeking Alpha",
-      "US takes the most UAE crude in over 17 years post-OPEC exit - Quantum Commodity Intelligence",
-      "Trump says tariffs making US rich, claims over $22 trillion in manufacturing investments - Dailyhunt",
-      "Trump claims over $22 trillion investments for manufacturing in US; says tariffs are 'making America rich' - The New Indian Express",
-      "Strategy Had a Negative November, but Michael Saylor's Holding His Bitcoin: Where's the Floor for MSTR Stock? - 24/7 Wall St."
+      "Gold Rate Today: Why Gold Is Not Getting Cheaper as Much as Global Prices Fall; Rupee Nears 93 Against US Dollar - theopenpress.in",
+      "Will Oil Prices Keep Rising in December 2026? - Yahoo Finance",
+      "Will Oil Prices Keep Rising in December 2026? - BeInCrypto",
+      "Petrol prices fall by record 16p a litre in November as diesel drops 10p, RAC reports - Fleet World",
+      "Nepal Rastra Bank Sets Today's Exchange Rate - Ratopati"
     ]
   },
   "telegram": {
