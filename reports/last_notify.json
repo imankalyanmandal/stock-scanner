@@ -1,7 +1,8 @@
 {
-  "session": "2026-12-02",
-  "at": "2026-12-04T02:35:37",
-  "sendMessage": "skipped: data still behind (2026-12-02 < 2026-12-03), already warned",
+  "session": "2026-12-04",
+  "at": "2026-12-04T10:48:42",
+  "sendMessage": "ok",
+  "sendDocument": "ok",
   "exit_alerts": "0/0 sent",
   "deleted_daily_files": 3
 }
