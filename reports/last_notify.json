@@ -1,7 +1,7 @@
 {
   "session": "2026-12-02",
-  "at": "2026-12-04T01:19:27",
-  "sendMessage": "stale-data warning: ok",
+  "at": "2026-12-04T02:35:37",
+  "sendMessage": "skipped: data still behind (2026-12-02 < 2026-12-03), already warned",
   "exit_alerts": "0/0 sent",
   "deleted_daily_files": 3
 }
