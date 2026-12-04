@@ -1,8 +1,7 @@
 {
   "session": "2026-12-02",
-  "at": "2026-12-03T21:08:54",
-  "sendMessage": "ok",
-  "sendDocument": "ok",
+  "at": "2026-12-04T01:19:27",
+  "sendMessage": "stale-data warning: ok",
   "exit_alerts": "0/0 sent",
   "deleted_daily_files": 3
 }
