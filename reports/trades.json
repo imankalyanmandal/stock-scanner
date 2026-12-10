@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10T14:42:40",
+  "updated": "2026-12-10T16:03:08",
   "rules": {
     "target_pct": 15,
     "stoploss_pct": 5,
@@ -40,7 +40,7 @@
       "exit_price": null,
       "result": null,
       "pnl_pct": null,
-      "days_held": 7,
+      "days_held": 7.0,
       "alerted": false
     },
     {
@@ -92,7 +92,7 @@
       "exit_price": null,
       "result": null,
       "pnl_pct": null,
-      "days_held": 7,
+      "days_held": 7.0,
       "alerted": false
     },
     {
@@ -144,7 +144,7 @@
       "exit_price": null,
       "result": null,
       "pnl_pct": null,
-      "days_held": 3,
+      "days_held": 3.0,
       "alerted": false
     },
     {
@@ -170,7 +170,7 @@
       "exit_price": null,
       "result": null,
       "pnl_pct": null,
-      "days_held": 3,
+      "days_held": 3.0,
       "alerted": false
     },
     {
@@ -196,7 +196,7 @@
       "exit_price": null,
       "result": null,
       "pnl_pct": null,
-      "days_held": 2,
+      "days_held": 2.0,
       "alerted": false
     },
     {
