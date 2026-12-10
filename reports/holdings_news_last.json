@@ -1,38 +1,21 @@
 {
-  "at": "2026-12-10T09:02:45+05:30",
-  "slot": "2026-12-10-am",
+  "at": "2026-12-10T22:03:42+05:30",
+  "slot": "2026-12-10-pm",
   "skipped": false,
   "lookback_hours": 26,
   "sent": true,
   "messages": [
-    "📰 <b>Holdings news</b> · Thu 10 Dec, 09:02 IST\nNew since the last 26h. 🔴 negative · 🟢 positive\n\n<b>🔴 Negative</b>\n🔴 <b>TATAPOWER</b>: Tata stocks fell following the Tata Sons Chairman&#x27;s exit announcement, raising corporate governance concerns.\n   <i>[ANI News, 12.7h ago] Most Tata stocks end lower after Tata Sons Chairman Chandrasekaran&#x27;s exit announcement - ANI News</i> <a href=\"https://news.google.com/rss/articles/CBMi2wFBVV95cUxQNlNiTFJCbHc1Y05MN3VHeUlNMTFPT2RQTmk1ZFR5dlNXaGdXMXdKVHFKRmJwX3VuRHFMN3hoUTBoVmktakpYcGljQzRROGpmVWgweTVqeFI5Y044dF81V293ekhfOTFxRjdkUHJrUkZSbXpOWWJRdVhPM3hwRmZjLVNuLTRJSWVuY2FZTy1NQV8yV1RhTk9TMUJNQzNSUFdpY0RzNEl4UE1NdnVpbHNwZVpRalVXMTlsb2ZyY0cyYmMxSmpNcmg0S3lNa3E4TzZWRjN3MXVMOGs2UEHSAdsBQVVfeXFMUDZTYkxSQmx3NWNOTDd1R3lJTTExT09kUE5pNWRUeXZTV2hnVzF3SlRxSkZicF91bkRxTDd4aFEwaFZpLWpKWHBpY0M0UThqZlVoMHk1anhSOWNOOHRfNVdvd3pIXzkxcUY3ZFBya1JGUm16TlliUXVYTzN4cEZmYy1Tbi00SUllbmNhWU8tTUFfMldUYU5PUzFCTUMzUlBXaWNEczRJeFBNTXZ1aWxzcGVaUWpVVzE5bG9mcmNHMmJjMUpqTXJoNEt5TWtxOE82VkYzdzF1TDhrNlBB?oc=5\">source</a>\n🔴 <b>TI</b>: Delhi cabinet&#x27;s proposed up to 25% price hike triggers selloff in liquor stocks.\n   <i>Radico Khaitan, United Spirits And Other Liquor Stocks Fall After Delhi Cabinet Proposes Up To 25% Price Hike - Outlook Money</i> <a href=\"https://news.google.com/rss/articles/CBMipwFBVV95cUxNTDBaYzN5STVESzZVUWpfalN1VVZPWGY5eDdLU3FwZkJHUUNPNEo2eEhkc2UxT1NOcFBGRi1aX01NcEtCb19mdmVPVlgwbzhQanVSZGtWS2hIT2dfM0xVdkZoZDdyZ1NnX1FhaDFCSndNRHEtZEljd3hLSHdwbnFWVUV3Q2VCSXFva09WUk1MYWFIUENXYmFxcHJUcWtTWDEtUjNpcFpGb9IBtAFBVV95cUxQTlFXRmNWZ2NqMFRyV1dqVmptVDFIYzFFd3lrWnBPNUM0WGN6aGxNQkhHVXd1OVNyYVdfZ1BnZ3NMODJCMEhsaGhkU1Qwc1JLOFVtSkxpM3lTcEs3Mml6dDdzYTI3VGNqX25xb0c5ZGVmSGtsT0JXdTB6cnhLMXFreDF4bW81cGdJT05NcXdaU2YydlVNWEE2SThhaU5GbWtoQy1seU5hZnpSZXM2aFlKWF82Wkk?oc=5\">source</a>\n🔴 <b>MON100</b>: Federal Reserve rate hikes and signals of more to come caused broader stock market declines.\n   <i>Stocks Fall as Fed Hikes and Signals More to Come: Markets Wrap - Bloomberg.com</i> <a href=\"https://news.google.com/rss/articles/CBMilAFBVV95cUxOcVg1NDdHUlE5TlFVZ3VmbFIySHQycGUwN2ZEdlRrNEVjZEpmNUhqbFRWeUlCQWZMU3RCNC1uM0IxdTVGNzF5X1dybGJNNWhiVURDODdSMzVDbHQtSHRjczF3WG5pdkVDUGV4cUJRa05ONllLZDB3RVNOdHpSLTdLelEtN3ZyMFQ2cV84Z1VIWHo5U0JT?oc=5\">source</a>\n🔴 <b>SILVERBEES/SILVERIETF</b>: Fed rate hikes likely pressure silver prices lower\n   <i>US Fed hikes interest rates: What it means for India, rupee, gold and silver prices</i> <a href=\"https://news.google.com/rss/articles/CBMizAFBVV95cUxPN1pUakJrTTN5QmE4OUJwUU5NS1FTLURtUXhvTkJFV1hkZXJMemk2d3I3OG5BOEM5ZlZ5c1FPS3RKU2dRWHczRlFrLV9FQzdnVC1mMDFLUmd3MkQ4SXB4RU1QTzN6U1NwVzJqaGg2b3NMU2haaWhGaHNZcVE3NXFqTEk4cXBFTlB3M3ZGakkyNW8wNE12Z2M3ZDVnN0VCX1hHMmFGcTNLaWFlX1U1TXhjUzYzT0RkQ3NvNndBRGFFcGY5ZWU4cnRXV2RteEfSAdIBQVVfeXFMUDk0TEFfTUxNREoxMkRuRUNkUXVvVXdGd3dab2FTdjd4WHE2SUFwSmxhXzhHeGdJVzdSNHRWYldFTHU5SEtzQ0xraE9qMmpZS1k5UGttM1dnV3YtNVl2eXFIZnFHMFpfUW9fZzVYdG1CanJXSUM5ZWU3WExQSkZ0TGpYMGlSSWJmWUxrWmdTbVhPSEVPWFJTR0RmdE5INTdaRXpabTZOeDQwWmVENVVJRFNfUHdhQ3NhblNhWmZCTVFyZS15QkM5d3RCSUc5SGdyVkJ3?oc=5\">source</a>\n\n<b>🟢 Positive</b>\n🟢 <b>ADANIPOWER</b>: Macquarie upgraded Adani Power to Outperform and raised its target price.\n   <i>[Business Upturn, 0.7h ago] Adani Power shares: Macquarie upgrades to Outperform, raises target to ₹245 - Business Upturn</i> <a href=\"https://news.google.com/rss/articles/CBMizgFBVV95cUxNbjVQNXRZX2J5ZHhBNktlVkJwNUp1akdmdlJnR0thbnpzYTFtcjA5aTVmOG84Tk9XYUdDYVNEMFFGNWJjNzVkRkFFdHZZVmxSanJ0ZWpFcFlnS0Itdy10MWJTMVN3SjQ3STgxWGRBVjd5c1IybkFIWnlTR19lR01Ya0RnTTZhVndpRGJudk1HSnRLNTF6d3BfN21uVlhDbWRjaFoza2FLNDhfUkhZa1JJbW5UNFlLMm5TWFdLOURybEw0UURhdlo0X183TlYwQQ?oc=5\">source</a>",
-    "🟢 <b>SHRIPISTON</b>: SPR Auto Technologies upgraded to buy due to strong fundamentals and technical improvement.\n   <i>[MarketsMojo, 6.7h ago] SPR Auto Technologies Ltd Upgraded to Buy on Strong Fundamentals and Technical Improvement - MarketsMojo</i> <a href=\"https://news.google.com/rss/articles/CBMi5wFBVV95cUxQMDlCeEFPVVZKTDRDWWc4QjVMeWlMeENVeU05aE9YYThPaHkwTFhsNm5CR181eDlkUU1laGhkNXdrcGRyMk5TR2hEQjl1UU9LaFYzYWE0SV9yTGpGazFKcDF3MTdPY096ZHpYamYxUlFoc0llQ1RFQmdVV1hLR3lTUVFicVVMMFAzajFxaUhwekFsQjNfNDBkUUNUaURBMU9qNG1jLXBKVHFlYTU4amE4QUJGaEoxV0o3enAzb0dsbEZGdzZIVzFkVVJZZEkwYlExQloyVnd6a1hyYjBON0dtM1JISG53V3M?oc=5\">source</a>\n🟢 <b>WAAREEENER</b>: Stock upgraded to Hold due to technical improvement and valuation appeal.\n   <i>[MarketsMojo, 8.2h ago] Waaree Energies Ltd Upgraded to Hold on Technical Improvement and Valuation Appeal - MarketsMojo</i> <a href=\"https://news.google.com/rss/articles/CBMi3AFBVV95cUxPcjJLVzQxMExEckw3RW1sX25TaDFMYkxMcUw5TURodXgyMTNfZWxsRzlsVXBxX3E1Z3hPWjRKTy1ENjVJUFppUVJXbjNQUjJEbVdTUmJzOTRoU0otMUROQ3U5TU42NFViSmh0N0JTZWNzUTEzNG16QUJmY2VYdEtIRDlaQ2NqS0x6eG5iZTlEcXBLTUo0MWNVZ0tHLXM0UGdZc09JTjRaSUF3UDlUTDFjZVRaS1ZvbC0zMTVrYlUxUlMycGRmV3I1SVhzZ3VjSHFtT1VqTV9Wb3h2WUYt?oc=5\">source</a>\n🟢 <b>JIOPLATFORMS</b>: Reports highlight strong profit growth projections and a higher target price for the parent stock.\n   <i>Jio’s profits could double in 3 years. Is Dalal Street underestimating its cash generating power? - The Economic Times</i> <a href=\"https://news.google.com/rss/articles/CBMi_AFBVV95cUxOSUNNVjlTcGZ5Vy1SZkFXbHV5ei00a0IwRW8ySmtPMGVGS2dRSkV4QUtmajFYVUVMdVFBd0pFaDhBNU9DWmxObk04S09ab1lXdVJTZWRTb0dJZHVDQW1OUHNuYW5aRjhuREkzaEhaQWVkbjRvRm5GSkhLeTNrdUFiS0VSSlQ1dWlHdE1NRWYzTGhMcE9GRnhvS0hyaEdaT0sxMVYyWk9DQjVVRnM1NHFucTMyWVRrWVRlOEFLSGdQMFZiQ19rZndnS3BDVTc2Zkh6STZzd1VMek1GWFc2cDVNOWVLWURwa3RvSXdwYUFsXzQzMmdpY044a0RVWFbSAYICQVVfeXFMTXVIc1UySVQ2cGRTdkRMcTJkU2ZfaGpPZk8yVkJEblZudTh3N1dIYjdjNTAzbllZcFRRTjE1Tnh6WkwzdkloQ2hFalVUTFQ0eHV5ckdWdmtnMU9Kdm5SV1lkT0RSeHhZZm1DdnhuLUtYUHRQeG1uRkxrR2pZMTJYWmZGWVlJMDd2dWFPS0syZzdDeHVqVm15dDNQa1dEWlI1SnZ1Wkw2Ui1IYko1YmMzWWxyT3lmU1pGMG90d0p4a3BnNWJTQm1KV1JpZE12cUJwT3h0NXQxSTRVODYwM1dhcDRqZTV0M2ttNjNTNGR1blJ3bmoxdEJUWExaRC02aF9oSGtR?oc=5\">source</a>\n\n<i>No new material news: BSE, GOKULAGRO, HBLENGINE, HSCL, M&amp;M, MAFANG, NH, RADICO, VIJAYA</i>"
+    "📰 <b>Holdings news</b> · Thu 10 Dec, 22:03 IST\nNew since the last 26h. 🔴 negative · 🟢 positive\n\n<b>🔴 Negative</b>\n🔴 <b>ADANIPOWER</b>: GQG Partners sold a massive stake worth Rs 100 bn through bulk deals.\n   <i>[Construction World, 5.5h ago] GQG Partners Sells Adani Power Shares Worth Rs. 100 bn - Construction World</i> <a href=\"https://news.google.com/rss/articles/CBMi2wFBVV95cUxOZVpqU3l3X0g0TVF3MjNtQjNwekNFZHJuUUlnLW1qRlpXZUIwZ0RBaU9ta002VU90cnVRMm1RYVNETFV4Qm5GbGxrYTNLMmdjdjhwRk9mVzFCNVFPMjFibkNfWmZQQzRleElwT29Ga1BLR3A4bjZOVmJ2NC1nTDNaT08wRFVqbi1lQjhMenVNQi04dFUwclBqRlVCRzREVlRtWFVQTFBXTV9QdmR1aWRlUU0yR2drRUZUSlNCQk80dm5oZVQ1bE9xcmVuMVNkUVdjelZkeUtfZlpibDQ?oc=5\">source</a>\n🔴 <b>BSE</b>: Article highlights BSE&#x27;s struggle against NSE dominance, hurting investor sentiment\n   <i>Why Does NSE Dominate 91% of Trading While BSE Struggles to Compete? - FlipItMoney</i> <a href=\"https://news.google.com/rss/articles/CBMimAFBVV95cUxQODJTdFdzLU1OVE9udDBsV3RtNkFNZko5c2lXVGhENEhfZXBXd0pQOE1tV3dRUk5ZNmk2NjB2S3RlRzZpUjdNMUJ5ZVRTNW1VSnNCbGUzQTJWeFo4WW5SMF9EbmdJRHZ0TldvTlA4N3FqWGZZVlpMZnFrdzgtWE1pZ0w0SmstZDZCUXZNZkwydGE2WjlRcGg3Ug?oc=5\">source</a>\n🔴 <b>RADICO</b>: Delhi proposed a 25% liquor duty hike, causing shares of Radico Khaitan to fall.\n   <i>[Aabkari Times, 4.9h ago] Radico Khaitan, United Spirits, United Breweries Shares Fall After Delhi Proposes 25% Liquor Duty Hike - Aabkari Times</i> <a href=\"https://news.google.com/rss/articles/CBMipwFBVV95cUxPeWpFU1NmbWRUWHNpZmFJWWJQeUFISS1CNURoNTlyeHhDUjFyNlZmYkZuOVA1UW5BZ0R6RUNlMnA2d2tvRXV1R1Q4WGVYS0stSlRLVE1wa2wwLUZhMy1LVGVDVGpIQndxcG5jVnQyMm1vel9CXzJpa3VlU0hUajBLN0Y0U1cwQ3VWWnlqQVhSVHlxSHIwY2Y1bVpsOW5pc1FlZmFsMnIyWQ?oc=5\">source</a>\n🔴 <b>TI</b>: Delhi&#x27;s proposed 25% liquor duty hike triggers a sector sell-off, impacting Tilaknagar Industries.\n   <i>[Aabkari Times, 4.9h ago] Radico Khaitan, United Spirits, United Breweries Shares Fall After Delhi Proposes 25% Liquor Duty Hike - Aabkari Times</i> <a href=\"https://news.google.com/rss/articles/CBMipwFBVV95cUxPeWpFU1NmbWRUWHNpZmFJWWJQeUFISS1CNURoNTlyeHhDUjFyNlZmYkZuOVA1UW5BZ0R6RUNlMnA2d2tvRXV1R1Q4WGVYS0stSlRLVE1wa2wwLUZhMy1LVGVDVGpIQndxcG5jVnQyMm1vel9CXzJpa3VlU0hUajBLN0Y0U1cwQ3VWWnlqQVhSVHlxSHIwY2Y1bVpsOW5pc1FlZmFsMnIyWQ?oc=5\">source</a>\n🔴 <b>MAFANG</b>: Wall Street declines due to tech weight and Nvidia drops, negatively impacting the FANG+ index.\n   <i>Wall St declines as tech, industrials weigh; rate-hike bets build after data - Reuters</i> <a href=\"https://news.google.com/rss/articles/CBMiqgFBVV95cUxNWDdDZ2hodmNZQ3dVQmVNajJUalNUekI1anpPUUJhZDg2aENDRUl6dXVZVjAwemhDT0pBVUhiU0JZQ1VTVGdyeTV3bThRbk1ZLVBPMndZM3JTUWtzUllOZWVzb091V3Vwem5sSFN0LU5oSkJFME83TGQwUElITmlWcHgyUE1DSFROZllqd1d5OFJMVnJERmtQczkwWFp5VVVqUjVYVGV3Y29yQQ?oc=5\">source</a>\n🔴 <b>MON100</b>: Broad tech weakness and falling Nasdaq futures suggest index decline\n   <i>Nasdaq 100 Futures Fall as Nscale’s Cash Crunch Hits Sentiment</i> <a href=\"https://news.google.com/rss/articles/CBMiswFBVV95cUxPUlJQSXFjVnBBS0xOVV82UlpnSV9Hdy1kLTJrS2VLdXV6OHVra2wxTUMzdzJESlozTkxPM1VKVEh5dmxUeXJnVjFpZHZLdEhWNUc1R0FOckFsLURCNlEwNEdPZzFQWFJrWVJZSGF0OTh3Q2JCQk1PSEcxNlp3cTF1ajFKaExZSzY2eHZTQk9MeHl4YzFuUzBYLVROOTZvTVhUbGVDNF9sSlZYNk5ySEJNUUtnWQ?oc=5\">source</a>",
+    "🔴 <b>SILVERBEES/SILVERIETF</b>: Gold and silver prices fell due to US Fed rate hike concerns.\n   <i>Gold &amp; Silver Prices Fall on US Fed Rate Hike Concerns - Rediff MoneyWiz</i> <a href=\"https://news.google.com/rss/articles/CBMipwFBVV95cUxQNWJLTEltT1drWFdSMEFKQ0F0SG1DRjNnVXQzN0RZTEU1MXBCVmxNTGhBYUlhaGViX2JnWU1acG0zUjN4Nmc0cTFSZVdIWFRfTnlKMVlYcFZyRkthTEE4VnJlVnlheWRueVNFSmpKMENJUWhnY1RXemJsa1B5OHduYmFISExmeGlzd1pobWJvVGl5Z1RUVElLWF9ZbkhmLTNlOFBZaFNZY9IBrAFBVV95cUxOUVdDX1prWm9IZGhNYnNhY203OEdUSWVfeWhONElpQThxMTY1OENPeGVhUWdLdThsWUJOeFZBSS1xaFh0U2w5VC11YWRFRmgxcUlqOUdrNk5hLUhZbTFkWXMyRGd0RG12UGxUdTE5TDhMVks2V09feDJRMWZFZXRleWIyekVUc0pYTThsckVYeEFsWXQ0aWktelpYNFRaQTJXUXVnRFk2NE9leFdn?oc=5\">source</a>\n\n<b>🟢 Positive</b>\n🟢 <b>HSCL</b>: Himadri Speciality Chemical announced its first-ever 1:5 stock split, acting as a positive catalyst.\n   <i>[The Economic Times, 6.8h ago] Stock split alert! This midcap chemical stock announced its first-ever 1:5 split. Should you buy? - The Economic Times</i> <a href=\"https://news.google.com/rss/articles/CBMi-wFBVV95cUxPNnpTSk1uWmVJdWxmTXZmTkJ4bjJHVTFDSjQzWGxoSV94QlVFNmhQNloyeE9ORGR0a05BQV83dkdFWWhzOXFhaXNqV0w4Q1pzYmhHNHpxckZDeGc2SnVQOW9HUHhrZndSWmYybzBhMW12eGxLcjVlWEZYQ0xOenVuMThBRkFRN1NqMzNSbWI1VU0xcWRkNG1PYnlNTEdnSG4yTzFGQUU0VW1MV1JlVS1SZXZWNFI2MnRBNzhuQmgyTGt1Q1k5MWF0bVZLd1BlMWJpakM1MTNKOGw3WXExa0ZuYmxPdlhwLWZzZnYyWF94TWdkeVRZZkhMQUJUd9IBgAJBVV95cUxNSDRYYk9COWdkQU1PandWQXVtSHV1QmRHQXJHNFp0dDNfMXNKdUNzcHk5YkFkeE5XQW5xYjR0S0V2MTMxLTZsdk5JM0VyakFSY1YyRTlXNGU2TVVNeTlnLW5uSEdNUjcycG1RcEg1Nl9FenpNVUJ2cUN4LTRyYU5kYWliakV0UHJOdVd4S2xGNkU0ZDFCOXJEWlJVWDBobXVJQnUzOFZLMGxSWDc0WDV4V0RIM0U1ZHJ6c2dmNXA1eE9LZmxQVGIxdEJjSnhWdG9LWUdfZ1Jod1RVRnVKZVpfaUZxUXZaeWtHRFcyZndRcEJWRUU0dlNNVWlfOUJoNWNw?oc=5\">source</a>\n🟢 <b>NH</b>: Strong technical momentum pushed the stock to a fresh 52-week high.\n   <i>Broad-Based Technical Strength Lifts Narayana Hrudayalaya Ltd to 52-Week High of Rs 2097.9</i> <a href=\"https://news.google.com/rss/articles/CBMitgFBVV95cUxNX3Z0UGt3VnVQWU53S3Atd3h6QUFNWEJIZEpqYWFmNWZQcWlnbzlvTUcwMlZKMjVpa2hLU2gxd3dwdnNUY1pFVFQ4cnF1ZmFzSGlPSU1PQjJNVV82NDdsbmhObFBBNFdlZV9PdGg0Y0FUWkxGNVdERDFsSUVIanVNQjNrcjhSX1pTN2RWVWFVanhfYVFlVWJXQ2liUmNYN2VZbGgwMEJsNUo0MEZfalZlemNEaDNyUQ?oc=5\">source</a>\n🟢 <b>JIOPLATFORMS</b>: Strong market‑cap surge and 40% rally outweigh short‑term 3% dip\n   <i>NSE market capitalisation crosses Rs 6 lakh crore, shares surge over 40% in two months</i> <a href=\"https://news.google.com/rss/articles/CBMi7wFBVV95cUxPUkpBZ3RFS2xNTHBxaV9RVnVKZDY4Q1ZOUkhGWnNKME1hdmJJTjRwSm5sSHB4WUpvaFBxWDlKb2RqOUFCc29sRWpFYWdabF85RmE0OW42UDhCaTV0amdzeFBJVEVXemRaQVh2TDVVMkZZZ292eG5UZjB1ZExyZXc5MkQxN0NEUGl5bzdQNVRkTkY0VXdsSm5OY0R0Q2NoQWE2UEdHX1JkdERWcjBqYW5rVDVFQnA2dzN1emtrTkpEMm9VbmxSYm9jck1OWHp4WkU0WDZpckJYSjRlRHJobmZZRUhuZzJKTUlfeDYzUTFISdIB9AFBVV95cUxPQlhLWEtWUVd1bFU0cV9Ja0NSaEUyaTBGUXloNmJSanNJenZfZDhhRGhTcXVMRHpCeVl5TjdUbGNiajFGMkxRLWhUQ0JjcHNiV2VJeVRGNEx1czByMGFjUVFUM1V3bnR1Tk5zdUt0SzdxVmxqalozblAtSTg5MVFOZ1EtQUZzUHFlekk2LXhJVWZFTkJ4SUpZTWtGcTlKY08zeVJiWVU1YkZxZHBGQnRGeTFvMVdZcUZYVEI4WHJwak9WV29FdHQtOUFYUWlxanhra2RvdVpUcEJnOUIwcFFiU20zUGR6SElWTjFSMUR5QmNzMkhB?oc=5\">source</a>\n   🟠 risk words in the headlines, worth a look\n\n<i>No new material news: GOKULAGRO, HBLENGINE, M&amp;M, SHRIPISTON, TATAPOWER, VIJAYA, WAAREEENER</i>"
   ],
   "results": [
     {
       "symbol": "ADANIPOWER",
       "company": "Adani Power",
-      "verdict": "positive",
-      "reason": "Macquarie upgraded Adani Power to Outperform and raised its target price.",
-      "headline": "[Business Upturn, 0.7h ago] Adani Power shares: Macquarie upgrades to Outperform, raises target to ₹245 - Business Upturn",
-      "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNbjVQNXRZX2J5ZHhBNktlVkJwNUp1akdmdlJnR0thbnpzYTFtcjA5aTVmOG84Tk9XYUdDYVNEMFFGNWJjNzVkRkFFdHZZVmxSanJ0ZWpFcFlnS0Itdy10MWJTMVN3SjQ3STgxWGRBVjd5c1IybkFIWnlTR19lR01Ya0RnTTZhVndpRGJudk1HSnRLNTF6d3BfN21uVlhDbWRjaFoza2FLNDhfUkhZa1JJbW5UNFlLMm5TWFdLOURybEw0UURhdlo0X183TlYwQQ?oc=5",
-      "method": "gemini",
-      "keyword_alert": false,
-      "items": 8,
-      "new_items": 8,
-      "sources": {
-        "google": "ok (8)"
-      },
-      "already_sent": false,
-      "fingerprint": "0629e15d43aa2f16"
-    },
-    {
-      "symbol": "BSE",
-      "company": "BSE Ltd",
-      "verdict": "neutral",
-      "reason": "The headlines pertain to other companies, unrelated IPOs, and generic market updates without material impact on BSE Ltd.",
-      "headline": "PECL seeks shareholder approval for NSE and BSE main boards - Multibagg AI",
-      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQOGN5NFFPOGh5MnBfaFBGVTB5c01YRUo4MGxGbFhvYlkxb1BsblJHc0hfbEFZU2tTZnU2Tm9qTFRYN1UwRGJ1NU9MSWozX2JmX3NobTR3ZHRtTUl5cTJrNEpabXVvM2RBUWJGMGFWdlhKOTZXZG0tNU9ySnZnU0MyMDB1OW90WTZFMnAtaHc3TURFN004c0htSmNXT1VONW9WV1F4bkV3Q2Rqck1LVUgyeA?oc=5",
+      "verdict": "negative",
+      "reason": "GQG Partners sold a massive stake worth Rs 100 bn through bulk deals.",
+      "headline": "[Construction World, 5.5h ago] GQG Partners Sells Adani Power Shares Worth Rs. 100 bn - Construction World",
+      "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOZVpqU3l3X0g0TVF3MjNtQjNwekNFZHJuUUlnLW1qRlpXZUIwZ0RBaU9ta002VU90cnVRMm1RYVNETFV4Qm5GbGxrYTNLMmdjdjhwRk9mVzFCNVFPMjFibkNfWmZQQzRleElwT29Ga1BLR3A4bjZOVmJ2NC1nTDNaT08wRFVqbi1lQjhMenVNQi04dFUwclBqRlVCRzREVlRtWFVQTFBXTV9QdmR1aWRlUU0yR2drRUZUSlNCQk80dm5oZVQ1bE9xcmVuMVNkUVdjelZkeUtfZlpibDQ?oc=5",
       "method": "gemini",
       "keyword_alert": false,
       "items": 8,
@@ -41,152 +24,16 @@
         "google": "ok (8)"
       },
       "already_sent": false,
-      "fingerprint": "358ce0962c924fca"
+      "fingerprint": "9287d5c690303e31"
     },
     {
-      "symbol": "GOKULAGRO",
-      "company": "Gokul Agro Resources",
-      "verdict": "neutral",
-      "reason": "The headlines pertain to other companies and generic stock lists, containing no material news about Gokul Agro Resources.",
-      "headline": "Univest, 16.5h ago, Best Wealth Creation Stocks in India 2026: Top 5 Ranked - Univest",
-      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE0tYXFpc21rS1dtTFVZZk5MUGZqeUE5elFZbm5BYmZTSENqZFJYLTVqT1dIREtWc3oxX3czT0ZHdXgta19MTE9ZT2VoakR5S0I2akhDVVdjbllhcEJnRVJmc0JiN0l2Y0hvY1ljRTln?oc=5",
-      "method": "gemini",
-      "keyword_alert": false,
-      "items": 5,
-      "new_items": 2,
-      "sources": {
-        "google": "ok (6)"
-      },
-      "already_sent": false,
-      "fingerprint": "89ecc48a1a30ce77"
-    },
-    {
-      "symbol": "HBLENGINE",
-      "company": "HBL Engineering",
-      "verdict": "neutral",
-      "reason": "The headlines discuss NSE adding other companies to the F&O segment and do not mention HBL Engineering.",
-      "headline": "NSE adds Groww, Lenskart and five others to F&O segment - The Economic Times",
-      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQVkg5bk5VelpaUlR4VzdLcUo5M2RrUVdxMWRITlRvOGduWEltbzRwamZqM0hTRGtpOTFpRHpoSTA5WnMtYXFfbDdpNk1GX0dZU3l0Z2VZaEt2WkRoMnhQTkV0b3FGNmFNZGE2alFBbzlFNlBYUmRaQjQ2b0ZvdGJmcm42YV9XZTIyaHhoRDU3Nk8yNGRLN3RPUG0xWTU4MGVCN3doUEZKUVZiZ3RfVXF2TU83Tm1zUi1hOWd0TDhNbzNwekVrTXfSAcsBQVVfeXFMT29MdTNPcU9fSUsxU0I5dEV6WTF0YkF5RkNFUVB6aGE0dFo5NnUxUGlqd2hTSTZPaGY4SWllLXFNeTdJX3FqenlDSmpFN3VzazF0b21Id3pXNUhXemlZZUFvci14bkJUUVVFVDNpYVhnalhCcnBIYnQ0ZjV6MTFNNjUzOGI2OUNVRzI0LTYzaWpMdTdXalNUb3ZBVkk0N21EODlQLUx6RVNEU3UydWFfNXlRWlpBTmNPaWNVNGZpSlRxcFEtazBySnAycDg?oc=5",
-      "method": "gemini",
-      "keyword_alert": false,
-      "items": 5,
-      "new_items": 5,
-      "sources": {
-        "google": "ok (6)"
-      },
-      "already_sent": false,
-      "fingerprint": "33831a67318d26aa"
-    },
-    {
-      "symbol": "HSCL",
-      "company": "Himadri Speciality Chemical",
-      "verdict": "neutral",
-      "reason": "Recent headlines pertain to other companies and generic market updates without direct news on Himadri Speciality Chemical.",
-      "headline": "NSE adds 7 stocks to F&O segment from December 30. One stock rallied 300% - The Economic Times",
-      "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQa0kwZWkycXhod2FZZmoxbHF2aGVGZFVaZG1yc1lPQjVoZmNlRENmMjZnSkpJSnl3NGdSc3NNQXp6M0lqV2NJbFZkUTVsTGp0MUtyYlA5TENIN0VlSDM5N3BJN0pnaml6LUduVXNZWnFVR2x4VVZBWWtza3lCTTl1ZEpfSzhmMnFZTERZdVA3eGVFcnpudFFLaFEwd2Jxc0pKMWw1X1J4R2EtQWRONmdWeWFCdTREaGhocmNmNlJ3REF5ZkJvR2oxYlZ2eG1WcEJOTlhHSC1lV052ZzBn0gHiAUFVX3lxTE1nTlAwLUFZMHBvMXdwTFAwWGNHY2ZaOHRNYjVtNEtZWkVIeUdXRE0wUVNNUEJHMk5YREI1UWNycDNPb2tUMG5fbnBQZDYtRE80N2NweDBUUkctd3VhZ0ZjNk83SUZkNjc0Vkg0RVhSeHA2VHoxeXBWdnItdUJRVE9NTFZzNldzRU1kSHpnYkxPQno0STZJWWVnOUh2OGwwY1ZBQ1h2MlVWS1JXcGM4WExxTXhQd2tPcEZNQnNaZEc5WDBhbHRwSWhQdWJEZ1c2Vy1mbGx5eVRGZE01NFdTQTBmY2c?oc=5",
-      "method": "gemini",
-      "keyword_alert": false,
-      "items": 8,
-      "new_items": 3,
-      "sources": {
-        "google": "ok (8)"
-      },
-      "already_sent": false,
-      "fingerprint": "1af51b475ae40739"
-    },
-    {
-      "symbol": "M&M",
-      "company": "Mahindra & Mahindra",
-      "verdict": "neutral",
-      "reason": "No material news directly impacting Mahindra & Mahindra in the headlines.",
-      "headline": "Indian shares may open marginally lower after Fed rate hike - Livemint",
-      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNenJkbUc5VUY1aWp3Rk9DdTJodHVQb2RiYUh6dDk3TmxZdElfdGVCVzR1ZEF3aUVWQVZTdk9XSmFXenNLTTlyQllzT3R6S3pKSlJoZTY4YW8tUWtjdDFQZ1RrMlEtdFM1eDNxS1dKMjJ6MmlId1N0UURTdUpMajlibDZEeVQyYTlLektwaU1xMzg2TFV2WVBuTVY4NmU0bjF1WHVWMVFMSnI1VVUteUs3YXFhRVNzQkJMbEhacndWYmhuWlBNdXFhdtIBzgFBVV95cUxOdUdVN2pDVnlUSTRyeG16R2pYV19aQ18tdGNWV29acTQtRGRKZk9nR09HdjJnSE1lajJlTjJlay10QVRiSHhxSnl3cDRYM2gxQW1jWURUSVJ0Q0FsZmNYcmFCTkxjRzhldWFrWFUxVW4yR1NsMWxSN2w4RzhWbEVsS1gyWFBVdVJvVlRUMkxXbFZIVkNwNDRGX2NkamhxWWQ1UEhXSXJ5b3pUQjNVMlhJV1NuWGpBTUZsUUVhX1JHZEFwMWJrSGZjVVdxV3R5QQ?oc=5",
-      "method": "gemini",
-      "keyword_alert": false,
-      "items": 8,
-      "new_items": 5,
-      "sources": {
-        "google": "ok (8)"
-      },
-      "already_sent": false,
-      "fingerprint": "5c77ed7ed7b0bb9f"
-    },
-    {
-      "symbol": "NH",
-      "company": "Narayana Hrudayalaya",
-      "verdict": "neutral",
-      "reason": "Routine educational article and repeat mentions provide no new material financial facts for existing investors.",
-      "headline": "[The Economic Times, 10.0h ago] KYC and KYB: Narayana Hrudayalaya – What a new hospital bed costs, and who pays for it. Part 2 of 3 - The Economic Times",
-      "link": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxPejBSOUYxdnFMSE5icTBycVN5R3BqREhlN296b1VNckZ3SXg4NGtZSGpyOFlaczd2c05VQVdFRVFqakJOaUlsSHJBanBpdFJ3Y2VTYXNnUzBHUWtjN01ZT3RjZEM2eDNheno4NE9JMUN0dXMxTlA3T24yX3dZWC1ZTmpScGpWa29oSTd6MEhzbUxtdDVpQkNjWVR1UU0tQlJtMUNob2V6a3g5MHAtcktsX3RNYzJDYUsxVjNHYy1rWWNZYjFCbjd1Q3d0T2FLdVVubFpxZkdtVVh3dFMtUjZteG1zRVFvMkNabWUwR0EyVkRBSktZcHfSAfYBQVVfeXFMT3owUjlGMXZxTEhOYnEwcnFTeUdwakRIZTdvem9VTXJGd0l4ODRrWUhqcjhZWnM3dnNOVUFXRUVRampCTmlJbEhyQWpwaXRSd2NlU2FzZ1MwR1FrYzdNWU90Y2RDNngzYXp6ODRPSTFDdHVzMU5QN09uMl93WVgtWU5qUnBqVmtvaEk3ejBIc21MbXQ1aUJDY1lUdVFNLUJSbTFDaG9lemt4OTBwLXJLbF90TWMyQ2FLMVYzR2Mta1ljWWIxQm43dUN3dE9hS3VVbmxacWZHbVVYd3RTLVI2bXhtc0VRbzJDWm1lMEdBMlZEQUpLWXB3?oc=5",
-      "method": "gemini",
-      "keyword_alert": false,
-      "items": 3,
-      "new_items": 1,
-      "sources": {
-        "google": "ok (4)"
-      },
-      "already_sent": false,
-      "fingerprint": "d9a17651b5ca07a4"
-    },
-    {
-      "symbol": "RADICO",
-      "company": "Radico Khaitan",
-      "verdict": "neutral",
-      "reason": "Headline repeats earlier news about Delhi excise policy price hikes.",
-      "headline": "[Outlook Money, 18.0h ago] Radico Khaitan, United Spirits And Other Liquor Stocks Fall After Delhi Cabinet Proposes Up To 25% Price Hike - Outlook Money",
-      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNTDBaYzN5STVESzZVUWpfalN1VVZPWGY5eDdLU3FwZkJHUUNPNEo2eEhkc2UxT1NOcFBGRi1aX01NcEtCb19mdmVPVlgwbzhQanVSZGtWS2hIT2dfM0xVdkZoZDdyZ1NnX1FhaDFCSndNRHEtZEljd3hLSHdwbnFWVUV3Q2VCSXFva09WUk1MYWFIUENXYmFxcHJUcWtTWDEtUjNpcFpGb9IBtAFBVV95cUxQTlFXRmNWZ2NqMFRyV1dqVmptVDFIYzFFd3lrWnBPNUM0WGN6aGxNQkhHVXd1OVNyYVdfZ1BnZ3NMODJCMEhsaGhkU1Qwc1JLOFVtSkxpM3lTcEs3Mml6dDdzYTI3VGNqX25xb0c5ZGVmSGtsT0JXdTB6cnhLMXFreDF4bW81cGdJT05NcXdaU2YydlVNWEE2SThhaU5GbWtoQy1seU5hZnpSZXM2aFlKWF82Wkk?oc=5",
-      "method": "gemini",
-      "keyword_alert": false,
-      "items": 4,
-      "new_items": 1,
-      "sources": {
-        "google": "ok (8)"
-      },
-      "already_sent": false,
-      "fingerprint": "ce63f0b2b4f7ee64"
-    },
-    {
-      "symbol": "SHRIPISTON",
-      "company": "Shriram Pistons & Rings",
-      "verdict": "positive",
-      "reason": "SPR Auto Technologies upgraded to buy due to strong fundamentals and technical improvement.",
-      "headline": "[MarketsMojo, 6.7h ago] SPR Auto Technologies Ltd Upgraded to Buy on Strong Fundamentals and Technical Improvement - MarketsMojo",
-      "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQMDlCeEFPVVZKTDRDWWc4QjVMeWlMeENVeU05aE9YYThPaHkwTFhsNm5CR181eDlkUU1laGhkNXdrcGRyMk5TR2hEQjl1UU9LaFYzYWE0SV9yTGpGazFKcDF3MTdPY096ZHpYamYxUlFoc0llQ1RFQmdVV1hLR3lTUVFicVVMMFAzajFxaUhwekFsQjNfNDBkUUNUaURBMU9qNG1jLXBKVHFlYTU4amE4QUJGaEoxV0o3enAzb0dsbEZGdzZIVzFkVVJZZEkwYlExQloyVnd6a1hyYjBON0dtM1JISG53V3M?oc=5",
-      "method": "gemini",
-      "keyword_alert": false,
-      "items": 4,
-      "new_items": 2,
-      "sources": {
-        "google": "ok (7)"
-      },
-      "already_sent": false,
-      "fingerprint": "c476e6cc3a47f2d3"
-    },
-    {
-      "symbol": "TATAPOWER",
-      "company": "Tata Power",
+      "symbol": "BSE",
+      "company": "BSE Ltd",
       "verdict": "negative",
-      "reason": "Tata stocks fell following the Tata Sons Chairman's exit announcement, raising corporate governance concerns.",
-      "headline": "[ANI News, 12.7h ago] Most Tata stocks end lower after Tata Sons Chairman Chandrasekaran's exit announcement - ANI News",
-      "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQNlNiTFJCbHc1Y05MN3VHeUlNMTFPT2RQTmk1ZFR5dlNXaGdXMXdKVHFKRmJwX3VuRHFMN3hoUTBoVmktakpYcGljQzRROGpmVWgweTVqeFI5Y044dF81V293ekhfOTFxRjdkUHJrUkZSbXpOWWJRdVhPM3hwRmZjLVNuLTRJSWVuY2FZTy1NQV8yV1RhTk9TMUJNQzNSUFdpY0RzNEl4UE1NdnVpbHNwZVpRalVXMTlsb2ZyY0cyYmMxSmpNcmg0S3lNa3E4TzZWRjN3MXVMOGs2UEHSAdsBQVVfeXFMUDZTYkxSQmx3NWNOTDd1R3lJTTExT09kUE5pNWRUeXZTV2hnVzF3SlRxSkZicF91bkRxTDd4aFEwaFZpLWpKWHBpY0M0UThqZlVoMHk1anhSOWNOOHRfNVdvd3pIXzkxcUY3ZFBya1JGUm16TlliUXVYTzN4cEZmYy1Tbi00SUllbmNhWU8tTUFfMldUYU5PUzFCTUMzUlBXaWNEczRJeFBNTXZ1aWxzcGVaUWpVVzE5bG9mcmNHMmJjMUpqTXJoNEt5TWtxOE82VkYzdzF1TDhrNlBB?oc=5",
-      "method": "gemini",
-      "keyword_alert": false,
-      "items": 8,
-      "new_items": 5,
-      "sources": {
-        "google": "ok (8)"
-      },
-      "already_sent": false,
-      "fingerprint": "7fbe07c901c42029"
-    },
-    {
-      "symbol": "TI",
-      "company": "Tilaknagar Industries",
-      "verdict": "negative",
-      "reason": "Delhi cabinet's proposed up to 25% price hike triggers selloff in liquor stocks.",
-      "headline": "Radico Khaitan, United Spirits And Other Liquor Stocks Fall After Delhi Cabinet Proposes Up To 25% Price Hike - Outlook Money",
-      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNTDBaYzN5STVESzZVUWpfalN1VVZPWGY5eDdLU3FwZkJHUUNPNEo2eEhkc2UxT1NOcFBGRi1aX01NcEtCb19mdmVPVlgwbzhQanVSZGtWS2hIT2dfM0xVdkZoZDdyZ1NnX1FhaDFCSndNRHEtZEljd3hLSHdwbnFWVUV3Q2VCSXFva09WUk1MYWFIUENXYmFxcHJUcWtTWDEtUjNpcFpGb9IBtAFBVV95cUxQTlFXRmNWZ2NqMFRyV1dqVmptVDFIYzFFd3lrWnBPNUM0WGN6aGxNQkhHVXd1OVNyYVdfZ1BnZ3NMODJCMEhsaGhkU1Qwc1JLOFVtSkxpM3lTcEs3Mml6dDdzYTI3VGNqX25xb0c5ZGVmSGtsT0JXdTB6cnhLMXFreDF4bW81cGdJT05NcXdaU2YydlVNWEE2SThhaU5GbWtoQy1seU5hZnpSZXM2aFlKWF82Wkk?oc=5",
-      "method": "gemini",
+      "reason": "Article highlights BSE's struggle against NSE dominance, hurting investor sentiment",
+      "headline": "Why Does NSE Dominate 91% of Trading While BSE Struggles to Compete? - FlipItMoney",
+      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQODJTdFdzLU1OVE9udDBsV3RtNkFNZko5c2lXVGhENEhfZXBXd0pQOE1tV3dRUk5ZNmk2NjB2S3RlRzZpUjdNMUJ5ZVRTNW1VSnNCbGUzQTJWeFo4WW5SMF9EbmdJRHZ0TldvTlA4N3FqWGZZVlpMZnFrdzgtWE1pZ0w0SmstZDZCUXZNZkwydGE2WjlRcGg3Ug?oc=5",
+      "method": "groq",
       "keyword_alert": false,
       "items": 8,
       "new_items": 6,
@@ -194,7 +41,160 @@
         "google": "ok (8)"
       },
       "already_sent": false,
-      "fingerprint": "2a92446170b4378d"
+      "fingerprint": "a27b305c4ffde7c4"
+    },
+    {
+      "symbol": "GOKULAGRO",
+      "company": "Gokul Agro Resources",
+      "verdict": "neutral",
+      "reason": "The headlines pertain to unrelated companies and contain no material updates for Gokul Agro Resources.",
+      "headline": "[Upstox, 10.3h ago] VISHWAS REFOILS & CONSUMER LIM Share Price - Upstox",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5UWlh3OUh2a0tTbS1hZldjWjZqTENwRmhfZFZfMkEwXzJwSHVSb2Frb3ZRMkNmcXlNWHEzYUVhcll3UE9IU3NKajVIdEFqSkFtMWpyaDVfVVZYYnkyOXpmUFVIOTNpYTJtajctSlJmUVFwOXpKcmc?oc=5",
+      "method": "gemini",
+      "keyword_alert": false,
+      "items": 2,
+      "new_items": 2,
+      "sources": {
+        "google": "ok (8)"
+      },
+      "already_sent": false,
+      "fingerprint": "ef63cac35990b7c0"
+    },
+    {
+      "symbol": "HBLENGINE",
+      "company": "HBL Engineering",
+      "verdict": "neutral",
+      "reason": "The headline discusses a routine share price rise streak and valuation view without new material catalysts.",
+      "headline": "[Univest, 12.4h ago] HBL Engineering Ltd. Share Price Rise Streak, valuation view - Univest",
+      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOMGJWZEtPWW1UYjh6bzVfdXV1bzJJMi1hQ2tnZ1BzdFJCMnNCWnFrMnBpTUZXNGtBbTJEbU1kOW44bkVId3gzb0pEZ2NGdVBvZEYtUHliaDlYLWVLZlBIelZ0ZE9KZjRjX01EM05xZU5mT2UwVjdSbmRsRnFZWTJjVDhuZU03NW5RUFE?oc=5",
+      "method": "gemini",
+      "keyword_alert": false,
+      "items": 6,
+      "new_items": 3,
+      "sources": {
+        "google": "ok (8)"
+      },
+      "already_sent": false,
+      "fingerprint": "7704f74257f5bc99"
+    },
+    {
+      "symbol": "HSCL",
+      "company": "Himadri Speciality Chemical",
+      "verdict": "positive",
+      "reason": "Himadri Speciality Chemical announced its first-ever 1:5 stock split, acting as a positive catalyst.",
+      "headline": "[The Economic Times, 6.8h ago] Stock split alert! This midcap chemical stock announced its first-ever 1:5 split. Should you buy? - The Economic Times",
+      "link": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxPNnpTSk1uWmVJdWxmTXZmTkJ4bjJHVTFDSjQzWGxoSV94QlVFNmhQNloyeE9ORGR0a05BQV83dkdFWWhzOXFhaXNqV0w4Q1pzYmhHNHpxckZDeGc2SnVQOW9HUHhrZndSWmYybzBhMW12eGxLcjVlWEZYQ0xOenVuMThBRkFRN1NqMzNSbWI1VU0xcWRkNG1PYnlNTEdnSG4yTzFGQUU0VW1MV1JlVS1SZXZWNFI2MnRBNzhuQmgyTGt1Q1k5MWF0bVZLd1BlMWJpakM1MTNKOGw3WXExa0ZuYmxPdlhwLWZzZnYyWF94TWdkeVRZZkhMQUJUd9IBgAJBVV95cUxNSDRYYk9COWdkQU1PandWQXVtSHV1QmRHQXJHNFp0dDNfMXNKdUNzcHk5YkFkeE5XQW5xYjR0S0V2MTMxLTZsdk5JM0VyakFSY1YyRTlXNGU2TVVNeTlnLW5uSEdNUjcycG1RcEg1Nl9FenpNVUJ2cUN4LTRyYU5kYWliakV0UHJOdVd4S2xGNkU0ZDFCOXJEWlJVWDBobXVJQnUzOFZLMGxSWDc0WDV4V0RIM0U1ZHJ6c2dmNXA1eE9LZmxQVGIxdEJjSnhWdG9LWUdfZ1Jod1RVRnVKZVpfaUZxUXZaeWtHRFcyZndRcEJWRUU0dlNNVWlfOUJoNWNw?oc=5",
+      "method": "gemini",
+      "keyword_alert": false,
+      "items": 2,
+      "new_items": 2,
+      "sources": {
+        "google": "ok (8)"
+      },
+      "already_sent": false,
+      "fingerprint": "14fca4811ebd2a11"
+    },
+    {
+      "symbol": "M&M",
+      "company": "Mahindra & Mahindra",
+      "verdict": "neutral",
+      "reason": "Routine corporate announcement regarding an upcoming investor day and a minor stock gain in a flat market.",
+      "headline": "[scanx.trade, 3.1h ago] Mahindra & Mahindra to host investor day in Mumbai on March 8, 2027 - scanx.trade",
+      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOVGpodXR5d2NFRUloeE9uUHBiOHVXZEllWXpPc0VkOUsyTXpUeHpYQUFocHJSeURIWjhlR3lvUHdqd1laeVpYcXJpUDRKMmY3ZXhldVFtbmZEbzFVbGJJbkZfUUtfT1pjUi1xa1U1WmtCcGx1UVFGY3pCb05qdjVpOWpjb0ExRXNsOGFuTTNqX2I0eWxQa2lqNVRka0pjU3BmNE9NTFcwNXl0UkZIbWk0OU5B?oc=5",
+      "method": "gemini",
+      "keyword_alert": false,
+      "items": 8,
+      "new_items": 8,
+      "sources": {
+        "google": "ok (8)"
+      },
+      "already_sent": false,
+      "fingerprint": "f8a764c8225e01b9"
+    },
+    {
+      "symbol": "NH",
+      "company": "Narayana Hrudayalaya",
+      "verdict": "positive",
+      "reason": "Strong technical momentum pushed the stock to a fresh 52-week high.",
+      "headline": "Broad-Based Technical Strength Lifts Narayana Hrudayalaya Ltd to 52-Week High of Rs 2097.9",
+      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNX3Z0UGt3VnVQWU53S3Atd3h6QUFNWEJIZEpqYWFmNWZQcWlnbzlvTUcwMlZKMjVpa2hLU2gxd3dwdnNUY1pFVFQ4cnF1ZmFzSGlPSU1PQjJNVV82NDdsbmhObFBBNFdlZV9PdGg0Y0FUWkxGNVdERDFsSUVIanVNQjNrcjhSX1pTN2RWVWFVanhfYVFlVWJXQ2liUmNYN2VZbGgwMEJsNUo0MEZfalZlemNEaDNyUQ?oc=5",
+      "method": "gemini",
+      "keyword_alert": false,
+      "items": 4,
+      "new_items": 3,
+      "sources": {
+        "google": "ok (6)"
+      },
+      "already_sent": false,
+      "fingerprint": "b605325bd63e3b29"
+    },
+    {
+      "symbol": "RADICO",
+      "company": "Radico Khaitan",
+      "verdict": "negative",
+      "reason": "Delhi proposed a 25% liquor duty hike, causing shares of Radico Khaitan to fall.",
+      "headline": "[Aabkari Times, 4.9h ago] Radico Khaitan, United Spirits, United Breweries Shares Fall After Delhi Proposes 25% Liquor Duty Hike - Aabkari Times",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPeWpFU1NmbWRUWHNpZmFJWWJQeUFISS1CNURoNTlyeHhDUjFyNlZmYkZuOVA1UW5BZ0R6RUNlMnA2d2tvRXV1R1Q4WGVYS0stSlRLVE1wa2wwLUZhMy1LVGVDVGpIQndxcG5jVnQyMm1vel9CXzJpa3VlU0hUajBLN0Y0U1cwQ3VWWnlqQVhSVHlxSHIwY2Y1bVpsOW5pc1FlZmFsMnIyWQ?oc=5",
+      "method": "gemini",
+      "keyword_alert": false,
+      "items": 1,
+      "new_items": 1,
+      "sources": {
+        "google": "ok (8)"
+      },
+      "already_sent": false,
+      "fingerprint": "444698113215b49b"
+    },
+    {
+      "symbol": "SHRIPISTON",
+      "company": "Shriram Pistons & Rings",
+      "verdict": "none",
+      "reason": "no new headlines",
+      "headline": "",
+      "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQMDlCeEFPVVZKTDRDWWc4QjVMeWlMeENVeU05aE9YYThPaHkwTFhsNm5CR181eDlkUU1laGhkNXdrcGRyMk5TR2hEQjl1UU9LaFYzYWE0SV9yTGpGazFKcDF3MTdPY096ZHpYamYxUlFoc0llQ1RFQmdVV1hLR3lTUVFicVVMMFAzajFxaUhwekFsQjNfNDBkUUNUaURBMU9qNG1jLXBKVHFlYTU4amE4QUJGaEoxV0o3enAzb0dsbEZGdzZIVzFkVVJZZEkwYlExQloyVnd6a1hyYjBON0dtM1JISG53V3M?oc=5",
+      "method": "-",
+      "keyword_alert": false,
+      "items": 2,
+      "new_items": 0,
+      "sources": {
+        "google": "ok (4)"
+      },
+      "already_sent": false,
+      "fingerprint": "690b9b2e45b6ecb6"
+    },
+    {
+      "symbol": "TATAPOWER",
+      "company": "Tata Power",
+      "verdict": "neutral",
+      "reason": "No material impact on Tata Power",
+      "headline": "Tata Sons writes to RBI promising to list within 180 days of getting shareholder nod",
+      "link": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxOZWtaRm11S1NUdjdnWjBwb1ZDMlE5SHBiUlpTNWhrc2xqZ1dxSUlwdWZSbHZBM0FfZlZhN2VnZ0xlNkdRcjJDdXdNQlY3VHJORFE5Tm9zcFd5ei0wZVBZcjByMmFXSnI5MXJLWVNFYzFuUWRadkVXcDBsYXFQQW9fOHBlR1hfNTI0bEZLY24yUmdsbEFOdXFnRmdSczQ1OTJrd2tfU2JKMHdWcWVkTldldG1feU0zTVBaRWh6cUFmOFBBNGFGdEY2TnJneVphbmpVX0ZYTFdfT3E2MDR1U1J6MWtaX3lyZGVxWHFQOVY2US1Tb0dV0gH0AUFVX3lxTE5la1pGbXVLU1R2N2daMHBvVkMyUTlIcGJSWlM1aGtzbGpnV3FJSXB1ZlJsdkEzQV9mVmE3ZWdnTGU2R1FyMkN1d01CVjdUck5EUTlOb3NwV3l6LTBlUFlyMHIyYVdKcjkxcktZU0VjMW5RZFp2RVdwMGxhcVBBb184cGVHWF81MjRsRktjbjJSZ2xsQU51cWdGZ1JzNDU5Mmt3a19TYkowd1ZxZWROV2V0bV95TTNNUFpFaHpxQWY4UEE0YUZ0RjZOcmd5WmFualVfRlhMV19PcTYwNHVTUnoxa1pfeXJkZXFYcVA5VjZRLVNvR1U?oc=5",
+      "method": "groq",
+      "keyword_alert": false,
+      "items": 8,
+      "new_items": 7,
+      "sources": {
+        "google": "ok (8)"
+      },
+      "already_sent": false,
+      "fingerprint": "c86926a0e183ba7d"
+    },
+    {
+      "symbol": "TI",
+      "company": "Tilaknagar Industries",
+      "verdict": "negative",
+      "reason": "Delhi's proposed 25% liquor duty hike triggers a sector sell-off, impacting Tilaknagar Industries.",
+      "headline": "[Aabkari Times, 4.9h ago] Radico Khaitan, United Spirits, United Breweries Shares Fall After Delhi Proposes 25% Liquor Duty Hike - Aabkari Times",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPeWpFU1NmbWRUWHNpZmFJWWJQeUFISS1CNURoNTlyeHhDUjFyNlZmYkZuOVA1UW5BZ0R6RUNlMnA2d2tvRXV1R1Q4WGVYS0stSlRLVE1wa2wwLUZhMy1LVGVDVGpIQndxcG5jVnQyMm1vel9CXzJpa3VlU0hUajBLN0Y0U1cwQ3VWWnlqQVhSVHlxSHIwY2Y1bVpsOW5pc1FlZmFsMnIyWQ?oc=5",
+      "method": "gemini",
+      "keyword_alert": false,
+      "items": 3,
+      "new_items": 1,
+      "sources": {
+        "google": "ok (8)"
+      },
+      "already_sent": false,
+      "fingerprint": "dba2010ea00c029f"
     },
     {
       "symbol": "VIJAYA",
@@ -208,7 +208,7 @@
       "items": 0,
       "new_items": 0,
       "sources": {
-        "google": "ok (4)"
+        "google": "ok (1)"
       },
       "already_sent": false,
       "fingerprint": "2c416c2ad1c5f975"
@@ -216,44 +216,44 @@
     {
       "symbol": "WAAREEENER",
       "company": "Waaree Energies",
-      "verdict": "positive",
-      "reason": "Stock upgraded to Hold due to technical improvement and valuation appeal.",
-      "headline": "[MarketsMojo, 8.2h ago] Waaree Energies Ltd Upgraded to Hold on Technical Improvement and Valuation Appeal - MarketsMojo",
+      "verdict": "none",
+      "reason": "no new headlines",
+      "headline": "",
       "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPcjJLVzQxMExEckw3RW1sX25TaDFMYkxMcUw5TURodXgyMTNfZWxsRzlsVXBxX3E1Z3hPWjRKTy1ENjVJUFppUVJXbjNQUjJEbVdTUmJzOTRoU0otMUROQ3U5TU42NFViSmh0N0JTZWNzUTEzNG16QUJmY2VYdEtIRDlaQ2NqS0x6eG5iZTlEcXBLTUo0MWNVZ0tHLXM0UGdZc09JTjRaSUF3UDlUTDFjZVRaS1ZvbC0zMTVrYlUxUlMycGRmV3I1SVhzZ3VjSHFtT1VqTV9Wb3h2WUYt?oc=5",
-      "method": "gemini",
+      "method": "-",
       "keyword_alert": false,
-      "items": 6,
-      "new_items": 1,
+      "items": 2,
+      "new_items": 0,
       "sources": {
         "google": "ok (8)"
       },
       "already_sent": false,
-      "fingerprint": "61f359534e779cdd"
+      "fingerprint": "f09b04ca76ed8f3b"
     },
     {
       "symbol": "JIOPLATFORMS",
       "company": "Jio Platforms",
       "verdict": "positive",
-      "reason": "Reports highlight strong profit growth projections and a higher target price for the parent stock.",
-      "headline": "Jio’s profits could double in 3 years. Is Dalal Street underestimating its cash generating power? - The Economic Times",
-      "link": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxOSUNNVjlTcGZ5Vy1SZkFXbHV5ei00a0IwRW8ySmtPMGVGS2dRSkV4QUtmajFYVUVMdVFBd0pFaDhBNU9DWmxObk04S09ab1lXdVJTZWRTb0dJZHVDQW1OUHNuYW5aRjhuREkzaEhaQWVkbjRvRm5GSkhLeTNrdUFiS0VSSlQ1dWlHdE1NRWYzTGhMcE9GRnhvS0hyaEdaT0sxMVYyWk9DQjVVRnM1NHFucTMyWVRrWVRlOEFLSGdQMFZiQ19rZndnS3BDVTc2Zkh6STZzd1VMek1GWFc2cDVNOWVLWURwa3RvSXdwYUFsXzQzMmdpY044a0RVWFbSAYICQVVfeXFMTXVIc1UySVQ2cGRTdkRMcTJkU2ZfaGpPZk8yVkJEblZudTh3N1dIYjdjNTAzbllZcFRRTjE1Tnh6WkwzdkloQ2hFalVUTFQ0eHV5ckdWdmtnMU9Kdm5SV1lkT0RSeHhZZm1DdnhuLUtYUHRQeG1uRkxrR2pZMTJYWmZGWVlJMDd2dWFPS0syZzdDeHVqVm15dDNQa1dEWlI1SnZ1Wkw2Ui1IYko1YmMzWWxyT3lmU1pGMG90d0p4a3BnNWJTQm1KV1JpZE12cUJwT3h0NXQxSTRVODYwM1dhcDRqZTV0M2ttNjNTNGR1blJ3bmoxdEJUWExaRC02aF9oSGtR?oc=5",
-      "method": "gemini",
-      "keyword_alert": false,
+      "reason": "Strong market‑cap surge and 40% rally outweigh short‑term 3% dip",
+      "headline": "NSE market capitalisation crosses Rs 6 lakh crore, shares surge over 40% in two months",
+      "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPUkpBZ3RFS2xNTHBxaV9RVnVKZDY4Q1ZOUkhGWnNKME1hdmJJTjRwSm5sSHB4WUpvaFBxWDlKb2RqOUFCc29sRWpFYWdabF85RmE0OW42UDhCaTV0amdzeFBJVEVXemRaQVh2TDVVMkZZZ292eG5UZjB1ZExyZXc5MkQxN0NEUGl5bzdQNVRkTkY0VXdsSm5OY0R0Q2NoQWE2UEdHX1JkdERWcjBqYW5rVDVFQnA2dzN1emtrTkpEMm9VbmxSYm9jck1OWHp4WkU0WDZpckJYSjRlRHJobmZZRUhuZzJKTUlfeDYzUTFISdIB9AFBVV95cUxPQlhLWEtWUVd1bFU0cV9Ja0NSaEUyaTBGUXloNmJSanNJenZfZDhhRGhTcXVMRHpCeVl5TjdUbGNiajFGMkxRLWhUQ0JjcHNiV2VJeVRGNEx1czByMGFjUVFUM1V3bnR1Tk5zdUt0SzdxVmxqalozblAtSTg5MVFOZ1EtQUZzUHFlekk2LXhJVWZFTkJ4SUpZTWtGcTlKY08zeVJiWVU1YkZxZHBGQnRGeTFvMVdZcUZYVEI4WHJwak9WV29FdHQtOUFYUWlxanhra2RvdVpUcEJnOUIwcFFiU20zUGR6SElWTjFSMUR5QmNzMkhB?oc=5",
+      "method": "groq",
+      "keyword_alert": true,
       "items": 8,
       "new_items": 8,
       "sources": {
         "google": "ok (8)"
       },
       "already_sent": false,
-      "fingerprint": "5b9251cbaa8af3de"
+      "fingerprint": "786eaa8ff0efdd0f"
     },
     {
       "symbol": "MAFANG",
       "company": "NYSE FANG+ big tech stocks (Mirae Asset FANG+ ETF)",
-      "verdict": "neutral",
-      "reason": "Mixed market signals from Fed rate hikes and delayed Nvidia 10-Q filing balanced out.",
-      "headline": "U.S. stock futures rise after Nvidia files delayed 10-Q, Fed hikes rates",
-      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPaDk4OHN0R0dTZUpOSTgtRUpBcUdzT3Bjell4dmxHajUtcnF4eXI1bkVFVmxWOUl6VVd3djJfQkkzQnA0SlRkMi1aaWxINTFqcWkzNXIzZ1VRNFFqYkhWa0ExbnFtUTFzSHhWZDVWUnUyV1RUVVJMUmxDWXdjNWtyMFdfaEp2TnRGblBlZTVaZU9QZ1hjd2tV?oc=5",
+      "verdict": "negative",
+      "reason": "Wall Street declines due to tech weight and Nvidia drops, negatively impacting the FANG+ index.",
+      "headline": "Wall St declines as tech, industrials weigh; rate-hike bets build after data - Reuters",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNWDdDZ2hodmNZQ3dVQmVNajJUalNUekI1anpPUUJhZDg2aENDRUl6dXVZVjAwemhDT0pBVUhiU0JZQ1VTVGdyeTV3bThRbk1ZLVBPMndZM3JTUWtzUllOZWVzb091V3Vwem5sSFN0LU5oSkJFME83TGQwUElITmlWcHgyUE1DSFROZllqd1d5OFJMVnJERmtQczkwWFp5VVVqUjVYVGV3Y29yQQ?oc=5",
       "method": "gemini",
       "keyword_alert": false,
       "items": 8,
@@ -262,32 +262,15 @@
         "google": "ok (8)"
       },
       "already_sent": false,
-      "fingerprint": "9ccbc7dcd886a267"
+      "fingerprint": "b8d03c252aa7050b"
     },
     {
       "symbol": "MON100",
       "company": "Nasdaq 100 (Motilal Oswal Nasdaq 100 ETF)",
       "verdict": "negative",
-      "reason": "Federal Reserve rate hikes and signals of more to come caused broader stock market declines.",
-      "headline": "Stocks Fall as Fed Hikes and Signals More to Come: Markets Wrap - Bloomberg.com",
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOcVg1NDdHUlE5TlFVZ3VmbFIySHQycGUwN2ZEdlRrNEVjZEpmNUhqbFRWeUlCQWZMU3RCNC1uM0IxdTVGNzF5X1dybGJNNWhiVURDODdSMzVDbHQtSHRjczF3WG5pdkVDUGV4cUJRa05ONllLZDB3RVNOdHpSLTdLelEtN3ZyMFQ2cV84Z1VIWHo5U0JT?oc=5",
-      "method": "gemini",
-      "keyword_alert": false,
-      "items": 8,
-      "new_items": 8,
-      "sources": {
-        "google": "ok (8)"
-      },
-      "already_sent": false,
-      "fingerprint": "7a418b2c4ead8b8c"
-    },
-    {
-      "symbol": "SILVERBEES/SILVERIETF",
-      "company": "Silver price (silver ETFs)",
-      "verdict": "negative",
-      "reason": "Fed rate hikes likely pressure silver prices lower",
-      "headline": "US Fed hikes interest rates: What it means for India, rupee, gold and silver prices",
-      "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPN1pUakJrTTN5QmE4OUJwUU5NS1FTLURtUXhvTkJFV1hkZXJMemk2d3I3OG5BOEM5ZlZ5c1FPS3RKU2dRWHczRlFrLV9FQzdnVC1mMDFLUmd3MkQ4SXB4RU1QTzN6U1NwVzJqaGg2b3NMU2haaWhGaHNZcVE3NXFqTEk4cXBFTlB3M3ZGakkyNW8wNE12Z2M3ZDVnN0VCX1hHMmFGcTNLaWFlX1U1TXhjUzYzT0RkQ3NvNndBRGFFcGY5ZWU4cnRXV2RteEfSAdIBQVVfeXFMUDk0TEFfTUxNREoxMkRuRUNkUXVvVXdGd3dab2FTdjd4WHE2SUFwSmxhXzhHeGdJVzdSNHRWYldFTHU5SEtzQ0xraE9qMmpZS1k5UGttM1dnV3YtNVl2eXFIZnFHMFpfUW9fZzVYdG1CanJXSUM5ZWU3WExQSkZ0TGpYMGlSSWJmWUxrWmdTbVhPSEVPWFJTR0RmdE5INTdaRXpabTZOeDQwWmVENVVJRFNfUHdhQ3NhblNhWmZCTVFyZS15QkM5d3RCSUc5SGdyVkJ3?oc=5",
+      "reason": "Broad tech weakness and falling Nasdaq futures suggest index decline",
+      "headline": "Nasdaq 100 Futures Fall as Nscale’s Cash Crunch Hits Sentiment",
+      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPUlJQSXFjVnBBS0xOVV82UlpnSV9Hdy1kLTJrS2VLdXV6OHVra2wxTUMzdzJESlozTkxPM1VKVEh5dmxUeXJnVjFpZHZLdEhWNUc1R0FOckFsLURCNlEwNEdPZzFQWFJrWVJZSGF0OTh3Q2JCQk1PSEcxNlp3cTF1ajFKaExZSzY2eHZTQk9MeHl4YzFuUzBYLVROOTZvTVhUbGVDNF9sSlZYNk5ySEJNUUtnWQ?oc=5",
       "method": "groq",
       "keyword_alert": false,
       "items": 8,
@@ -296,7 +279,24 @@
         "google": "ok (8)"
       },
       "already_sent": false,
-      "fingerprint": "71b646b061f501e1"
+      "fingerprint": "4e5fb5a61f41e901"
+    },
+    {
+      "symbol": "SILVERBEES/SILVERIETF",
+      "company": "Silver price (silver ETFs)",
+      "verdict": "negative",
+      "reason": "Gold and silver prices fell due to US Fed rate hike concerns.",
+      "headline": "Gold & Silver Prices Fall on US Fed Rate Hike Concerns - Rediff MoneyWiz",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQNWJLTEltT1drWFdSMEFKQ0F0SG1DRjNnVXQzN0RZTEU1MXBCVmxNTGhBYUlhaGViX2JnWU1acG0zUjN4Nmc0cTFSZVdIWFRfTnlKMVlYcFZyRkthTEE4VnJlVnlheWRueVNFSmpKMENJUWhnY1RXemJsa1B5OHduYmFISExmeGlzd1pobWJvVGl5Z1RUVElLWF9ZbkhmLTNlOFBZaFNZY9IBrAFBVV95cUxOUVdDX1prWm9IZGhNYnNhY203OEdUSWVfeWhONElpQThxMTY1OENPeGVhUWdLdThsWUJOeFZBSS1xaFh0U2w5VC11YWRFRmgxcUlqOUdrNk5hLUhZbTFkWXMyRGd0RG12UGxUdTE5TDhMVks2V09feDJRMWZFZXRleWIyekVUc0pYTThsckVYeEFsWXQ0aWktelpYNFRaQTJXUXVnRFk2NE9leFdn?oc=5",
+      "method": "gemini",
+      "keyword_alert": false,
+      "items": 8,
+      "new_items": 6,
+      "sources": {
+        "google": "ok (8)"
+      },
+      "already_sent": false,
+      "fingerprint": "e8fa8215e2ceab73"
     },
     {
       "symbol": "ADANIPOWER",
