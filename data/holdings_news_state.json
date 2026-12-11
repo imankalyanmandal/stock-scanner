@@ -264,7 +264,6 @@
    "c476e6cc3a47f2d3"
   ],
   "TATAPOWER": [
-   "df553650462d661c",
    "3c8acfa103bd7e7e",
    "8e18526e887e588e",
    "ae554e278e15a2d0",
@@ -293,7 +292,8 @@
    "07805099c391cb90",
    "7fbe07c901c42029",
    "c86926a0e183ba7d",
-   "b528a49ea01f8e12"
+   "b528a49ea01f8e12",
+   "adf19af3aaba3883"
   ],
   "TI": [
    "1c95baee119d808d",
@@ -424,7 +424,6 @@
    "cc65c08bffff4443"
   ],
   "MAFANG": [
-   "fe131753536f5a59",
    "de33273a28de2585",
    "3b57aa96428c2e38",
    "d6a488a6701fa2a4",
@@ -453,10 +452,10 @@
    "38b46f26030ec923",
    "9ccbc7dcd886a267",
    "b8d03c252aa7050b",
-   "0e580d736548cdaa"
+   "0e580d736548cdaa",
+   "0f7ad6e804e90df1"
   ],
   "MON100": [
-   "52e5400ad30a40ee",
    "f1290c6f6b3227b5",
    "a52e0ee8d3b029cd",
    "5e66004aa4adb6a9",
@@ -485,10 +484,10 @@
    "a7ebb999ed063c11",
    "7a418b2c4ead8b8c",
    "4e5fb5a61f41e901",
-   "16db253664bfa965"
+   "16db253664bfa965",
+   "fe9c9455661699bb"
   ],
   "SILVERBEES/SILVERIETF": [
-   "e1e5b367738f307f",
    "388ac445ec77e5ce",
    "f3a89af40471ffbe",
    "f6517277ba06d860",
@@ -517,7 +516,8 @@
    "4c384320625d46d2",
    "71b646b061f501e1",
    "e8fa8215e2ceab73",
-   "00cecb8583f50be7"
+   "00cecb8583f50be7",
+   "147047f9fe8a1af8"
   ]
  },
  "seen": {
@@ -1151,8 +1151,6 @@
    "spr auto technologies ltd technical momentum shifts amid mixed indicator signals"
   ],
   "TATAPOWER": [
-   "tata group stocks rally as tata sons board gives nod to listing plan",
-   "tata steel pulls the plug on rs 28,000 crore deal",
    "tata group stocks rally up to 12%",
    "stock markets decline amid profit-taking and rbi rate hike concerns",
    "german green steel & power ltd (german) share price",
@@ -1230,7 +1228,9 @@
    "tata boardroom showdown: tata sons' chandra, sp group's shapoor mistry discuss ₹25,000 crore buyback proposal, says report",
    "patel engineering secures nu/inr 4,534 crore contracts for bhutan hydroelectric project",
    "tata investment corp, tata chemicals, other group stocks in focus as tata sons eyes listing within 180 day",
-   "power grid shares in focus as psu forms jv with nepal electricity authority"
+   "power grid shares in focus as psu forms jv with nepal electricity authority",
+   "carborundum universal shares surge 15%, top bse gainer; here's why",
+   "vedanta's anil agarwal says all new entities to remain dividend-paying companies"
   ],
   "TI": [
    "stocks to watch, nov 9: amber enterprises, tata steel, tata chemicals, pharma stocks, adani enterprises, bel, bhel",
@@ -1535,7 +1535,6 @@
    "jio platforms ltd. (derivatives) price (jio/usd) today | live price, market cap & chart"
   ],
   "MAFANG": [
-   "wall street braces for wild swing in broadcom stock",
    "drops for nvidia and other ai stocks erase wall street's gain for the week",
    "drops for nvidia and other ai stocks erase wall street's gain for the week",
    "nvidia shares lead renewed slide in tech shares",
@@ -1614,10 +1613,10 @@
    "u.s. stocks mixed after nvidia ceo’s senate testimony",
    "wall st tumbles around 3% as ai fears jolt tech, more rate hikes seen",
    "wall street’s ai trade faces reality check as stocks fall 3%",
-   "the road ahead for ceo jensen huang will likely be a \"roller-coaster ride.\" here's what a $7,000 investment in nvidia stock could be worth in 1 year, according "
+   "the road ahead for ceo jensen huang will likely be a \"roller-coaster ride.\" here's what a $7,000 investment in nvidia stock could be worth in 1 year, according ",
+   "wall street tumbles nearly 3% on ai fears, rate hike concerns"
   ],
   "MON100": [
-   "stocks settle mixed on rotation out of tech",
    "anthropic to enter nasdaq-100 alongside december reconstitution",
    "nasdaq gains 0.34% to 24,773.02 as chipmakers and cybersecurity stocks rally during jensen huang testimony",
    "12 information technology stocks moving in thursday's after-market session",
@@ -1696,11 +1695,10 @@
    "stock market today, dec. 10: why micron stock fell 4% today despite a massive $35 billion buyback",
    "stocks fall as fed bets, ai jitters rattle trading: markets wrap",
    "[new york stocks] dow, nasdaq fall around 3% on ai funding crunch, sticky inflation fears",
-   "asml vs. dell technologies: which tech stock is a better buy for 2027?"
+   "asml vs. dell technologies: which tech stock is a better buy for 2027?",
+   "first trust nasdaq-100-technology sector index fund (qtec) stock price, news, quote & history"
   ],
   "SILVERBEES/SILVERIETF": [
-   "gold silver price today: 24k, 22k gold and silver rates in india on december 3; check latest prices",
-   "gold rate today, december 3: gold and silver prices rise across indian cities, check latest 24k and 22k rates",
    "gold rate today december 3, 2026: 22k gold rises by ₹265, silver prices jump",
    "gold and silver rate today: gold near ₹1.28 lakh, silver su…",
    "gold silver rate today: 24k gold near ₹1.26 lakh; check 22k, 24k prices in mumbai, delhi and other cities",
@@ -1778,11 +1776,12 @@
    "silver rate today in ramanagara 11th december, 2026 : 1 kg, todays silver price in ramanagara",
    "silver etfs plunge over 4%, gold etfs fall nearly 3% as bullion prices slide amid us fed rate hike fears",
    "silver rate today in mehsana 11th december, 2026 : 1 kg, todays silver price in mehsana",
-   "silver price today, december 11, 2026: check 1kg, 100g and 10g rates in india"
+   "silver price today, december 11, 2026: check 1kg, 100g and 10g rates in india",
+   "silver rate today in bangalore (11 dec 2026)",
+   "gold drops by rs 3.1k per 10 gm, silver down to rs 1.50 lakh per kg on mcx | check city-wise price"
   ]
  },
  "slots": {
-  "2026-11-27-pm": "2026-11-27T16:43:34+05:30",
   "2026-11-28-am": "2026-11-28T03:05:50+05:30",
   "2026-11-28-mid": "2026-11-28T15:26:05+05:30",
   "2026-11-30-pm": "2026-11-30T16:46:18+05:30",
@@ -1802,6 +1801,7 @@
   "2026-12-09-pm": "2026-12-09T19:57:56+05:30",
   "2026-12-10-am": "2026-12-10T09:02:45+05:30",
   "2026-12-10-pm": "2026-12-10T22:03:42+05:30",
-  "2026-12-11-am": "2026-12-11T11:36:57+05:30"
+  "2026-12-11-am": "2026-12-11T11:36:57+05:30",
+  "2026-12-11-mid": "2026-12-11T12:03:02+05:30"
  }
 }
