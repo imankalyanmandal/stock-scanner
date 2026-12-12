@@ -1,50 +1,67 @@
 {
-  "at": "2026-12-12T00:02:45+05:30",
-  "slot": "2026-12-12-am",
+  "at": "2026-12-12T12:00:16+05:30",
+  "slot": "2026-12-12-mid",
   "skipped": false,
   "lookback_hours": 26,
   "sent": true,
   "messages": [
-    "📰 <b>Holdings news</b> · Sat 12 Dec, 00:02 IST\nNew since the last 26h. 🔴 negative · 🟢 positive\n\n<b>🔴 Negative</b>\n🔴 <b>SILVERBEES/SILVERIETF</b>: Gold and silver prices crash in India\n   <i>Gold and silver prices crash in India - Inshorts</i> <a href=\"https://news.google.com/rss/articles/CBMijAFBVV95cUxPeklBMHpnczYwa3pEQXRsdU9uak16NWxUWkJhR0tCcC1Lbm5BbmhCTExvLXR2UXcxajk4VFVzLTI1M0ctcnJMaVhiakVkZWlZMmRMamlOeExneF9RckFLdFlsaXFMLUJyaC1kT0IyeEtZVU1XRTZjcTRoNmZyazVlTm9uRktsSEl6U2xlOQ?oc=5\">source</a>\n\n<b>🟢 Positive</b>\n🟢 <b>MAFANG</b>: Strong gains in Apple, Broadcom, and Meta driven by high AI demand and bullish upgrades.\n   <i>Broadcom Climbs 8% as Citi Says &#x27;Google Demand Is Increasing,&#x27; Weeks After Reports That Google Cut Its Chip Orders Sank the Stock - 24/7 Wall St.</i> <a href=\"https://news.google.com/rss/articles/CBMi_gFBVV95cUxNMzNpeDIzd2hmR1c0SV94Q1NIdHRCUzFHMUFFbm1KbUgyQzVrS24yYzFrMWFsNlZIVTlJOW9nYk5NM3Jqa1hqU0t4eVg2NVg0Qkx5WEw1bVpCamNsbTlueHNzUHZocjVlUkFaY2JvNFJNcFM2NVVRUFJQWWVqSDZmak9ZSzF6R2lmMXh6dmpJS2R6SDVSQ3VGYkN6RVRtZHpXdTN2djBLNmZjTHlSLUdLVmdwbW10SUdoaGQyU3M4Y0M2SnF6TVhJWU1JQTk0ZUJZSVFxbld4VXZFZS1NMDZ2blk4ZzFFOUJMNkpnY2dDNGpfejJoWHJkMHNfaF9VUQ?oc=5\">source</a>\n🟢 <b>MON100</b>: Nasdaq and tech stocks rebound on Wall Street with AI shares recovering.\n   <i>[CNBC TV18, 2.5h ago] US stock market today: Dow and Nasdaq gain as AI stocks rebound on Wall Street - CNBC TV18</i> <a href=\"https://news.google.com/rss/articles/CBMivwFBVV95cUxPTzduV0ZBR2Y0WXl3eWpUdGhtalJERlhCaXIyWW1jWjF2QVdiUE96dkRlbEZuMENqT0thQ3M5dUlkTjRlUzNKenlDTXFsTmdnSmJ1eXY5UnpIUWRtTkVKZTI2NnNlbmlkTTBMR3ZGdkM0RXBJMWg5Xy1CdGpfRUdjUmVrUWh6R3l2Mm1MbHlsZW1WcnJKYlliMEt4aFZENTgxY3kzdFhDQUxzTjJLeERHRmduVzRvb085VW5sQThsMA?oc=5\">source</a>\n\n⚠️ News fetch failed for: GOKULAGRO\n\n<i>No new material news: ADANIPOWER, BSE, GOKULAGRO, HBLENGINE, HSCL, JIOPLATFORMS, M&amp;M, NH, RADICO, SHRIPISTON, TATAPOWER, TI, VIJAYA, WAAREEENER</i>"
+    "📰 <b>Holdings news</b> · Sat 12 Dec, 12:00 IST\nNew since the last 26h. 🔴 negative · 🟢 positive\n\n<b>🔴 Negative</b>\n🔴 <b>RADICO</b>: Delhi&#x27;s new excise policy triggers a selloff in liquor stocks, impacting Radico Khaitan.\n   <i>Scotch Whisky Import Relief Lifts Liquor Stocks; Delhi&#x27;s New Policy Triggers Selloff on December 9 - Dalal Street Investment Journal</i> <a href=\"https://news.google.com/rss/articles/CBMi3gFBVV95cUxNSV9LVFNVb0xCeDlobkRsZWxaRm5iWGpaWVNhak9XUkJVTTF6enZPdmpvT1l3S2xyVk4wWExEbUs4eUNTNmJtLV9UdjV2UmFjYm5ZNC1scUo3QTk1WEhRNDdLM3ZaNEUyNUQtcVRLMUZSX3hhUmFyMDZuYWJnMWJuOFhjNzZtaEFZQXJ4c0xYRlZDVE02d0ZURzQ2dUw4SndfTElkalYwemxWNkdCbHBMSWViSnFWQUxQNzZMYTlwNEV2MHhCNnlEV1MzRllva1ozb21PMlhZZ0VXcmdKT0E?oc=5\">source</a>\n🔴 <b>SILVERBEES/SILVERIETF</b>: MCX silver tanks 5% this week, showing a sharp fall in the underlying commodity price.\n   <i>[Livemint, 1.2h ago] Gold, silver rates today, 12 December 2026: MCX gold falls 2%, silver tanks 5% this week - Where are prices headed? - Livemint</i> <a href=\"https://news.google.com/rss/articles/CBMi_wFBVV95cUxNZUxBdDNWYklDazlFVUk5VDV2a3NhX2pDMHFpUDBNQ0JXaHI1N3RnREZZd2F4dTYxbDVlRkhidDVsb3liajZ2OV9aOU1hM2NabnU5MjBTeEFodnFiT2pfRzlTenNNMjVSNjZWUGlMWFRMWWxES1NyZWNPaEdvM0pGbmR6dFVxQkdyVk44a1VCVGtITVlZN2R3NVhObjJYUDdKMmpmaWhaMVh3eGpqZVRUUTIyS3JEQWJWYjByNU5QU082alNTSHREQ2o1RHFKSGRQMEhOVHhvVVIzYzQwMWxjcENZNUZ5YnVGN2JMNEhOY3NQLVhvOEF6MVZkSUZTSnM?oc=5\">source</a>\n\n<b>🟢 Positive</b>\n🟢 <b>JIOPLATFORMS</b>: Reliance Industries shares climbed as Jio Platforms set its IPO price band.\n   <i>Reliance Industries shares climb 3 percent as Jio Platforms sets IPO price band - DD News</i> <a href=\"https://news.google.com/rss/articles/CBMiqAFBVV95cUxOV0Jtd3Nwem05OWtXZHJkYWRaTWU2Y1p3VVk1eEswR0twTWZIanUxSWRMTXU4Yk9TMzNqOVNfVDBuZXBMWExpQzJoTTZSSWtRQThDcVNkWEpzNDVOQmI2ZF96eGpreUdBNGNQZVJMOU4xM2o3Z0U3OURuVmVOaVRaMUdLZG5fSEppcTU4b1NFZVpMaWNQVEl5R1B6eHFNQ2VkMElwdGFUX00?oc=5\">source</a>\n🟢 <b>MAFANG</b>: Wall Street tech stocks stage partial rebound after AI-led rout.\n   <i>[BusinessToday Malaysia, 5.5h ago] Wall Street Tech Stocks Bounce Back As Oil Prices Slide - BusinessToday Malaysia</i> <a href=\"https://news.google.com/rss/articles/CBMipgJBVV95cUxQSTdvZ3JHWmFfcWxFWHd1VDlJTjhKeUw3Y1EyRVdCVGRYTU5YRkJqQzZIUnR5SHFSSFdSbS0zdzhYUzJDT2R3bXBna0ROWVNtcnZkRkZFNEpzMkttQS00OUVuTFlpbjg3N2NqeVRGMjNza3ZxZEE0RWx5WGdreXhRaEgwanIyMWY1TXg0ZkFVMkZocld6VzM5MUotSEhPcEQ5X3FVcDJBREhqNjFHLUdxcnlXMTdleGJaN2hPY3dMSld3N1hHYmgyN2pQbzI0aEFFZThSR3FWSDZrN2dROHNyTkozNVJuMTNCSmNXaGRwTE5LOGpsdm9vNUszM3NDOV85anc2ZGxWN3JSRGlSc05yMS1uTDViVnd1dFRZcWFrVlRMQkNhMWc?oc=5\">source</a>\n🟢 <b>MON100</b>: Wall Street tech stocks rebounded and the Nasdaq ended higher as tech selling paused.\n   <i>Nasdaq, S&amp;P 500 end higher with pause in tech selling, decline in oil - Reuters</i> <a href=\"https://news.google.com/rss/articles/CBMirwFBVV95cUxPRzJiWG9BSUExTUhDVHpHZDVkR05DYmk1TEppdVV4X01yb0FFMDVZSkQ0ME9kUGduUzZZX0o3dF80RUZTWmhMUGJOMTlabWJFM1kzQk9NTm9QN1NJb3kwVld4M0RudXd1X3ZnaXRFWnVfRmh0MjlIdGNzSlREWnRJWEl1RjIwUi1MYVlBQ0dOaXlpX3YzbEJpcTBJNzBOX3BCSUNEbUEwY0NuM053UG1R?oc=5\">source</a>\n\n<i>No new material news: ADANIPOWER, BSE, GOKULAGRO, HBLENGINE, HSCL, M&amp;M, NH, SHRIPISTON, TATAPOWER, TI, VIJAYA, WAAREEENER</i>"
   ],
   "results": [
     {
       "symbol": "ADANIPOWER",
       "company": "Adani Power",
-      "verdict": "none",
-      "reason": "no new headlines",
-      "headline": "",
-      "link": "https://news.google.com/rss/articles/CBMitAJBVV95cUxPbWo5dGMxUDViOTlYTC12SmxkTDluYkNKNmtKV19BWDByTVVlYTQ1SmF4bkx3SGhXbXNqeDBmb2d1azh3aENzRWdTSGw3SGc0ZnVZbk5RWlRxU2phY1ljc1JnSmtWMXlXVkRpV3J4eTNFTjc4VGJBenU1c0ExMWcyT2tHSGk3aXBXWXdyYWxPYjBhQ3ZaTndGaGVjazQzVXFqdGpXOGJkN2toc0dWQ18tQmg3eXF5Y3MxWVd6Q1VKY0xtM3JueVJhTTdMQ2hTektFT0piTHB3RDNTbFRCQUZtUEM3a0NzbHoydXZwQW1EN1VmcXIwLVZoWHM5ZkEwVWZscnFDRDlNVV92bUNHdFJUNDZLeFlxekdZR0R5bXM2d0ZVTTZFRUo4WDFWUm9PWmZKRVpOLdIB0AFBVV95cUxQWEdiRjhGbHhSd1h0bkhxWTFRMXpQVzV2V0ZiSDl5UG1IWlZWSmFzaS1fYlhEcU1yOWszQnZUWWtzWlRYWVFsNW1xU2hfWEhsLURxaGh4SlV1Q1RrMS11cXRUOTNJYWtyOGQtY3V5MHRGVk9UNEtfSk9ySlBhTkZjTTBGTGthSHBZeFlWcl92ZDZFX0JZTFBaRkU3ZTdPLVFCSjRJZHRpLWlIcEE1U3BtOXFYcE5RZF94VDFXS3BvUGJkSlBKczFZaTl4cG00SHlI?oc=5",
-      "method": "-",
+      "verdict": "neutral",
+      "reason": "No material news directly impacting Adani Power in the latest headlines.",
+      "headline": "[The Financial Express, 6.0h ago] Your Weekend Brew: Everything Comes With a Price Tag – Discounts, Grounded Planes & More - The Financial Express",
+      "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQV2VlUk1qRGZRQUNlNDB0YnVFdm52UUZTck5aTU9CXzBTUE5FUElPa3ZLcGhFOGxQNVRPQXV1UzJpR3B0cFUtWURWVy1sYU1YbFlsUXNENktFY3NMQVNEZTc1LUxBS3RON0wxdXp5VnpQM2tfbVV0N1BuZmF0SWtneVpTdjZacTlsSjV0MFkxWGdsUXR1TWpCU2IzQkI5ZHRGRllPRlV5OWszQ2tWRzE1UlBuV0dNWXVYMHdabEF0OWZRcnhYT3FlSi13S0p1YUlT0gHXAUFVX3lxTE1HUE9zWEtlMklLZDloSmxjci1EbmlRazBMUl9CWnZPZ2FqV0ZzVGFYdWJrdTZZQjFBQXc5ZjlDcEh2ci0zTkZ3ZlNnN3VfRWV0TjhqelplbGwtemxxbmdQZGpNajNyX1h5eTZ6SXREN2QtQ3ZGZUw3cHdXelp3dGlJcERNV0VTSzBFa0hNX0toNkpJakV0eXZSMURwZFBWMDZEUHpFNzB3UFViRlcxNHFNbWRzb3R4OTVuQWVhWGpBc3dIay1DMmotbHdIUlEzZ2ZudkFGOUdR?oc=5",
+      "method": "gemini",
       "keyword_alert": false,
       "items": 8,
-      "new_items": 0,
+      "new_items": 3,
       "sources": {
         "google": "ok (8)"
       },
       "already_sent": false,
-      "fingerprint": "62e6bd6db35f3983"
+      "fingerprint": "201989d766c01903"
     },
     {
       "symbol": "BSE",
       "company": "BSE Ltd",
       "verdict": "neutral",
-      "reason": "Routine stock price tracking page for Monomark Engineering, providing no material financial or operational impact for BSE shareholders.",
-      "headline": "[NDTV Profit, 5.7h ago] Monomark Engineering India Share Price, Stock Price Today - NSE/BSE Live - NDTV Profit",
-      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNZmZ2RXgtWGN0aDY5M0g5RU1lekVUMlJuTWMwekdDRFVNdmVGRGh3ZUtLZ19YdVQzbEd2bDFMb2VzdE9SbnBaWUt0aDNfOWZVc1l6LW5oQ3hCQnhpT0s0bVZ0V1NFM3VyV29Gdk02SWxHMXBTMUltSk53Mm9KUWtTN3ppdTI5WXAz?oc=5",
+      "reason": "The headlines consist of routine stock price trackers and unrelated company filings, with no material impact on BSE Ltd.",
+      "headline": "SAT reserves order in SpiceJet appeal against BSE suspending trading in companys shares",
+      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNUEwwSzQ4Z2NsbTl5bzJIQjdIQ3hEeVVWQmU2YVVoNl9ucjc0X2FUazBkR1lLamhaMTBmbGVpNGlHdDlSM1V4V1lJVWNnbFhNbl8wZWxtemxiRWNXRXdrSFlmbzdIVG1JVkVlNTRnRW9fR0dBMUZCbW9HaURvT1Brc080aHpGR3lDRU5xa2R0ZV9hVmRRQy1lWUFrUDVybmwxWTFFNUg3bnhkV0NYMGFwWExBdXhZRFJTT1RQeTRzQdIBvwFBVV95cUxNUEwwSzQ4Z2NsbTl5bzJIQjdIQ3hEeVVWQmU2YVVoNl9ucjc0X2FUazBkR1lLamhaMTBmbGVpNGlHdDlSM1V4V1lJVWNnbFhNbl8wZWxtemxiRWNXRXdrSFlmbzdIVG1JVkVlNTRnRW9fR0dBMUZCbW9HaURvT1Brc080aHpGR3lDRU5xa2R0ZV9hVmRRQy1lWUFrUDVybmwxWTFFNUg3bnhkV0NYMGFwWExBdXhZRFJTT1RQeTRzQQ?oc=5",
       "method": "gemini",
       "keyword_alert": false,
       "items": 8,
-      "new_items": 1,
+      "new_items": 6,
       "sources": {
         "google": "ok (8)"
       },
       "already_sent": false,
-      "fingerprint": "f983ece7995401cd"
+      "fingerprint": "84527e3e64f100bf"
     },
     {
       "symbol": "GOKULAGRO",
       "company": "Gokul Agro Resources",
+      "verdict": "neutral",
+      "reason": "The headline is about Patanjali Foods, not Gokul Agro Resources.",
+      "headline": "[Univest, 20.4h ago] Patanjali Foods Ltd. (PATANJALI) Foods Share Price falls near 52-week low as stock trades at Rs 335 - Univest",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOTlpBcks0OUFhdDR6LTA4Tm5WcUtJS0s0ekc0X3BNLXpTY2ZNSktnc3RENklnckJON3I4Yzl0UllZX0txY24zYlRRd1VZc05HMmVwdE9FaW9hb2g5VVNJMUF0cHpEaXVVYlVidDFGRE9ob0xNcU1wYlhtOUE0Y2hZc1JBOEd5TGdmS1JiOWRvV3Q5UQ?oc=5",
+      "method": "gemini",
+      "keyword_alert": false,
+      "items": 1,
+      "new_items": 1,
+      "sources": {
+        "google": "ok (1)"
+      },
+      "already_sent": false,
+      "fingerprint": "ee024607826a617f"
+    },
+    {
+      "symbol": "HBLENGINE",
+      "company": "HBL Engineering",
       "verdict": "none",
       "reason": "no new headlines",
       "headline": "",
@@ -54,24 +71,7 @@
       "items": 0,
       "new_items": 0,
       "sources": {
-        "google": "error"
-      },
-      "already_sent": false,
-      "fingerprint": "5bae16aa9eafe0df"
-    },
-    {
-      "symbol": "HBLENGINE",
-      "company": "HBL Engineering",
-      "verdict": "none",
-      "reason": "no new headlines",
-      "headline": "",
-      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1RNE42QWh6TC01Q0I3Q3B2MlRYU2kwOFQ3a3ZzdFJ6ZW0xQ0NYTHdSLVZzS0sza0N4NGUxWGpUWHVzQW5SRzdNdkJrSHpwczRlTmI3b2tCZDZCaldrak5Jb1FLb0JHVEhUQWdvcVpSX25hOVpYX1VHNHB0aVd2YVU?oc=5",
-      "method": "-",
-      "keyword_alert": false,
-      "items": 1,
-      "new_items": 0,
-      "sources": {
-        "google": "ok (7)"
+        "google": "ok (8)"
       },
       "already_sent": false,
       "fingerprint": "7d35447f02711d97"
@@ -79,36 +79,36 @@
     {
       "symbol": "HSCL",
       "company": "Himadri Speciality Chemical",
-      "verdict": "none",
-      "reason": "no new headlines",
-      "headline": "",
-      "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQRHljb053b29XT0YxdlJqUXNhVjM1Z2dwSlRfdHgyb29odExtcVh1MWpWWXFQUFJwVFRsYUdpc1gtdGlyejRvYks1XzBvZ3pwZFNfN1ZxVVFoYjl6SWhIRlotbzlEUVBqc0Y3RW1aWjFZa0VEZ0ktQmdFTllJd3pyYzA4UElfaTZpajB0UURkbzEySzdaNmZpOGZzeVFSYUxMN0xZVEs4VGM2dzJ1OGRpSXFmM1B3MjdDWWRWQWJuOGIweTdxTnROcUVnRzZ3WmhiY29V0gHYAUFVX3lxTE5wQi1FWWdjdHhaMURXcVpnc0lQUjhJZEI0OC1JMnl0X3B2VVFaQlUwQy12eU8zT0ZxTTZpYWtXMW5pVUR5d1hGa2wxWVgyS1hGY1IxQ0xnUXJqNDNCaUduT25DeHNjeUNzeHVkSUx5aHZGbU5taGVYeTBReVduajRaeEpRMDhCdkExelpaYzFFdHptNVIyb1BnZTFMTWRSbmZMWGJ5TWhhMElwYTNNcmNSb0FZZGxwWVU4czZvMmd6UTktbEZUODhXT1VjMUc0MWhrbGMyeHFpWg?oc=5",
-      "method": "-",
-      "keyword_alert": false,
-      "items": 1,
-      "new_items": 0,
+      "verdict": "neutral",
+      "reason": "The news items cover unrelated companies and general market listings without mentioning Himadri Speciality Chemical.",
+      "headline": "Goldman Sachs, Anupam Mittal-backed Travelstack Tech lists flat on BSE and NSE - The Economic Times",
+      "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPZHA4dVRYSG9vajRkdEI1Z0l5V1JOdWJSZTZoa0tTWTlWTVNBR0ZfaEFLZkxTS0lwdzhjQXFGcWM2WW91aEtUV0I0T29vQ0pRU3lIQl9oTTR1RExOM0c1Szl5NWhZcDNqVGEtZWVESDkxMDBFZjVHbC0tYVg2clRvUEtDSjQ5R1VEMkpkSWhoX0MwVm5rOS11Vkc2emxkbUxmNGl0N2V1X3hVVEFSMENIbVYtR1NqUkU5U2xDSTU4cjBfaVR3WVNZQUQxWnlFMzVjcjAzT09taEtjQnYwZDVMVUs2LTZYZ9IB6wFBVV95cUxPc1hUeEppRzM4TXV5eTRIR01ma2NiYzNiYXlXWkdzRWZOQlNRZExhR0lNTmJnQmdpckNiRm1LUm1ZX0JpNTdMOVNGanJxYUhWUjVhbXNSOGRxZGtTU2ZxSjEwZDR5akFNUWZlVlhtdEJXNWtheG81TkNCM0I3VXNaWGxUWkxuZXFyaGlPMDdpRGhvNi14RXJSOUtQcDlmOUV2QU5wMWRvaHBnLWRNNlo2YTlmX1BhMGxtMG5YN2h6Y2hXLU13S2E5cGFmQ1hCUTl5VW9ZY0I1R2lRVmdIWldzdi12NkFEYVAxaHBz?oc=5",
+      "method": "gemini",
+      "keyword_alert": true,
+      "items": 3,
+      "new_items": 2,
       "sources": {
         "google": "ok (8)"
       },
       "already_sent": false,
-      "fingerprint": "8543ebde1e1f9264"
+      "fingerprint": "f8ba0e934be20b0b"
     },
     {
       "symbol": "M&M",
       "company": "Mahindra & Mahindra",
       "verdict": "neutral",
-      "reason": "The headline is a generic stock price and history page with no new material information for investors.",
-      "headline": "[Yahoo Finance Australia, 3.7h ago] Mahindra & Mahindra Limited (M&M.NS) stock price, news, quote and history - Yahoo Finance Australia",
-      "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5NemY1VG1vNGNUc3JCSkhNQ1p1LVRuWlFfdF9wVnNjQlVrekNxYmdlam9wbjh0a3k2SVdaa1hlRmNNaTdxTkdELVZ4M3V5cWRoUTBIY2habw?oc=5",
+      "reason": "The headlines discuss general market trends and macroeconomic factors without specific company news for M&M.",
+      "headline": "Stock markets turn negative after initial gains; IT, metal stocks drag - bfsi.economictimes.indiatimes.com",
+      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNV2NISzFzb1dnQXNPQlhLZHIySUJqdnJXVTRURGllcHJWVG91dFVGZEMtdmZZd24tNFRoNXUtRE4wMjhxTFkwYUJTeGJQYW5GUWtWS1Y4ZVVoYzRYREVKdGZlWExucnRiTEJTWEFUcG92SkVBVks2cWdFVlhNb2xYQ29zRWF2RG5sazZ1QjFqSVB3RWRkV1Z6QUxWMkVBSWoxcnFyenN1dWlmT1BHeDVPRnpYb1pBdUNsWkJSemFrVU1YZjBvMVMtadIBzgFBVV95cUxPbGl5dU15VXYwV002RXh6VXFsNjdJOVdtZ2l5d0Y0eGpwazdJYWNWOVoxM2RHbmxjQlJrUmZWczJfMVJFSmsxZFN0dFExV2drSnByT0xaN1p0YzRIblF3c0lKNEdzZmthdmJLZTZKUVRoWENCNlI4ekxuZVlXX3BaTHdWUUVaRTB5a0NqdmQ0UGwzczY1cF9BWTNQNGpMVUZhY0Q4Y0wxaUZqT0pEZGpMaTRzaWhtbGN6Xzg1T3dWWXpqQk1jeTc3aTdENHF3dw?oc=5",
       "method": "gemini",
       "keyword_alert": false,
       "items": 8,
-      "new_items": 1,
+      "new_items": 4,
       "sources": {
         "google": "ok (8)"
       },
       "already_sent": false,
-      "fingerprint": "a2e57ebcb527a692"
+      "fingerprint": "253bc92f2f97a6d2"
     },
     {
       "symbol": "NH",
@@ -119,10 +119,10 @@
       "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxOSEk5VnRDeEZxOTNJTXlOVi1WRHZhUGVZTWQ2S0s0eTFzQi1iU3AxMmF2YW5TbmpIX3gydVRJSHl4OFRDcUI1MzZ0bFlsUFFfUkVrbndqM2Fvc0t3Wi1RVU5CM1hEM3c3QllTejBGVVFzQXVmcWhWdXh3aTJ0QkstdWZkb21LWXNuNncwSW1Pak1xNHZ3UVFRWFlrNU5XWkVFbFJYeUx5YnFWc2JfM0ZOY0J3T0VBb25KTVk1eV9CZTFUUHl5TTBBaFNaR3RJUHJDMjBiSlg4WUlta0ltdUJ4RmsycGdBN0paT2pwetIB8gFBVV95cUxQWVZKOExaQ3VTMUJOOXN1VW1MVjJTRWdfWTM5a194Vjdrb1hBbFNRbzh3TTZWUVdNUTBBb2I2aFdrT1dnaE9vQ3pJNVBpVmZtOGN4VlEwVWhFQm1kZ1BaU2RPam9jNzZqZ2FzWk14WHlOQjJDa2pnZmxyTVBPYzc5aDJGLTZ4cTVCYUJzYjBDUGg5Nkt1Ni1YMWt2cGhkYTZMNE10dUh3SDZ6elZJX041Vm05SlNrX0F1MHFzX3BkSzZ5ZDhPeEZOVGNOOTlFdFpSaEQyaUI5RFhRWkUxcUdpaUJiNm9oRjJ4Sm5HTFg2cGNwQQ?oc=5",
       "method": "-",
       "keyword_alert": false,
-      "items": 3,
+      "items": 2,
       "new_items": 0,
       "sources": {
-        "google": "ok (8)"
+        "google": "ok (7)"
       },
       "already_sent": false,
       "fingerprint": "9baf2d3e28d4424b"
@@ -130,19 +130,19 @@
     {
       "symbol": "RADICO",
       "company": "Radico Khaitan",
-      "verdict": "none",
-      "reason": "no new headlines",
-      "headline": "",
-      "link": "https://news.google.com/rss/articles/CBMinAJBVV95cUxNNWZLYVhHaUFjcndjbzFKX2oyUy1TMGpqc2RsbDZHRkM2WmdYZV9DNTNDSUpiZmY2NVhHY0hiTTZHV2lCR3ZOOXhiSW5ackhIWEVodmtDRHRuekhqaEw0VWptUm5CNjVwYVVKY3h4U04zbzNMLVVVQjliTG1PYkpRUW9IdkZVV25nMHg3b0xNcXV0clNaZlBzVmNjOVk5Z1REc3RVbFFkdGlsM1NZcHFGMmFIX3hJWFZvcUxQd1BNRXRXUmVzUm1uR1VKR25KTFhrU1loQTNIQ2ZzdXhqWU1GcW8ydWJBTU44ZkJzZTFPNjZiUDFVUF9zanY1ZlhuRS02ZTliR3dDV3ZRUGlQS0EyeE1EWkxqX05FQVFrUg?oc=5",
-      "method": "-",
+      "verdict": "negative",
+      "reason": "Delhi's new excise policy triggers a selloff in liquor stocks, impacting Radico Khaitan.",
+      "headline": "Scotch Whisky Import Relief Lifts Liquor Stocks; Delhi's New Policy Triggers Selloff on December 9 - Dalal Street Investment Journal",
+      "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNSV9LVFNVb0xCeDlobkRsZWxaRm5iWGpaWVNhak9XUkJVTTF6enZPdmpvT1l3S2xyVk4wWExEbUs4eUNTNmJtLV9UdjV2UmFjYm5ZNC1scUo3QTk1WEhRNDdLM3ZaNEUyNUQtcVRLMUZSX3hhUmFyMDZuYWJnMWJuOFhjNzZtaEFZQXJ4c0xYRlZDVE02d0ZURzQ2dUw4SndfTElkalYwemxWNkdCbHBMSWViSnFWQUxQNzZMYTlwNEV2MHhCNnlEV1MzRllva1ozb21PMlhZZ0VXcmdKT0E?oc=5",
+      "method": "gemini",
       "keyword_alert": false,
-      "items": 1,
-      "new_items": 0,
+      "items": 3,
+      "new_items": 2,
       "sources": {
         "google": "ok (5)"
       },
       "already_sent": false,
-      "fingerprint": "76743f3235456d4b"
+      "fingerprint": "1fb0247ca871171a"
     },
     {
       "symbol": "SHRIPISTON",
@@ -156,7 +156,7 @@
       "items": 0,
       "new_items": 0,
       "sources": {
-        "google": "ok (2)"
+        "google": "ok (0)"
       },
       "already_sent": false,
       "fingerprint": "690b9b2e45b6ecb6"
@@ -165,18 +165,18 @@
       "symbol": "TATAPOWER",
       "company": "Tata Power",
       "verdict": "neutral",
-      "reason": "The LIC stake increase news is already covered in earlier alerts, making this a duplicate.",
-      "headline": "[CNBC TV18, 7.1h ago] LIC raises stake in Tata Power to 7% after buying additional 2% over one year - CNBC TV18",
-      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQUTNiMHl1STU5cnhSdlYtOE1PUjN4YkZDcUVBdGpGaHNUaUU2WjB6dmY5RnpUQ0VUT0JBUG5qNEZOakZVSHpFdTNsOGVQM0dDeExHOU50MGpYNkVSV18wa0FJdFU2dXBXM2g1cm1VMi1tWHNCVjV5eHB6RUkzSjVTN0Q0Q0dESlgxLTd6V3E0dDZnZG1XdUphUU1lVzJCY1N0Szk2T2NZcC1GN1M5YzBhQVU3QTJTbjdtZFJhcDgwdDh0WHZmamfSAcsBQVVfeXFMT21tSVAyMk1KQkV6VWljcFIyaU1ULTRZTjU5ZDhNRE1UQjFrYnZnNllIa1Q4UXgwbjhnSUl6XzkxdWFLbE1RSFRUNW41T2VmMjNydVBpTUk3QnFvOUxMcGVZSm42TTczaVBuU1RyRkpOTXZFbEFBNTJoMUttcVZYTUZMZWpHYlNqQXkxRkFfTnNGS19JTGVuanVrTGJST1dqTE5IdksxUkNBbmpTbk03VUNCWGluZVZEbjh3UkktOU5WenoxTGY4VTlkM3M?oc=5",
+      "reason": "LIC increasing its stake in Tata Power was already covered in earlier alerts.",
+      "headline": "[Hindusthan Samachar English, 16.9h ago] LIC Acquires More Than 2% Stake in Tata Power Through Open Market Purchases in One Year - Hindusthan Samachar English",
+      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPbTFWc05nSGd3Z2hxWjgyaGJ5MmVPaEVsS1ZXVm9tRUladmkySFdfN1B2Y0liMUEtbnZwTTM2NkI1RWdVSG9WV1NacFlMN2FoSUdXRmhkNHUyT2VORC0wZVM2cXdTWVQzS1d5NEZMd0JSUW5rTlBGeDRUT18wcy1IVzM3RUJxWU45dkFNekN6YUhnREk?oc=5",
       "method": "gemini",
-      "keyword_alert": false,
+      "keyword_alert": true,
       "items": 8,
-      "new_items": 1,
+      "new_items": 3,
       "sources": {
         "google": "ok (8)"
       },
       "already_sent": false,
-      "fingerprint": "dc7a4de3b0d058ee"
+      "fingerprint": "6a925b3c62529350"
     },
     {
       "symbol": "TI",
@@ -184,13 +184,13 @@
       "verdict": "none",
       "reason": "no new headlines",
       "headline": "",
-      "link": "https://news.google.com/rss/articles/CBMijwJBVV95cUxQNDJFbmhxNm9ueGxhMmJJb0FfTXBFN1ByTGpfdmgtNEdQc2RMVDJ2MVdxRVRiRzlyeTdDVWZoQnlaYlpvc2ZQODExQ2NyMU90VHdQNGtZanJycjgzX2p3VVVBTi1YRzh1eVlRdml1ZjIxcGhWbXhCM05pZHgwOHRIWUdXeXhIWGdjcHdyLUx5NlhFc05ZSnZUX2VyRUc5SzFiVHA4UUdZLWxEaUlHSjRZNGlHTDYwZlV4QmRSalR1U25Hc05id19jbzl6QldmY0dkbGZJT0p3NzQ5X1dsX1h2WjdHNVJaMXpFVmx6UFlBVUpleGFMc21xNkdQUV9Jc1JKaWRqWVZrVEp5dnZrVzdn?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNSV9LVFNVb0xCeDlobkRsZWxaRm5iWGpaWVNhak9XUkJVTTF6enZPdmpvT1l3S2xyVk4wWExEbUs4eUNTNmJtLV9UdjV2UmFjYm5ZNC1scUo3QTk1WEhRNDdLM3ZaNEUyNUQtcVRLMUZSX3hhUmFyMDZuYWJnMWJuOFhjNzZtaEFZQXJ4c0xYRlZDVE02d0ZURzQ2dUw4SndfTElkalYwemxWNkdCbHBMSWViSnFWQUxQNzZMYTlwNEV2MHhCNnlEV1MzRllva1ozb21PMlhZZ0VXcmdKT0E?oc=5",
       "method": "-",
       "keyword_alert": false,
-      "items": 3,
+      "items": 4,
       "new_items": 0,
       "sources": {
-        "google": "ok (6)"
+        "google": "ok (5)"
       },
       "already_sent": false,
       "fingerprint": "f9fa855ec658948a"
@@ -216,9 +216,9 @@
       "symbol": "WAAREEENER",
       "company": "Waaree Energies",
       "verdict": "neutral",
-      "reason": "Headline discusses RIL underperformance, which is about another company and unrelated to Waaree Energies.",
-      "headline": "[Business Today, 10.7h ago] RIL underperforms Nifty by widest margin since Covid; triggers behind the fall & price targets - Business Today",
-      "link": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQbGdpcW0xSm1YWU5ZY1kwbUFwRGg5VzNBQWpKZUJZLXJabkktZGNac1NDNEFLQjAzWlVCYnJ0N3NfWnZQMGgzY2V2cUJ6dWY5NFltd1hBQ2ZlOG16ZnpZWVJlRmtBUFZWbkFRLUZMaHhJcDlxTTFkU3U1dTZ5WnhFZ0lMR2pHWTdWSlFpby1NZ0J6eS1KcE93VlNDZ0R4XzBodUZqb0J2RElBTEY1QjJzWGgwLU5BY1VXMkpZd0RySDdKUml5d3UtMmtJSkVmcEFLUHZyTldTX0FpN2hRU0lqMjRpYXJES3VQdkU4YVZUai1yd9IB9wFBVV95cUxOcDJlWkNqUFlaeUFzNVVEcFZwMUNUMUNEVHBnV29UbnFNdGo2cW1hdWE5ZzlPTy1JQjRsS05oQlhmQjlIWmZUZ1NQa1BnckoyS3FYLWVFQ19sTzF0dHp4eGZHVEltQ3BGZVA2WXhjVnRJTWZpejlDaUlud0pualdDQUlWWldzMzU1clBxNDUxSk1UTTBsWl9RREhzaGRFblBIcTBzVlZLcndrTDZXelg0Z3d2RVpCeHlzZG9pUXdpczdCclVGQURndlAtV1NiVGtHZzhEeFU0YkowVnBfWTJwa2R6T2lJaDJVNU9PczRBaDlEWjJfSG9r?oc=5",
+      "reason": "Headline refers to an unrelated order won by BHEL, having no direct impact on Waaree Energies.",
+      "headline": "[Business Today, 19.1h ago] BHEL bags up to Rs 2,500-crore order from Nigeria's Dangote Group for gas turbine generators - Business Today",
+      "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPTjJJTUw4U2I2Y3V5LTBIb19GeGZGVzdQRS1iSHcxcmV0MXJuY2dGYlI5X0dTSHhaNmZLcVh3WWVMOWcwQXNlOE9Vc3hDQmlFSThDNnFDNmQ2V2FHX25rZU9YX2N4ME5sazlYVk1zdGwwV2N5VW1OQWZDaFAwak9PMUFsUDduQWNRMF92dEZuNnVJQWlTUmFXMFVTbzNFLVNIbDVHRHZDVE1qSUNKY2Zpa2N3QXB6R2hVdklyNWt5ekpyeHNpN0RtS0Y0MDdWUzZ2MVZhYUR0VnRONHJ5VF9zU3BqUXZwWVZ4TXczTEZsMNIB9AFBVV95cUxOTzR6MGVwZ2JDSl85N3RwdVJYMl9OUEV5aTllNUdTeUduUnE0X0ctd0ZjOXJnMC1KZVRnREpiY1lxSk1JazVycG4tbWN5SzZURl9MczRNcUl4ZFZEem1UVi1yU3pnaDZ4QXRMUjBLNnBLS0tqQ2hqSUN3SFpHRk5EbTA3VzRRaHBiTFRWTnVMUFRoazZ6bWZRbF9HdHZfdzd4elJkMUU1T2E1UGhZdXc2V0d1WTE2WmRtcW1Rb2JsbW9KbDd6eno4MW1uQUZucFdJdnFZRU1rU0tsQkM5UXhaZG00R2ZwNWk4aWd2UWZNeEdxSjI3?oc=5",
       "method": "gemini",
       "keyword_alert": false,
       "items": 8,
@@ -227,75 +227,75 @@
         "google": "ok (8)"
       },
       "already_sent": false,
-      "fingerprint": "c11797d7e73e50fe"
+      "fingerprint": "bbe52e44e929864d"
     },
     {
       "symbol": "JIOPLATFORMS",
       "company": "Jio Platforms",
-      "verdict": "neutral",
-      "reason": "The headline discusses general Indian IPO market fundraising trends, lacking material impact on Jio Platforms.",
-      "headline": "[ET Now, 3.3h ago] India's IPO fundraising hits Rs 1.97 lakh crore in 2026: What's driving the record run? - ET Now",
-      "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNdnBXd2x6WnlWUnZoZm9PY0JVMGZpbWtqS2E5ZEt3Z2ZVbGMyVVhzdE9ma1dUWFpFTFJFUlhxaEFjSGJzWFhKRTBjXzFlN3pDYzJyMjB2aUo1R0M4bks3QkNIX2lfdWVVa3N5SHdFVWhKWnNTVmNOdWQ3VEFYWlM1TC1FWWJ1V1o0NjV5U011QUVUaU0yMGZlVzBId0o5OFB1X3doRm52YUtBNmdTVTE4MXVVQS12SDhMazJmOWtvMEpHZk9ZX2xGWUY4VHZTRmYtM0Z1VnF30gHbAUFVX3lxTE5LVjFxZU9PSUdETnpqZ21YNC1MQU1WdEdPeERabE94MTRYcGxPSFZGdHpGWk5LZ1RkdDhlRXpLb1ZnN0hoWGpkU01WRTQzeEw0SzQ4d2JGMVhJeFcwaDctTG51MV9EX0d5eUlUUnlGdTRSQmx2cW1PZ2NzclV3TUtsTjlEcXNLdDZqdVVQaTl1SmtlNWs5MUl5NzNwSF9KcVVyaTh5aDN0ZzhYRW5FOHg0bjRMVHRaQkYzU2RDRmhEb2tTM2VEa1FRRmxQbFJhb2EzcGZGYTJzcFQ0MA?oc=5",
+      "verdict": "positive",
+      "reason": "Reliance Industries shares climbed as Jio Platforms set its IPO price band.",
+      "headline": "Reliance Industries shares climb 3 percent as Jio Platforms sets IPO price band - DD News",
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOV0Jtd3Nwem05OWtXZHJkYWRaTWU2Y1p3VVk1eEswR0twTWZIanUxSWRMTXU4Yk9TMzNqOVNfVDBuZXBMWExpQzJoTTZSSWtRQThDcVNkWEpzNDVOQmI2ZF96eGpreUdBNGNQZVJMOU4xM2o3Z0U3OURuVmVOaVRaMUdLZG5fSEppcTU4b1NFZVpMaWNQVEl5R1B6eHFNQ2VkMElwdGFUX00?oc=5",
       "method": "gemini",
       "keyword_alert": false,
       "items": 8,
-      "new_items": 1,
+      "new_items": 4,
       "sources": {
         "google": "ok (8)"
       },
       "already_sent": false,
-      "fingerprint": "ad86bca81082b107"
+      "fingerprint": "f874850ac43c8c9c"
     },
     {
       "symbol": "MAFANG",
       "company": "NYSE FANG+ big tech stocks (Mirae Asset FANG+ ETF)",
       "verdict": "positive",
-      "reason": "Strong gains in Apple, Broadcom, and Meta driven by high AI demand and bullish upgrades.",
-      "headline": "Broadcom Climbs 8% as Citi Says 'Google Demand Is Increasing,' Weeks After Reports That Google Cut Its Chip Orders Sank the Stock - 24/7 Wall St.",
-      "link": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxNMzNpeDIzd2hmR1c0SV94Q1NIdHRCUzFHMUFFbm1KbUgyQzVrS24yYzFrMWFsNlZIVTlJOW9nYk5NM3Jqa1hqU0t4eVg2NVg0Qkx5WEw1bVpCamNsbTlueHNzUHZocjVlUkFaY2JvNFJNcFM2NVVRUFJQWWVqSDZmak9ZSzF6R2lmMXh6dmpJS2R6SDVSQ3VGYkN6RVRtZHpXdTN2djBLNmZjTHlSLUdLVmdwbW10SUdoaGQyU3M4Y0M2SnF6TVhJWU1JQTk0ZUJZSVFxbld4VXZFZS1NMDZ2blk4ZzFFOUJMNkpnY2dDNGpfejJoWHJkMHNfaF9VUQ?oc=5",
+      "reason": "Wall Street tech stocks stage partial rebound after AI-led rout.",
+      "headline": "[BusinessToday Malaysia, 5.5h ago] Wall Street Tech Stocks Bounce Back As Oil Prices Slide - BusinessToday Malaysia",
+      "link": "https://news.google.com/rss/articles/CBMipgJBVV95cUxQSTdvZ3JHWmFfcWxFWHd1VDlJTjhKeUw3Y1EyRVdCVGRYTU5YRkJqQzZIUnR5SHFSSFdSbS0zdzhYUzJDT2R3bXBna0ROWVNtcnZkRkZFNEpzMkttQS00OUVuTFlpbjg3N2NqeVRGMjNza3ZxZEE0RWx5WGdreXhRaEgwanIyMWY1TXg0ZkFVMkZocld6VzM5MUotSEhPcEQ5X3FVcDJBREhqNjFHLUdxcnlXMTdleGJaN2hPY3dMSld3N1hHYmgyN2pQbzI0aEFFZThSR3FWSDZrN2dROHNyTkozNVJuMTNCSmNXaGRwTE5LOGpsdm9vNUszM3NDOV85anc2ZGxWN3JSRGlSc05yMS1uTDViVnd1dFRZcWFrVlRMQkNhMWc?oc=5",
       "method": "gemini",
       "keyword_alert": false,
       "items": 8,
-      "new_items": 5,
+      "new_items": 8,
       "sources": {
         "google": "ok (8)"
       },
       "already_sent": false,
-      "fingerprint": "2d6e62a3527c61c0"
+      "fingerprint": "d406564c23a985d5"
     },
     {
       "symbol": "MON100",
       "company": "Nasdaq 100 (Motilal Oswal Nasdaq 100 ETF)",
       "verdict": "positive",
-      "reason": "Nasdaq and tech stocks rebound on Wall Street with AI shares recovering.",
-      "headline": "[CNBC TV18, 2.5h ago] US stock market today: Dow and Nasdaq gain as AI stocks rebound on Wall Street - CNBC TV18",
-      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPTzduV0ZBR2Y0WXl3eWpUdGhtalJERlhCaXIyWW1jWjF2QVdiUE96dkRlbEZuMENqT0thQ3M5dUlkTjRlUzNKenlDTXFsTmdnSmJ1eXY5UnpIUWRtTkVKZTI2NnNlbmlkTTBMR3ZGdkM0RXBJMWg5Xy1CdGpfRUdjUmVrUWh6R3l2Mm1MbHlsZW1WcnJKYlliMEt4aFZENTgxY3kzdFhDQUxzTjJLeERHRmduVzRvb085VW5sQThsMA?oc=5",
+      "reason": "Wall Street tech stocks rebounded and the Nasdaq ended higher as tech selling paused.",
+      "headline": "Nasdaq, S&P 500 end higher with pause in tech selling, decline in oil - Reuters",
+      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPRzJiWG9BSUExTUhDVHpHZDVkR05DYmk1TEppdVV4X01yb0FFMDVZSkQ0ME9kUGduUzZZX0o3dF80RUZTWmhMUGJOMTlabWJFM1kzQk9NTm9QN1NJb3kwVld4M0RudXd1X3ZnaXRFWnVfRmh0MjlIdGNzSlREWnRJWEl1RjIwUi1MYVlBQ0dOaXlpX3YzbEJpcTBJNzBOX3BCSUNEbUEwY0NuM053UG1R?oc=5",
       "method": "gemini",
       "keyword_alert": false,
       "items": 8,
-      "new_items": 3,
+      "new_items": 8,
       "sources": {
         "google": "ok (8)"
       },
       "already_sent": false,
-      "fingerprint": "eb299b75615e4eae"
+      "fingerprint": "9818ebd7f5b3dd19"
     },
     {
       "symbol": "SILVERBEES/SILVERIETF",
       "company": "Silver price (silver ETFs)",
       "verdict": "negative",
-      "reason": "Gold and silver prices crash in India",
-      "headline": "Gold and silver prices crash in India - Inshorts",
-      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPeklBMHpnczYwa3pEQXRsdU9uak16NWxUWkJhR0tCcC1Lbm5BbmhCTExvLXR2UXcxajk4VFVzLTI1M0ctcnJMaVhiakVkZWlZMmRMamlOeExneF9RckFLdFlsaXFMLUJyaC1kT0IyeEtZVU1XRTZjcTRoNmZyazVlTm9uRktsSEl6U2xlOQ?oc=5",
+      "reason": "MCX silver tanks 5% this week, showing a sharp fall in the underlying commodity price.",
+      "headline": "[Livemint, 1.2h ago] Gold, silver rates today, 12 December 2026: MCX gold falls 2%, silver tanks 5% this week - Where are prices headed? - Livemint",
+      "link": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxNZUxBdDNWYklDazlFVUk5VDV2a3NhX2pDMHFpUDBNQ0JXaHI1N3RnREZZd2F4dTYxbDVlRkhidDVsb3liajZ2OV9aOU1hM2NabnU5MjBTeEFodnFiT2pfRzlTenNNMjVSNjZWUGlMWFRMWWxES1NyZWNPaEdvM0pGbmR6dFVxQkdyVk44a1VCVGtITVlZN2R3NVhObjJYUDdKMmpmaWhaMVh3eGpqZVRUUTIyS3JEQWJWYjByNU5QU082alNTSHREQ2o1RHFKSGRQMEhOVHhvVVIzYzQwMWxjcENZNUZ5YnVGN2JMNEhOY3NQLVhvOEF6MVZkSUZTSnM?oc=5",
       "method": "gemini",
       "keyword_alert": false,
       "items": 8,
-      "new_items": 2,
+      "new_items": 8,
       "sources": {
         "google": "ok (8)"
       },
       "already_sent": false,
-      "fingerprint": "8982fcd53bf89bda"
+      "fingerprint": "b0dcebbde8dd86cf"
     },
     {
       "symbol": "ADANIPOWER",
