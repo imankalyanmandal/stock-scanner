@@ -42,20 +42,26 @@ The default runs **Tue–Sat**, so each run scans the previous Mon–Fri session
 `schedule.day_of_week: "*"` in `config.yaml` to run literally every day. The Sunday and
 Monday runs would just re-scan Friday's session.
 
-## Trade tracker (target +15% / stoploss −5%)
+## Paper trades (target +15% / stoploss −5%)
 
-Every stock sent on Telegram is logged as a **BUY** in one file set:
-`reports/trades.csv`, `reports/trades.json` and `reports/trades.html` (the readable view).
+Every stock sent on Telegram is paper-traded in one file set: `reports/trades.csv`,
+`reports/trades.json` and `reports/trades.html` (the readable view). Each pick is followed once per
+strategy in `tracker.strategies`, and the report compares them side by side:
 
-- **Entry:** the buy-stop from the scan. The trade is bought on the first session that trades
-  above it (skipped if it opens above the "skip above" price; cancelled if not bought within
-  `tracker.wait_sessions` sessions).
-- **Exit:** target = entry +15%, stoploss = entry −5%, checked every day from the session after
-  entry. A gap through either level exits at the open; if one day touches both, the stoploss counts.
-- **Alert:** when a trade hits either level you get a separate Telegram message, e.g.
-  "✅ Trade profitable: GLAND … Profit +15.00%" with the running total across closed trades.
-  The daily scan message also lists open trades with their current %.
-- A stock already being tracked isn't added again when it shows up in a later scan.
+- **breakout:** buys on the first session that trades above the scan's buy-stop (skipped if it opens
+  above the "skip above" price; cancelled if not bought within `tracker.wait_sessions` sessions).
+- **retest:** buys nothing on the breakout. It waits up to `entry.retest.wait_sessions` sessions for a
+  low near the breakout level on below-average volume, then a green candle closing above the level in
+  the top 40% of its range, and buys above that candle's high in the next session. A close well below the level first
+  cancels it as a failed breakout. Rules: `scanner/retest.py`, thresholds under `entry.retest`.
+
+For both:
+
+- **Exit:** target = entry +15%, stoploss = entry −5%, checked from the entry day on. A gap through
+  either level exits at the open; if one day touches both, the stoploss counts.
+- **Alert:** a separate Telegram message when a trade hits either level, with that strategy's running
+  total. The daily scan message lists open trades and stocks waiting for a retest.
+- A stock already active under a strategy isn't added to it again.
 
 The per-day `reports/scan_<date>.*` files are deleted once that day's scan has gone out on
 Telegram (kept only if the send failed). Turn this off with `output.delete_daily_reports: false`.
@@ -222,6 +228,11 @@ the keys). Model names are in `config.yaml` under `news.llm`.
   (6- and 12-month return / volatility), rebalanced monthly at the next open, optional cash when
   Nifty 50 is under its 200 DMA, costs and liquid-fund yield on cash included, compared with
   Nifty 50 / Nifty 500 buy-and-hold.
+
+`experiments_retest.yaml` (pick it in the workflow's "Variant file" box) compares buying the breakout,
+waiting for a retest (`entry.mode: retest`) and half each (`split`), under the rule-based exits and the
+fixed +15% / −5% exits (`exits.mode: fixed`). Its report also shows how many breakouts never gave a
+retest and what skipping them cost or saved.
 
 Pullbacks are switched off (`setups.pullback.enabled: false`) after losing money in the backtest.
 
