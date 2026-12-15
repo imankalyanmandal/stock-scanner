@@ -8,6 +8,8 @@ simulate() replays one trade plan bar by bar with the exit rules in config.yaml:
   - time stop: not at least time_stop_min_r R up after time_stop_days -> exit at close
   - hard exit after max_hold_days
   - if the stop and the target are both inside one bar, the stop is assumed to hit first
+With exits.mode = fixed the whole position instead exits at +target_pct % or -stoploss_pct % from the
+fill, with no partial, trailing or time exit; 1R is then the stoploss distance.
 R multiples are net of `cost_pct` round-trip costs.
 """
 import math
@@ -34,13 +36,28 @@ def _d(idx, k):
     return pd.Timestamp(idx[k]).date().isoformat()
 
 
-def simulate(A: dict, i: int, plan: dict, cfg: dict) -> dict:
+def _fixed_exit(A: dict, fk: int, stop: float, target: float):
+    """First touch of a fixed stop or target from the fill bar on -> (price, bar, reason)."""
+    O, H, L = A["open"], A["high"], A["low"]
+    for k in range(fk, len(O)):
+        if k > fk and O[k] <= stop:
+            return float(O[k]), k, "gap_stop"
+        if k > fk and O[k] >= target:
+            return float(O[k]), k, "target"
+        if L[k] <= stop:
+            return stop, k, "stop"
+        if H[k] >= target:
+            return target, k, "target"
+    return None, None, None
+
+
+def simulate(A: dict, i: int, plan: dict, cfg: dict, valid_days: int | None = None) -> dict:
     """A: filters.arrays(features). i: signal bar position. plan: trigger, max_entry, stop."""
     ex, en = cfg["exits"], cfg["entry"]
     idx, n = A["_index"], len(A["close"])
     O, H, L, C, T = A["open"], A["high"], A["low"], A["close"], A[ex["trail_ma"]]
     trig, mx, stop0 = plan["trigger"], plan["max_entry"], plan["stop"]
-    last_valid = i + en["trigger_valid_days"]
+    last_valid = i + (valid_days or en["trigger_valid_days"])
 
     fill, fk = None, None
     for k in range(i + 1, min(n, last_valid + 1)):
@@ -52,13 +69,18 @@ def simulate(A: dict, i: int, plan: dict, cfg: dict) -> dict:
     if fill is None:
         return {"status": "pending" if n - 1 < last_valid else "not_triggered"}
 
+    fixed = ex.get("mode", "rules") == "fixed"
+    if fixed:
+        stop0 = fill * (1 - ex["stoploss_pct"] / 100)
     risk = fill - stop0
     t1 = fill + ex["partial_r"] * risk
     pfrac = ex["partial_pct"] / 100
     cur_stop, remaining, proceeds, partial = stop0, 1.0, 0.0, False
     exit_px = exit_k = reason = None
 
-    for k in range(fk, n):
+    if fixed:
+        exit_px, exit_k, reason = _fixed_exit(A, fk, stop0, fill * (1 + ex["target_pct"] / 100))
+    for k in range(fk, n) if not fixed else ():
         held = k - fk
         if k == fk:
             if L[k] <= cur_stop:
@@ -98,7 +120,7 @@ def simulate(A: dict, i: int, plan: dict, cfg: dict) -> dict:
             "exit_date": _d(idx, exit_k) if exit_k is not None else None,
             "exit_price": round(mark, 2), "exit_reason": reason, "partial_taken": partial,
             "r_multiple": round(r_gross - cost_r, 3), "pct_return": round((total / fill - 1) * 100, 2),
-            "bars_held": int(end_k - fk), "exit_i": end_k}
+            "bars_held": int(end_k - fk), "risk_pct": round(risk / fill * 100, 3), "exit_i": end_k}
 
 
 def trade_stats(df: pd.DataFrame) -> dict:

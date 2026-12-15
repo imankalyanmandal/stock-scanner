@@ -1,0 +1,19 @@
+# Entry test: buy the breakout (live rule) vs wait for a retest of the breakout level vs half each,
+# under both exit styles. Run: python experiments.py --spec experiments_retest.yaml
+name: retest
+period: 10y
+
+breakout_variants:
+  A1_breakout_rule_exits: {}
+  B1_retest_rule_exits:
+    entry: {mode: retest}
+  C1_split_rule_exits:
+    entry: {mode: split}
+  A2_breakout_fixed_15_5:
+    exits: {mode: fixed}
+  B2_retest_fixed_15_5:
+    entry: {mode: retest}
+    exits: {mode: fixed}
+  C2_split_fixed_15_5:
+    entry: {mode: split}
+    exits: {mode: fixed}

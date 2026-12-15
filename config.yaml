@@ -90,14 +90,26 @@ setups:
     min_room_r: null          # override gates.min_room_r for pullbacks (null = use the gate)
 
 entry:
+  mode: breakout              # breakout = buy the breakout | retest = wait for a retest of the
+                              # breakout level | split = half each. Used by the backtest and experiments;
+                              # the paper tracker follows both (tracker.strategies)
   trigger_buffer_pct: 0.1     # buy-stop at signal-day high + 0.1%
   max_gap_above_trigger_pct: 1.5  # skip the trade if next day opens above trigger + 1.5%
   trigger_valid_days: 1       # the buy-stop is valid for N sessions after the signal
   stop_buffer_atr: 0.1        # stop sits this far under the setup low
   min_stop_atr: 1.0           # stop is at least this many ATRs below the trigger
+  retest:                     # rules for buying a retest (scanner/retest.py)
+    wait_sessions: 10         # give up this many sessions after the breakout signal
+    touch_atr: 0.5            # retest = low within this many ATRs of the breakout level ...
+    max_vol_ratio: 1.0        # ... on volume no higher than this x the 50-day average
+    fail_atr: 0.5             # a close this many ATRs below the level = failed breakout, cancel
+    min_close_location: 0.6   # confirmation candle: green, above the level, close in the top 40%
   resistance_pivot_window: 5  # swing high = top of +/- N bars
 
 exits:                        # used by the backtest and journal; printed with every pick
+  mode: rules                 # rules = the exits below | fixed = only +target_pct / -stoploss_pct
+  target_pct: 15              # mode: fixed only
+  stoploss_pct: 5             # mode: fixed only
   partial_r: 2.0              # book part of the position at entry + 2R
   partial_pct: 50
   breakeven_after_partial: true
@@ -264,6 +276,7 @@ notify:
 # followed daily until it hits the target or the stoploss (then a Telegram alert is sent).
 tracker:
   enabled: true
+  strategies: [breakout, retest]  # paper-trade every pick both ways: buy the breakout, and wait for a retest
   target_pct: 15              # exit in profit at entry + 15%
   stoploss_pct: 5             # exit at entry - 5%
   wait_sessions: 5            # buy-stop not triggered in this many sessions -> cancelled

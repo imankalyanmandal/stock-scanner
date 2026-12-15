@@ -3,6 +3,9 @@
 Each day: regime -> prefilter -> metrics_at/evaluate -> select -> simulate the trade on later bars.
 Respects max_open_positions and never holds the same symbol twice.
 
+entry.mode decides what a signal does: `breakout` buys it, `retest` watches it and buys a confirmed
+retest (scanner/retest.py), `split` does both with half a position each.
+
 Known limits (also printed in the report):
   - survivorship bias: the universe is today's index constituents
   - earnings, delivery %, sector flags and the manual exclusion list are not applied historically
@@ -20,6 +23,7 @@ from .filters import (arrays, evaluate, liquidity_requirements, metrics_at, mome
                       select)
 from .market import bench_table, breadth_series, regime_at
 from .pipeline import load_market_data
+from . import retest as RT
 from .trade import simulate, trade_stats
 from .universe import load_universe
 
@@ -71,7 +75,65 @@ def run_backtest(cfg: dict, limit: int | None = None, start: str | None = None,
         raise RuntimeError("Not enough history for the backtest window")
 
     max_open = cfg["sizing"]["max_open_positions"]
-    open_pos, trades = [], []
+    mode = cfg["entry"].get("mode", "breakout")
+    if mode not in ("breakout", "retest", "split"):
+        raise ValueError(f"entry.mode must be breakout, retest or split, not {mode!r}")
+    weight = 0.5 if mode == "split" else 1.0
+    open_pos, trades, watches = [], [], []
+
+    def has_room():
+        return sum(t["weight"] for t in open_pos) + weight <= max_open
+
+    def record(p, sim, leg, **extra):
+        """Log one trade outcome and, if it was bought, occupy a position slot."""
+        if sim["status"] in ("closed", "open"):
+            idx = feats[p["symbol"]].index
+            exit_ts = idx[sim["exit_i"]] if sim["status"] == "closed" else None
+            open_pos.append({"symbol": p["symbol"], "leg": leg, "weight": weight, "exit_ts": exit_ts})
+        trades.append({"signal_date": p["signal_date"], "symbol": p["symbol"],
+                       "industry": p["industry"], "setup": p["setup"], "score": p["score"],
+                       "regime": p["regime"], "size_mult": p["size_mult"],
+                       "trigger": round(p["trigger"], 2), "stop": round(p["stop"], 2),
+                       "stop_atr": round(p["stop_atr"], 2), "entry_type": leg, "weight": weight,
+                       **{k: v for k, v in sim.items() if k != "exit_i"}, **extra})
+
+    def not_bought(p, status):
+        """A watched breakout that was never bought: also log what buying it directly would have made."""
+        direct = simulate(A[p["symbol"]], p["_i"], p, cfg)
+        done = direct["status"] == "closed"
+        record(p, {"status": status}, "retest",
+               missed_pct=round(direct["pct_return"] - cfg["exits"]["cost_pct"], 2) if done else None,
+               missed_r=direct["r_multiple"] if done else None)
+
+    def step_watches(d, reg):
+        for w in list(watches):
+            p, s = w["pick"], w["pick"]["symbol"]
+            i = pos[s].get(d)
+            if i is None:
+                continue
+            state, plan = RT.step(w, {k: A[s][k][i] for k in
+                                      ("open", "high", "low", "close", "volume", "vol_avg50", "atr")},
+                                  cfg, can_buy=reg["allow_new_longs"])
+            if state == "confirmed":
+                buy = {**p, **plan, "regime": reg["regime"], "size_mult": reg["size_mult"]}
+                if not has_room():
+                    watches.remove(w)
+                    record(buy, {"status": "no_free_slot"}, "retest")
+                    continue
+                sim = simulate(A[s], i, buy, cfg, valid_days=1)
+                if sim["status"] in ("closed", "open"):
+                    watches.remove(w)
+                    record(buy, sim, "retest", confirm_date=d.date().isoformat())
+                elif sim["status"] == "skipped_gap":
+                    watches.remove(w)
+                    not_bought(p, "skipped_gap")
+                elif w["waited"] >= RT.settings(cfg)["wait_sessions"] and sim["status"] != "pending":
+                    watches.remove(w)
+                    not_bought(p, "retest_expired")
+            elif state != "watching":
+                watches.remove(w)
+                not_bought(p, "failed_breakout" if state == "failed" else "retest_expired")
+
     days_blocked = signal_days = 0
     regimes = {}
     for d in dates:
@@ -84,6 +146,8 @@ def run_backtest(cfg: dict, limit: int | None = None, start: str | None = None,
         v = vix.loc[:d].iloc[-1] if vix is not None and len(vix.loc[:d]) else None
         reg = regime_at(bench_now, breadth.get(d, math.nan), v, cfg)
         regimes[reg["regime"]] = regimes.get(reg["regime"], 0) + 1
+        if watches:
+            step_watches(d, reg)
         if not len(cands):
             continue
         rows = []
@@ -105,24 +169,18 @@ def run_backtest(cfg: dict, limit: int | None = None, start: str | None = None,
             days_blocked += 1
             continue
         picks, _ = select(rows, cfg)
-        held = {t["symbol"] for t in open_pos}
+        held = {(t["symbol"], t["leg"]) for t in open_pos}
+        watched = {w["pick"]["symbol"] for w in watches}
         for p in picks:
-            if len(open_pos) >= max_open:
-                break
-            if p["symbol"] in held:
-                continue
-            sim = simulate(A[p["symbol"]], p["_i"], p, cfg)
-            if sim["status"] in ("closed", "open"):
-                idx = feats[p["symbol"]].index
-                exit_ts = idx[sim["exit_i"]] if sim["status"] == "closed" else None
-                open_pos.append({"symbol": p["symbol"], "exit_ts": exit_ts})
-                held.add(p["symbol"])
-            trades.append({"signal_date": d.date().isoformat(), "symbol": p["symbol"],
-                           "industry": p["industry"], "setup": p["setup"], "score": p["score"],
-                           "regime": reg["regime"], "size_mult": reg["size_mult"],
-                           "trigger": round(p["trigger"], 2), "stop": round(p["stop"], 2),
-                           "stop_atr": round(p["stop_atr"], 2),
-                           **{k: v for k, v in sim.items() if k != "exit_i"}})
+            s = p["symbol"]
+            p.update(signal_date=d.date().isoformat(), regime=reg["regime"], size_mult=reg["size_mult"])
+            if mode != "breakout" and p["setup"] == "breakout" \
+                    and s not in watched and (s, "retest") not in held:
+                watches.append({**RT.new_watch(p["base_high"], p["atr"]), "pick": p})
+            if mode != "retest" and (s, "breakout") not in held and has_room():
+                record(p, simulate(A[s], p["_i"], p, cfg), "breakout")
+    for w in watches:
+        record(w["pick"], {"status": "pending"}, "retest")
 
     tdf = pd.DataFrame(trades)
     result = summarize(tdf, cfg)
@@ -136,6 +194,27 @@ def run_backtest(cfg: dict, limit: int | None = None, start: str | None = None,
     return result
 
 
+def _drawdown(curve: pd.Series) -> float:
+    return float((curve - curve.cummax().clip(lower=0)).min()) if len(curve) else 0.0
+
+
+def _retest_stats(tdf: pd.DataFrame) -> dict:
+    """What happened to every watched breakout, and what skipping the unbought ones cost or saved."""
+    if "entry_type" not in tdf or not (tdf["entry_type"] == "retest").any():
+        return {}
+    t = tdf[tdf["entry_type"] == "retest"]
+    n = t["status"].value_counts()
+    out = {"signals": len(t), "bought": int(n.get("closed", 0) + n.get("open", 0)),
+           "failed_breakout": int(n.get("failed_breakout", 0)), "expired": int(n.get("retest_expired", 0)),
+           "skipped_gap": int(n.get("skipped_gap", 0)), "no_free_slot": int(n.get("no_free_slot", 0))}
+    if "missed_pct" in t:
+        m = t["missed_pct"].dropna().astype(float)
+        if len(m):
+            out.update({"missed_trades": len(m), "missed_winners": int((m > 0).sum()),
+                        "missed_avg_pct": round(float(m.mean()), 2)})
+    return out
+
+
 def summarize(tdf: pd.DataFrame, cfg: dict) -> dict:
     if tdf.empty:
         return {"overall": {"trades": 0}, "status_counts": {}, "by_setup": {}, "by_regime": {},
@@ -145,15 +224,25 @@ def summarize(tdf: pd.DataFrame, cfg: dict) -> dict:
     closed["year"] = closed["exit_date"].str[:4]
     risk = cfg["sizing"]["risk_per_trade_pct"]
     eq = closed.sort_values("exit_date")
-    eq_pct = (eq["r_multiple"] * eq["size_mult"] * risk).cumsum()
-    dd_pct = float((eq_pct - eq_pct.cummax().clip(lower=0)).min()) if len(eq_pct) else 0.0
+    w = eq["weight"] if "weight" in eq else 1.0
+    eq_pct = (eq["r_multiple"] * eq["size_mult"] * w * risk).cumsum()
+    dd_pct = _drawdown(eq_pct)
+    # The same trades with each position capped at max_position_pct of capital, as size_position() does.
+    # Without the cap a tight stop implies a position too big to hold, which flatters that variant.
+    net = eq["pct_return"] - cfg["exits"]["cost_pct"]
+    size = (risk * eq["size_mult"] / eq["risk_pct"] * 100).clip(upper=cfg["sizing"]["max_position_pct"])
+    capped = (net * size * w / 100).cumsum()
     overall = trade_stats(closed)
     overall.update({"return_pct_simple": round(float(eq_pct.iloc[-1]), 1) if len(eq_pct) else 0.0,
                     "max_drawdown_pct": round(dd_pct, 1),
+                    "avg_return_pct": round(float(net.mean()), 2) if len(net) else 0.0,
+                    "return_capped_pct": round(float(capped.iloc[-1]), 1) if len(capped) else 0.0,
+                    "max_drawdown_capped_pct": round(_drawdown(capped), 1),
                     "fill_rate_pct": round(100 * len(filled) / len(tdf), 1)})
     group = lambda col: {str(k): trade_stats(g) for k, g in closed.groupby(col)}
     return {"overall": overall,
             "status_counts": tdf["status"].value_counts().to_dict(),
+            "retest": _retest_stats(tdf),
             "by_setup": group("setup"), "by_regime": group("regime"), "by_year": group("year"),
             "exit_reasons": closed["exit_reason"].value_counts().to_dict(),
             "equity": [{"date": d, "pct": round(float(p), 2)}
