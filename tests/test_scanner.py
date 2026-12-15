@@ -1446,3 +1446,140 @@ def test_exit_alert_sent_once_and_daily_files_deleted(monkeypatch, tmp_path):
     assert len(sent) == 1 and "Trade profitable: AAA" in sent[0]
     assert r["notify"]["exit_alerts"] == "1/1 sent" and r["notify"]["deleted_daily_files"] == 3
     assert not list(out.glob("scan_*")) and (out / "trades.csv").exists()
+
+
+# ------------------------------------------------------------------ retest entry + fixed exits
+from scanner import retest as RT
+
+
+def _rb(o, h, l, c, vol=80.0):
+    return {"open": o, "high": h, "low": l, "close": c, "volume": vol, "vol_avg50": 100.0, "atr": 2.0}
+
+
+def test_retest_confirms_only_after_a_quiet_retest_that_holds():
+    w = RT.new_watch(100, 2)
+    assert RT.step(w, _rb(104, 106, 103, 105), CFG)[0] == "watching"           # strong, but no retest yet
+    assert RT.step(w, _rb(103, 103, 100.5, 100.8), CFG)[0] == "watching"       # retest, red candle
+    state, plan = RT.step(w, _rb(101, 103, 100.4, 102.8), CFG)                 # green, closes high
+    assert state == "confirmed" and plan["trigger"] == pytest.approx(103 * 1.001)
+    assert plan["stop"] == pytest.approx(100.4 - 0.2) and plan["max_entry"] > plan["trigger"]
+
+    loud = RT.new_watch(100, 2)
+    assert RT.step(loud, _rb(101, 103, 100.4, 102.8, vol=150), CFG)[0] == "watching"   # heavy-volume dip
+    blocked = RT.new_watch(100, 2)
+    assert RT.step(blocked, _rb(101, 103, 100.4, 102.8), CFG, can_buy=False)[0] == "watching"
+
+
+def test_retest_failure_and_expiry():
+    assert RT.step(RT.new_watch(100, 2), _rb(100, 100, 98, 98.9), CFG)[0] == "failed"   # > 0.5 ATR below
+    w = RT.new_watch(100, 2)
+    states = [RT.step(w, _rb(110, 112, 109, 111), CFG)[0] for _ in range(10)]
+    assert states == ["watching"] * 9 + ["expired"]
+
+
+def test_fixed_exits():
+    cfg = copy.deepcopy(CFG)
+    cfg["exits"]["mode"] = "fixed"
+    plan = {"trigger": 100.0, "max_entry": 101.5, "stop": 99.0}
+    def sim(rows):
+        f = _tbars([[99, 99, 98, 99]] + rows)
+        return simulate({**{c: f[c].to_numpy() for c in f}, "ema20": f["close"].to_numpy(), "_index": f.index}, 0, plan, cfg)
+    win = sim([[100, 101, 98, 100]] + [[100, 101, 96, 100]] * 40 + [[110, 116, 109, 115]])   # no time exit
+    assert win["exit_reason"] == "target" and win["pct_return"] == 15 and win["risk_pct"] == 5
+    assert win["r_multiple"] == pytest.approx((15 - CFG["exits"]["cost_pct"]) / 5, abs=1e-3)
+    assert sim([[100, 101, 94, 96]])["exit_reason"] == "stop"                    # stopped on the entry day
+    both = sim([[100, 101, 99, 100], [100, 116, 94, 100]])
+    assert both["exit_reason"] == "stop"
+    gap = sim([[100, 101, 99, 100], [90, 91, 89, 90]])
+    assert gap["exit_reason"] == "gap_stop" and gap["pct_return"] == -10
+
+
+def test_tracker_follows_both_strategies(tmp_path):
+    cfg = copy.deepcopy(CFG)
+    cfg["tracker"]["path"] = str(tmp_path / "trades")
+    pick = {**_pick("AAA", 106, 107.6), "base_high": 100.0, "atr": 2.0}
+    rows = T.add_picks([], [pick], "2026-11-30", cfg["tracker"]["strategies"])
+    rows = T.add_picks(rows, [pick], "2026-12-01", cfg["tracker"]["strategies"])
+    assert [(r["strategy"], r["status"]) for r in rows] == [("breakout", "WAITING"), ("retest", "WATCHING")]
+    bars = [_rb(105, 107, 102, 103), _rb(103, 103, 100.5, 100.8), _rb(101, 103, 100.4, 102.8),
+            _rb(103, 105, 102.5, 104), _rb(104, 119, 103, 118)]
+    f = pd.DataFrame(bars, index=pd.bdate_range("2026-12-01", periods=5))
+    for n in range(1, 6):                       # one run per day, through the saved files each time
+        T.update(rows, {"AAA": f.iloc[:n]}, cfg)
+        T.save(rows, cfg)
+        if n == 1:
+            assert "waiting for a retest of 100.00" in "\n".join(T.summary_lines(rows))
+        if n == 3:
+            assert rows[1]["status"] == "WAITING" and rows[1]["buy_above"] == 103.1
+            assert "retest held" in "\n".join(T.summary_lines(rows))
+        rows = T.load(cfg["tracker"]["path"])
+    bo, rt = rows
+    assert bo["entry_price"] == 106 and bo["status"] == "STOPLOSS_HIT"     # the dip to 100.5 stops it out
+    assert rt["entry_price"] == 103.1 and rt["status"] == "TARGET_HIT" and rt["pnl_pct"] == 15
+    st = T.by_strategy(rows)
+    assert st["retest"]["wins"] == 1 and st["breakout"]["losses"] == 1
+    assert "retest entry" in T.exit_message(rt, rows)
+    assert "Which strategy is working" in (tmp_path / "trades.html").read_text()
+
+
+def test_tracker_entry_day_stop_and_failed_breakout(tmp_path):
+    cfg = copy.deepcopy(CFG)
+    rows = T.add_picks([], [{**_pick("AAA", 106, 107.6), "base_high": 100.0, "atr": 2.0}], "2026-11-30",
+                       ["breakout", "retest"])
+    f = pd.DataFrame([_rb(105, 107, 97, 98)], index=pd.bdate_range("2026-12-01", periods=1))
+    closed = T.update(rows, {"AAA": f}, cfg)
+    assert closed == [rows[0]] and rows[0]["status"] == "STOPLOSS_HIT" and rows[0]["days_held"] == 0
+    assert rows[1]["status"] == "BREAKOUT_FAILED" and T.summary(rows)["not_bought"] == 1
+
+
+def _retest_market(n_syms=24, n=900):
+    syms, uni = _universe(n_syms)
+    data = {}
+    for i, s in enumerate(syms):
+        rng = np.random.default_rng(100 + i)
+        r = rng.normal(0.0011, 0.012, n)
+        data[s] = ohlc(100 * np.cumprod(1 + r), vol=2e6 * np.exp(rng.normal(0, 0.5, n)) * (1 + 20 * np.abs(r)),
+                       rng_pct=0.02, seed=i)
+    data["^NSEI"] = data["^CRSLDX"] = ohlc(uptrend(n, start=20000, drift=0.0012, noise=0.003, seed=5))
+    return uni, data
+
+
+def test_backtest_and_tracker_agree_on_retest_trades(tmp_path):
+    from scanner import backtest
+    uni, data = _retest_market()
+    cfg = _cfg(tmp_path)
+    cfg["entry"]["mode"], cfg["exits"]["mode"] = "retest", "fixed"
+    cfg["sizing"]["max_open_positions"] = 1000
+    cfg["market"]["weak_action"] = "half"                   # same market rule for both: always allowed
+    cfg["market"]["vix_symbol"] = None
+    res = backtest.run_backtest(cfg, universe=uni, prices=data, write=False)
+    t = res["trades_df"]
+    t = t[t["status"].isin(["closed", "open", "failed_breakout", "retest_expired", "skipped_gap"])]
+    assert t["status"].isin(["closed", "open"]).sum() >= 5 and (t["status"] == "failed_breakout").any()
+    feats, _, _ = pipeline.load_market_data(cfg, list(uni["symbol"]), "5y", data)
+    want = {"failed_breakout": {"BREAKOUT_FAILED", "NOT_TRIGGERED"}, "skipped_gap": {"SKIPPED_GAP"},
+            "retest_expired": {"NOT_TRIGGERED", "BREAKOUT_FAILED"}, "open": {"OPEN"},
+            "closed": {"TARGET_HIT", "STOPLOSS_HIT"}}
+    for _, b in t.iterrows():
+        f = feats[b["symbol"]]
+        i = f.index.get_loc(pd.Timestamp(b["signal_date"]))
+        m = metrics_at(arrays(f), i, cfg, 90.0)
+        rows = T.add_picks([], [{**m, "symbol": b["symbol"]}], b["signal_date"], ["retest"])
+        T.update(rows, {b["symbol"]: f}, cfg)
+        r = rows[0]
+        assert r["status"] in want[b["status"]], (b.to_dict(), r)
+        if b["status"] in ("closed", "open"):
+            assert r["entry_date"] == b["fill_date"] and r["entry_price"] == pytest.approx(b["fill_price"], abs=0.011)
+        if b["status"] == "closed":
+            assert r["exit_date"] == b["exit_date"] and r["pnl_pct"] == pytest.approx(b["pct_return"], abs=0.02)
+
+
+def test_split_mode_uses_half_positions_and_reports(tmp_path):
+    from scanner.experiments import run_experiments
+    uni, data = _retest_market(n=700)
+    spec = yaml.safe_load(open("experiments_retest.yaml"))
+    res = run_experiments(_cfg(tmp_path), spec, universe=uni, prices=data, out_dir=str(tmp_path))
+    assert not res["errors"] and len(res["breakout"]) == 6
+    assert res["breakout"]["B1_retest_rule_exits"]["retest"]["signals"] > 0
+    assert not res["breakout"]["A1_breakout_rule_exits"]["retest"]
+    assert "What happened to the breakouts that waited" in res["markdown"]

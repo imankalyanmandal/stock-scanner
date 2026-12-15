@@ -7,6 +7,7 @@ import pandas as pd
 
 from . import journal as J
 from . import report
+from . import retest as RT
 from . import tracker as T
 from .data import download_prices, fetch_delivery
 from .enrich import upcoming_events
@@ -84,7 +85,7 @@ def tracker_prices(trades: list[dict], feats: dict) -> dict:
     if missing:
         try:
             raw = download_prices(missing, period="6mo")
-            out.update({s: df.rename(columns=str.lower) for s, df in raw.items()})
+            out.update({s: RT.with_indicators(df.rename(columns=str.lower)) for s, df in raw.items()})
         except Exception as e:  # noqa: BLE001 - tracking must never break the scan
             log.warning("tracker: price download failed for %s: %s", missing, e)
     return out
@@ -124,12 +125,16 @@ def run(cfg: dict, with_news: bool = True, limit: int | None = None, force: bool
     # trade tracker: move every tracked BUY forward with the new prices (target / stoploss)
     tcfg = T.settings(cfg)
     trades = T.load(tcfg["path"]) if tcfg["enabled"] else None
+    breadth = breadth_series(feats)
     if trades:
-        T.update(trades, tracker_prices(trades, feats), cfg, cutoff=expected)
+        def can_buy(ts):
+            return regime_at(_bench_at(benchmarks, ts), breadth.get(ts, math.nan), _vix_at(vix, ts),
+                             cfg)["allow_new_longs"]
+        T.update(trades, tracker_prices(trades, feats), cfg, cutoff=expected, can_buy=can_buy)
     stale = pd.Timestamp(session).date() < expected
 
     regime = regime_at(_bench_at(benchmarks, last_ts),
-                       breadth_series(feats).get(last_ts, math.nan), _vix_at(vix, last_ts), cfg)
+                       breadth.get(last_ts, math.nan), _vix_at(vix, last_ts), cfg)
     log.info("Session %s | regime=%s breadth50=%.1f%% vix=%s size=%.2f", session,
              regime["regime"], regime["breadth_pct"], regime["vix"], regime["size_mult"])
 
@@ -297,7 +302,7 @@ def run(cfg: dict, with_news: bool = True, limit: int | None = None, force: bool
     J.save(jdf, jcfg["path"])
     if trades is not None:
         if not duplicate:
-            trades = T.add_picks(trades, picks, session)
+            trades = T.add_picks(trades, picks, session, tcfg["strategies"])
         T.save(trades, cfg)
     J.mark_session(jcfg["state_path"], session)
 

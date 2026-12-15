@@ -73,7 +73,7 @@ def run_experiments(cfg: dict, spec: dict, universe: pd.DataFrame | None = None,
         h1, h2 = _halves(tdf, res["period"])
         breakout[name] = {"overrides": over, "period": res["period"], "overall": res["overall"],
                           "by_setup": res["by_setup"], "first_half": h1, "second_half": h2,
-                          "exit_reasons": res["exit_reasons"], "by_year": res["by_year"]}
+                          "exit_reasons": res["exit_reasons"], "retest": res.get("retest") or {}, "by_year": res["by_year"]}
 
     momentum = {}
     if spec.get("momentum_variants"):
@@ -127,6 +127,24 @@ def to_markdown(r: dict) -> str:
                      f"{_v(h1.get('expectancy_r'))} ({h1.get('trades', 0)}) | "
                      f"{_v(h2.get('expectancy_r'))} ({h2.get('trades', 0)}) | {_v(o.get('profit_factor'))} | "
                      f"{_v(o.get('return_pct_simple'))} | {_v(o.get('max_drawdown_pct'))} |")
+        L += ["", "In rupee terms: average return per trade after costs, and the total when no stock gets more "
+              "than the maximum position size. Use this table to compare variants whose stops differ, because "
+              "1R is a different amount of money in each.", "",
+              "| Variant | Avg return % per trade | Total return % (position cap) | Max DD % (position cap) | Avg sessions held |",
+              "|---|---|---|---|---|"]
+        for name, b in r["breakout"].items():
+            o = b["overall"]
+            L.append(f"| {name} | **{_v(o.get('avg_return_pct'))}** | {_v(o.get('return_capped_pct'))} | "
+                     f"{_v(o.get('max_drawdown_capped_pct'))} | {_v(o.get('avg_bars_held'))} |")
+        watched = {n: b["retest"] for n, b in r["breakout"].items() if b.get("retest")}
+        if watched:
+            L += ["", "What happened to the breakouts that waited for a retest. **Missed** = never bought; the "
+                  "average is what buying them at the breakout would have made, so a positive number is the cost of waiting.", "",
+                  "| Variant | Breakouts watched | Bought | Failed first | No retest in time | Missed: winners / trades | Missed: avg return % |",
+                  "|---|---|---|---|---|---|---|"]
+            L += [f"| {n} | {w['signals']} | {w['bought']} | {w['failed_breakout']} | {w['expired']} | "
+                  f"{w.get('missed_winners', 0)} / {w.get('missed_trades', 0)} | {_v(w.get('missed_avg_pct'))} |"
+                  for n, w in watched.items()]
         L += ["", "Variant settings:", ""]
         L += [f"- **{n}**: `{json.dumps(b['overrides'])}`" for n, b in r["breakout"].items()]
         L.append("")
