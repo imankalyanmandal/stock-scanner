@@ -1,11 +1,12 @@
 {
-  "updated": "2026-12-15T20:29:37",
+  "updated": "2026-12-15T15:08:14",
   "rules": {
     "target_pct": 15,
     "stoploss_pct": 5,
     "wait_sessions": 5
   },
   "summary": {
+    "watching": 0,
     "open": 0,
     "waiting": 0,
     "closed": 0,
@@ -16,5 +17,6 @@
     "avg_pnl_pct": null,
     "not_bought": 0
   },
+  "by_strategy": {},
   "trades": []
 }
