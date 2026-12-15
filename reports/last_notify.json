@@ -1,8 +1,7 @@
 {
   "session": "2026-12-15",
-  "at": "2026-12-15T15:08:17",
-  "sendMessage": "ok",
-  "sendDocument": "error: ConnectionError",
+  "at": "2026-12-15T15:38:45",
+  "sendMessage": "skipped: session already alerted (run with --force to resend)",
   "exit_alerts": "0/0 sent",
   "deleted_daily_files": 3
 }
