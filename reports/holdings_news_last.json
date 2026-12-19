@@ -1,72 +1,88 @@
 {
-  "at": "2026-12-18T23:21:14+05:30",
-  "slot": "2026-12-18-pm",
+  "at": "2026-12-19T13:05:30+05:30",
+  "slot": "2026-12-19-mid",
   "skipped": false,
   "lookback_hours": 26,
   "sent": true,
   "messages": [
-    "📰 <b>Holdings news</b> · Fri 18 Dec, 23:21 IST\nNew since the last 26h. 🔴 negative · 🟢 positive\n\n<b>🔴 Negative</b>\n🔴 <b>WAAREEENER</b>: Waaree Energies share price crashed to a 52-week low following the PM Surya Ghar update.\n   <i>[Livemint, 6.2h ago] Why is Waaree Energies share price falling today? Solar stock crashes 8.36%, hits 52-week low after PM Surya Ghar update - Livemint</i> <a href=\"https://news.google.com/rss/articles/CBMilgJBVV95cUxOYTM5YUFyc1NHRkEwTmIwWlNFamRMclJVdkdIV0ZiRDREVXFrR0hvNXB1RjlRcEJjSFZkWXFWcmlxR1oxZjI0U0xlNHhTR3pEeXhwOVA3MFJDTGJqTms4YmMyX0pWZ1l3UzV2bHJMcVUtYTVKMFBJUUhWZG4xY2lSVFNkVFFlM29IYUgxbTJ1ZGxVZGlWc1NXWFp3YWZlRWFVdTdld0loc1pBMERQNmlnS0tXWGZKZ3c0cUxTcWhlbGo2clFZQ3g4YkxHdlRkcjJ0TXVRT1UtVl9mVVFuUEpYQVcyb2NuQkUtWF9SS0lZTG42elVVV0U5VjhxNHZjMW5mUVRlN3pjQVlZeWxmQVdIeDBSTWNZUdIBmwJBVV95cUxNTE14eGh3NGNZRmp3cWprTlNXU1A5LTh2XzJqdjBqeXVBWlJUNzhnSGtJM1NJVkZMZEZiT3FmYWNoNjJUQlZ3OEgxQUxPOUdpZEc2aE9aTjBlWnBadk5lbDMzNk9ScXc3QWtTYjg4c01NOFpzMXN1WUg4WGx3SGxLNVpnZEctOFktUEZTekJMWXBmUzBITnV0ZFVFTjhOZWwyYjVXU0tkMmo4Ni1PTXNfNUFDMzJybDctQkQ4WGR2SWFZS3J3UWVJTUIxRkZRRHdrNDl5dEJpMV9ObC12NGtoTnNLdk5EbVlRcVpYZktXNmJGNFc3YWFzWDlSd1AwM0NndnNEN2lJTkNzZ1Q5MVdScmszUDJkQlJ6bzZr?oc=5\">source</a>\n🔴 <b>MON100</b>: Nasdaq 100 dips 100 points as chip stocks face profit booking and correction.\n   <i>[Upstox, 3.2h ago] US stock markets, Dec 18: NASDAQ 100 dips 100 pts, as chip stocks see profit booking - Upstox</i> <a href=\"https://news.google.com/rss/articles/CBMi2wFBVV95cUxQcXpISWhTc0hZcEhkUW41LTI2aHIyaUFyRXhWRGlQaFBJYTVlLVRNV0hWS3dmbS1jQ0p2THBHQlBnTEwxQUxueWJ4UzY1ZFZlamotcEZCbkt0a0hlZGw3R2p2R3J1T255MjZ5ZUZfUUR2TlVlUXpYOGRwejhScm85QnZfYmwzdEplbF9ZZHgtVlFCejk5a2RaMDdUOEFvSnhXV0hhNVFaYkpHLXM5TnpZVXgzMDc3Y3RybTRkeUFqeEcwZFFNN0lSdXJvMGZjcmVlRHgzX083YjRiajg?oc=5\">source</a>\n\n<b>🟢 Positive</b>\n🟢 <b>BSE</b>: BSE shares surged over 9% after brokerages raised targets following a fee increase.\n   <i>BSE shares jump over 9% as brokerages lift targets following fee increase - FlipItMoney</i> <a href=\"https://news.google.com/rss/articles/CBMioAFBVV95cUxPaS0zeV9KQi1NMWpCVG1IeHFlazc5c3lRZFUzTWpqaUwxWXRBVFBDcFBVZW5UNTZydTFhMGI2cURvYzhsZVJEa0NJaG8wSW81OG4tTzFLM1dtSjlFVE4zUWJYZlhEZjNEYldzSlk0UGdFS3Y5b0FMdlFJS0liVHdQRG1SR3NwY1NBVzJ4WEsyNjlKOWcwR1FHVGNRN0w0a2xO?oc=5\">source</a>\n🟢 <b>M&amp;M</b>: Mahindra announced its new flagship electric SUV Beacon, set to unveil on January 11.\n   <i>[CNBC TV18, 2.9h ago] Mahindra names flagship electric SUV Beacon, to unveil on January 11 - CNBC TV18</i> <a href=\"https://news.google.com/rss/articles/CBMitAFBVV95cUxNd0RvMzNYUGpocld6dnZxTFNhT2V2VXh4UmlrTkgzZU1zVGZlN1lnX3NtWjdfZGdrLVFCeHcyN0lmWm9ubG1abzdnOE1LVkdEVk9YZFZnNko3N1ZHZ2tDZTZnbnFxOUQ1U1F4N0w2aVhtbFVWM2V1TEtiRi1acnRPVWdrMzM1eWZET0Q5MDZpRkcwS01MSGoyOWYzZEdjMWFsa0pZeDk4bklSSEFld19CNXhBVnXSAbQBQVVfeXFMTXdEbzMzWFBqaHJXenZ2cUxTYU9ldlV4eFJpa05IM2VNc1RmZTdZZ19zbVo3X2Rnay1RQnh3MjdJZlpvbmxtWm83ZzhNS1ZHRFZPWGRWZzZKNzdWR2drQ2U2Z25xcTlENVNReDdMNmlYbWxVVjNldUxLYkYtWnJ0T1VnazMzNXlmRE9EOTA2aUZHMEtNTEhqMjlmM2RHYzFhbGtKWXg5OG5JUkhBZXdfQjV4QVZ1?oc=5\">source</a>\n🟢 <b>VIJAYA</b>: MarketsMojo has upgraded Vijaya Diagnostic Centre to a Buy rating, signaling favorable sentiment.\n   <i>[MarketsMojo, 13.2h ago] Vijaya Diagnostic Centre Ltd is Rated Buy - MarketsMojo</i> <a href=\"https://news.google.com/rss/articles/CBMipgFBVV95cUxPeDQ4UFFHVlpnMExkczM2LWsyMThqSTl5cGcyR0RNbkpWbXJiUWx5RDlvbVJRSndsVUx6ZDc1LVZMTVdhU0h5RVNOR2V6VlNnczZMT1cxS0ExUDBReF9KaFBrNDBvX1FTcXg0ak05MjNwdlpEMWoxSTFzM2R1U3ptT2hJdV9SVVlNLWJfWVlSRDRpb05qM3VsTEhsRUtQWFBidUlZMTB3?oc=5\">source</a>",
-    "🟢 <b>MAFANG</b>: Megacap rally lifts the FANG+ index\n   <i>US stocks rise as megacaps, financials cushion Micron led chip selloff</i> <a href=\"https://news.google.com/rss/articles/CBMi8AFBVV95cUxOZzBZa0tDaXYyV3UtVE9sUUZSRUhtNmt1M0VkWm4wbGNVZW83MnNJb1NQMzZZcE91M3pNZlRqNVRpeTcxX0d4YzFVa2h0cVVUbkNoamQzS3RJTk5hQVlZUFozR0I2TkNOblhVOFBvdkQ1ZUhWMnJaNmpVNHcweXQxNzgtY1A4SnJQQmhvSVRxRGMzb3VEUjdDendBcDBJZmRXaXBacUJXZXVoSGZMeGZxQUZSbGVQTHFOblp0MnhTTUFBaUczYm1RczZqYjVQc2pLLVdrX0RnUWdDUEVDV3NSMDRWNXZHcEkyYVlzWnN3RS3SAfYBQVVfeXFMTUlMUHBTQ3NJQVJ6dkVtVUNwa2h0ZTUtaTVxREJoM2oxbktXaW9DMWtXU2lxTEJuOWFKcU5STmlaVndxNkg4dWNUOGVZeXNTOUp0b1M0T0FmS2xyLU8yVklGVFN5dFhBNDBUOGdTdzk2UGlGcXRQYXp3UWwzNmloWWdyN1psVGl6aXB1dXFOdkw2TjNSRlpQbmVaT1ptdDFyYXEtNWVyVzl4dEFhZDM3X29MRmZVVFRqSGVGOFRqazdweldMaHQ5ZmpnTEZzZ1lmRHdZcnVQNFFZSXZObGZ6WThMTFFqUlhGVzBJS1lSalBObXk3Um1n?oc=5\">source</a>\n🟢 <b>SILVERBEES/SILVERIETF</b>: Silver prices rebounding, MCX rates up ~1%\n   <i>Gold, Silver Prices Rebound On December 15; MCX Rates Rise Nearly 1%</i> <a href=\"https://news.google.com/rss/articles/CBMirgFBVV95cUxOX2cybEhwUnJ5ek9velpJT1BsYkxuUmNDNjRNSU9ZN2xLaGpEbnpUR1pwRkYteWRWMkJIQ2NReGhJd2NtX2Ftc2gtWWRVV09yRFNRTTdyMzBkZk1UVDd2MUVZYzhBQURFQk5BdVpySl82TFNZZEktNjJjXzRkSU1tV0lwUGZUYjlhYU5MYlB4VXJ3Q1hSS3l6WExaWlZWOFYzQV9kYTVycEY1UUMxQ2c?oc=5\">source</a>\n\n⚠️ News fetch failed for: ADANIPOWER\n\n<i>No new material news: ADANIPOWER, GOKULAGRO, HBLENGINE, HSCL, JIOPLATFORMS, NH, RADICO, SHRIPISTON, TATAPOWER, TI</i>"
+    "📰 <b>Holdings news</b> · Sat 19 Dec, 13:05 IST\nNew since the last 26h. 🔴 negative · 🟢 positive\n\n<b>🔴 Negative</b>\n🔴 <b>WAAREEENER</b>: Freezing of rooftop solar applications has caused solar stock prices to plunge up to 12%.\n   <i>Selloff alert! Waaree Energies, Premier Energies, other solar stocks tank up to 12%. What’s behind the slide? - The Economic Times</i> <a href=\"https://news.google.com/rss/articles/CBMiYkFVX3lxTE9HWWlXdXlMS3hlRWZjcGxCRzBDRDA5dmlNV0N2VzNuQnh0QnkySVB3UTJYUF94X192VzNpTVBiN1F6X1RZdFNZS0xnRjloUkF3RS0yanhCUHpIM2U1aG90elpn?oc=5\">source</a>\n🔴 <b>SILVERBEES/SILVERIETF</b>: Geopolitical tensions and rate hikes triggered a sharp decline in silver prices.\n   <i>[Hindusthan Samachar English, 1.7h ago] Weekly Review: Geopolitical Tensions Trigger Sharp Rally in MCX Crude Oil; Gold and Silver Prices Decline - Hindusthan S</i> <a href=\"https://news.google.com/rss/articles/CBMijAFBVV95cUxOMVh1Q3JETzJRQzd1NnJRTlRsSVlCZWlhc3VfdV8xRnZ2dnIwTC0wajZEcmJYVUJoTGpyT3dVcU9XWU1rSW9PSjNWZXQxVTd3b01LR0o0aVlSeVZDbkU3el9wYXI1MXdPczl3QlZQbXhLMU9Sc1hWeG56X0VfUllPV0dSWlNJSWtzZnMyeg?oc=5\">source</a>\n\n<b>🟢 Positive</b>\n🟢 <b>BSE</b>: BSE shares rallied 9% driven by an index options fee hike.\n   <i>BSE rallies 9% on index options fee hike, NSE climbs 3% to record high - The Economic Times</i> <a href=\"https://news.google.com/rss/articles/CBMi2AFBVV95cUxPY2JHTjJMXzJRdm03SmtJRUtHY3hsVDZxVmQ0V1p1bkNQZS1zbWRGQm13UlJnWGRRTXpfWGpyejJUQ2JPTFJEWnFSQy0tb3BtUkpwRi1HTlJqcUo1dWRWbF9DVGFaZFhyTUc0UHVCR3czNlNHenNBc1VYbmxiTXRMY20tNXRyV3lESmw2XzJGU2VWU3kyNENrQTZOMDlFbHFyalZnc0dpVklHUU5ITWVhOFJETm05OWRxSTJ4RGVHVTduVV9KTzdQM3ZpZTFfWjdtS19fU0J5T0rSAd4BQVVfeXFMTTI0dkVrVGxjUWRqWnRtQWw3Y25tUDgzVUIyZkZCM0xheUdGOWh4aGtsU0Z6TVRZTXgtdFlEek9Pbl9wZU1IdTBvQXowRWZ1VzM3dUViVWpvS0l2V3hvTkZtaGFlQXV5ellXYnV1QjNZbzhReEIwaUROc25hX3dwTHFSOTd6anhSY2paYUYxYmxRSEpMaHdTN2J2WjVIR3ZsdXpxOFVGX29aVVVfWkZCVmNzUnNReXVYNTBXTlBMVXo1eWRLUHNBVTBaZ0ttVVh4SW1HTGpnOUVIb19yUDl3?oc=5\">source</a>\n🟢 <b>MAFANG</b>: Wall Street extended its rally with gains in key tech names like Nvidia, boosting the sector index.\n   <i>Wall Street Extends Rally for Third Day as Micron Slides; Nvidia and Anthropic Gain - TradingView</i> <a href=\"https://news.google.com/rss/articles/CBMi3gFBVV95cUxPUGMwdWt6dm5reHJ5VTZTdDRGSXB4SFhKaE5RQjViZXRFcERSSGF4Q1dSVnVaakl0T28wcnZSaDdVYUo0c1ZxZmNhRnlWWXY4OF9nVmcydFNXam9uN2d4OWRuMVJYSzVpWjVDQ3JEYXBmUnNSRUhzSEtrV2JsOHltaHYtM0xMa1FIX0JvblJnVzFPQmRkMGpWeGtQd1ZITVJqOHR5a1NHaS1RSkQyRWpNV2FVMzNpUFdJcTRIdXlOZTBSc1JxNmdQOWtOcWQ0M1dzbUJINkpQXzdwWTRxaVE?oc=5\">source</a>\n🟢 <b>MON100</b>: Nasdaq jumped strongly, gaining around 5.5% to 6% for the week driven by tech and software.\n   <i>Nasdaq Today: Composite Jumps 1.92% to 24,888.18 for a 5.5% Weekly Gain as Software Stocks Join the AI Rebound - BBN Times</i> <a href=\"https://news.google.com/rss/articles/CBMi2wFBVV95cUxQcE9OcVFVbjlXVGZMNTNwUnVHMEJRS3gydW9SeUFxa1ZpdXNMVmVuY200YlhOME8yWXo2b09SR3R4TWxrRTZGUE5YMGM5NXFxWTRHNjlyRXAzTXgtVjJWODUyRVB1MTh4SEExelU1LXRYRTZFVm50cWFZOEU3S2lqaFd3Q3p6RzllUDhaVFVqXzNwUk1IN1Z6Z2xwaS1IVnA2eFhYeHJCTGdOdU5zV21hZkY2UmZkdHdmWml5bjRDT0s3M1dYcGRxSUVIc2dSbnI0WEl4MUttQ1EtNnM?oc=5\">source</a>\n\n<i>No new material news: ADANIPOWER, GOKULAGRO, HBLENGINE, HSCL, JIOPLATFORMS, M&amp;M, NH, RADICO, SHRIPISTON, TATAPOWER, TI, VIJAYA</i>"
   ],
   "results": [
     {
       "symbol": "ADANIPOWER",
       "company": "Adani Power",
-      "verdict": "none",
-      "reason": "no new headlines",
-      "headline": "",
-      "link": "",
-      "method": "-",
+      "verdict": "neutral",
+      "reason": "News consists of routine stock analysis, general lists, and updates on other group companies.",
+      "headline": "Adani Power Trader Analysis | StockIQ - The Economic Times",
+      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNeV9hUnAzUXN5WmhVZDhsdl8wTGtMU2d0VEstVEIxY2lPREFSZjdQVEl5UXJqd29UY3dtMmJmR01SU2trWkJiSkQ0OEc4ZTNyeF96WGY2a1ZkLUNmZ3Uya3F6WmJqM2Yxazg2bUVFM1ZqM2dsVGNxNS1mX1VfdmZyeDYtbE1KZEpy?oc=5",
+      "method": "gemini",
       "keyword_alert": false,
-      "items": 0,
-      "new_items": 0,
+      "items": 5,
+      "new_items": 5,
       "sources": {
-        "google": "error"
+        "google": "ok (8)"
       },
       "already_sent": false,
-      "fingerprint": "62e6bd6db35f3983"
+      "fingerprint": "d8d09429c78e8269"
     },
     {
       "symbol": "BSE",
       "company": "BSE Ltd",
       "verdict": "positive",
-      "reason": "BSE shares surged over 9% after brokerages raised targets following a fee increase.",
-      "headline": "BSE shares jump over 9% as brokerages lift targets following fee increase - FlipItMoney",
-      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPaS0zeV9KQi1NMWpCVG1IeHFlazc5c3lRZFUzTWpqaUwxWXRBVFBDcFBVZW5UNTZydTFhMGI2cURvYzhsZVJEa0NJaG8wSW81OG4tTzFLM1dtSjlFVE4zUWJYZlhEZjNEYldzSlk0UGdFS3Y5b0FMdlFJS0liVHdQRG1SR3NwY1NBVzJ4WEsyNjlKOWcwR1FHVGNRN0w0a2xO?oc=5",
+      "reason": "BSE shares rallied 9% driven by an index options fee hike.",
+      "headline": "BSE rallies 9% on index options fee hike, NSE climbs 3% to record high - The Economic Times",
+      "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPY2JHTjJMXzJRdm03SmtJRUtHY3hsVDZxVmQ0V1p1bkNQZS1zbWRGQm13UlJnWGRRTXpfWGpyejJUQ2JPTFJEWnFSQy0tb3BtUkpwRi1HTlJqcUo1dWRWbF9DVGFaZFhyTUc0UHVCR3czNlNHenNBc1VYbmxiTXRMY20tNXRyV3lESmw2XzJGU2VWU3kyNENrQTZOMDlFbHFyalZnc0dpVklHUU5ITWVhOFJETm05OWRxSTJ4RGVHVTduVV9KTzdQM3ZpZTFfWjdtS19fU0J5T0rSAd4BQVVfeXFMTTI0dkVrVGxjUWRqWnRtQWw3Y25tUDgzVUIyZkZCM0xheUdGOWh4aGtsU0Z6TVRZTXgtdFlEek9Pbl9wZU1IdTBvQXowRWZ1VzM3dUViVWpvS0l2V3hvTkZtaGFlQXV5ellXYnV1QjNZbzhReEIwaUROc25hX3dwTHFSOTd6anhSY2paYUYxYmxRSEpMaHdTN2J2WjVIR3ZsdXpxOFVGX29aVVVfWkZCVmNzUnNReXVYNTBXTlBMVXo1eWRLUHNBVTBaZ0ttVVh4SW1HTGpnOUVIb19yUDl3?oc=5",
       "method": "gemini",
       "keyword_alert": false,
       "items": 8,
-      "new_items": 8,
+      "new_items": 5,
       "sources": {
         "google": "ok (8)"
       },
       "already_sent": false,
-      "fingerprint": "2da7f564b5e179a5"
+      "fingerprint": "dabc53a517bcd127"
     },
     {
       "symbol": "GOKULAGRO",
       "company": "Gokul Agro Resources",
-      "verdict": "neutral",
-      "reason": "The headline is about an unrelated company and contains no material information for Gokul Agro Resources holders.",
-      "headline": "[Business Today, 6.0h ago] Vishwas Refoils & Consumer Ltd Share Price - Business Today",
+      "verdict": "none",
+      "reason": "no new headlines",
+      "headline": "",
       "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNOURkY2NzS3hYclg0eXZTamZJWXpHTldpOWYxYmVhaUpva2JMNktjaEVwd1RBT2JDME1jX0NZZWVxNkdFbHlYZEdTU0JveHdhZWU5aG1UVXR6RHpRaGJieGYyLXExT19EbkJlU0N2aFBlaS1RRmluNDA5Z0l3TjBZRTM5cml1NVZCXy1z?oc=5",
-      "method": "gemini",
+      "method": "-",
       "keyword_alert": false,
       "items": 2,
-      "new_items": 1,
+      "new_items": 0,
       "sources": {
-        "google": "ok (6)"
+        "google": "ok (4)"
       },
       "already_sent": false,
-      "fingerprint": "6959546628e9bec1"
+      "fingerprint": "5bae16aa9eafe0df"
     },
     {
       "symbol": "HBLENGINE",
       "company": "HBL Engineering",
+      "verdict": "none",
+      "reason": "no new headlines",
+      "headline": "",
+      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBoRGZ3YW5DeXotQ2o0cTNyS3NsSGRKVW1RVW51VnI4WlIxbTh2RkFvUlhlcC1FLVdGdVJDZFVIQWlzWWEzY1AyaDdrTEd4dkN0NVlsUDRsYS05bHVYekdMellpdzZ5U2lta1lBeU9zUmlBZTMxYjBjMGR5TQ?oc=5",
+      "method": "-",
+      "keyword_alert": false,
+      "items": 3,
+      "new_items": 0,
+      "sources": {
+        "google": "ok (5)"
+      },
+      "already_sent": false,
+      "fingerprint": "7d35447f02711d97"
+    },
+    {
+      "symbol": "HSCL",
+      "company": "Himadri Speciality Chemical",
       "verdict": "neutral",
-      "reason": "Generic comparison article containing no new material facts or financial disclosures for HBL Engineering.",
-      "headline": "[Univest, 6.1h ago] HBL Engineering vs RITES Share: Q2 Profit, P/E, Dividend, ROE - Univest",
-      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9HSV9MZlBXNktXSTBHc3A4OTdQSEowZmMxZUctcWFYVzBPY3pmWmhZd2Jpb3E2b2hMaDhhWnktOU13TGxhamdkTUFEdl85UVVJdl81SjlTYWdCTFZldHg4VlROMFJVeElTb0hkMENhUWhQcXYyQzdzSEphZw?oc=5",
+      "reason": "Generic retrospective wealth creation article highlighting historical multi-bagger returns without new fundamental data.",
+      "headline": "[Trade Brains, 1.1h ago] ₹44 to ₹571: Chemical Stock Turns ₹1 Lakh Into ₹13 Lakh in 5 Years - Trade Brains",
+      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOdXZJMnlKeEdVeXZaUEZvenVnWTc0Tk9FWHNvX0hfRzZXd3FRbldtOVBOVmg5cTE3b0tZLUVtbU5TcHQxUldCQzVEdkdidmZyZzJVUHV1b0sxRlVLVl9PbkdDSkRYS0lzUlNqckFGTGozSU0xNllYTnN4SGl4Wlk0V1Nwb2NZNFVOc3UtaXpTVlEydGstTml2cDR4Q1ZiaUR1UlJSR2Y3OFBydXNF?oc=5",
       "method": "gemini",
       "keyword_alert": false,
       "items": 4,
@@ -75,75 +91,58 @@
         "google": "ok (5)"
       },
       "already_sent": false,
-      "fingerprint": "ce517f2d7dd9a351"
-    },
-    {
-      "symbol": "HSCL",
-      "company": "Himadri Speciality Chemical",
-      "verdict": "neutral",
-      "reason": "Generic market reports unrelated to HSCL",
-      "headline": "[EIN News, 6.1h ago] Carbolic Oil Market to Reach USD 604.5 Million by 2036, Reshaping Specialty Chemical Procurement and Industrial Planning - EIN News",
-      "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxNVUhHU0tVT0ZyMXN1UmVYX0tNQnkyUmZDbFJVYTFHMTV6SkxHWU8zOUo1SFVwZmFVMWdOQ1VBNVRmSDlHbE1GbjRzbHU5MGxwVmpQbWkwa3hJT2VOSkNjdmZrVEROWVdXNDI2QjFjdGp6cnQwVHBIY2s4SzFGRHJqYzhXVUZuT3E1TXk0Zkk4bF85T3VIMTZ3V3FTTzdxMnR3bUc0dHl0VUJVS3JnWDRuODB0UjkwQ2RlMXpvYXRwMUM5UEFJS0l3S2FWOG5LZHMwY0p3Z2NqbU44S2hvSVhJZXJjOFZUdFZMdkNvdWVjZTRVaWc?oc=5",
-      "method": "groq",
-      "keyword_alert": false,
-      "items": 4,
-      "new_items": 2,
-      "sources": {
-        "google": "ok (6)"
-      },
-      "already_sent": false,
-      "fingerprint": "0e4da09d307ff4f9"
+      "fingerprint": "851423a06c097131"
     },
     {
       "symbol": "M&M",
       "company": "Mahindra & Mahindra",
-      "verdict": "positive",
-      "reason": "Mahindra announced its new flagship electric SUV Beacon, set to unveil on January 11.",
-      "headline": "[CNBC TV18, 2.9h ago] Mahindra names flagship electric SUV Beacon, to unveil on January 11 - CNBC TV18",
-      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNd0RvMzNYUGpocld6dnZxTFNhT2V2VXh4UmlrTkgzZU1zVGZlN1lnX3NtWjdfZGdrLVFCeHcyN0lmWm9ubG1abzdnOE1LVkdEVk9YZFZnNko3N1ZHZ2tDZTZnbnFxOUQ1U1F4N0w2aVhtbFVWM2V1TEtiRi1acnRPVWdrMzM1eWZET0Q5MDZpRkcwS01MSGoyOWYzZEdjMWFsa0pZeDk4bklSSEFld19CNXhBVnXSAbQBQVVfeXFMTXdEbzMzWFBqaHJXenZ2cUxTYU9ldlV4eFJpa05IM2VNc1RmZTdZZ19zbVo3X2Rnay1RQnh3MjdJZlpvbmxtWm83ZzhNS1ZHRFZPWGRWZzZKNzdWR2drQ2U2Z25xcTlENVNReDdMNmlYbWxVVjNldUxLYkYtWnJ0T1VnazMzNXlmRE9EOTA2aUZHMEtNTEhqMjlmM2RHYzFhbGtKWXg5OG5JUkhBZXdfQjV4QVZ1?oc=5",
+      "verdict": "neutral",
+      "reason": "All headlines refer to other companies like Tech Mahindra or Mahindra Logistics, not M&M itself.",
+      "headline": "[scanx.trade, 13.7h ago] Mahindra Logistics receives ₹8.90 lakh penalty for FY23 GST excess ITC - scanx.trade",
+      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPSGtOZkkxMTRtOXgwaDJmMmgwNktjVFFGaHNmNm9HNG1Qa2tRQVlLZGZFVk5aWXVVMFptVHdUQ1MzcndWS3FxN0VkQ0dwbzc5ekZCRG1YaXNJbldBTnR1dkczUWNYdjIybGxRd1draDJ5OE1TZDVLaFVBSENodWJicjlEaHV1ZHVQWHhEOG9uVndhV3MwcjhxOHZ4OGRod3dzMXoyV1p5dEE4R3JIaXdLWERPSldvUnBmdDlqYUpVdw?oc=5",
       "method": "gemini",
-      "keyword_alert": false,
+      "keyword_alert": true,
       "items": 8,
       "new_items": 8,
       "sources": {
         "google": "ok (8)"
       },
       "already_sent": false,
-      "fingerprint": "c9fcbe35b3d0fa00"
+      "fingerprint": "69c243e9098f94e0"
     },
     {
       "symbol": "NH",
       "company": "Narayana Hrudayalaya",
-      "verdict": "neutral",
-      "reason": "Routine board transition announcement for Viren Prasad Shetty without any adverse financial impact.",
-      "headline": "Narayana Hrudayalaya announces board changes with Viren Prasad Shetty's transition - Business Upturn",
+      "verdict": "none",
+      "reason": "no new headlines",
+      "headline": "",
       "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNQXJReTVIM1E4d0xXQ1J6NVUyVVVybW9Uc2tDNzFEa1Q1cmtQRUpwdVZXLTNxcUJDMTBPS29qVU5mN2xBVUlwSnJTZ2xJeGRqT2RVU0J4QVJjdE1yUi05MFFGcUJkQzFWcWJGRzR1N0doYkIxdnFUbWd2ME1zbmpPMnkxTUJwNDBSRlczNjNfcnNnYm9hMWhOOGxhZVdkWnFqX3NiUzlPSVdnbUl6YVEwWWRweTJnQlZiWlE?oc=5",
-      "method": "gemini",
+      "method": "-",
       "keyword_alert": false,
-      "items": 6,
-      "new_items": 6,
+      "items": 2,
+      "new_items": 0,
       "sources": {
-        "google": "ok (7)"
+        "google": "ok (4)"
       },
       "already_sent": false,
-      "fingerprint": "45353e34836c24d7"
+      "fingerprint": "9baf2d3e28d4424b"
     },
     {
       "symbol": "RADICO",
       "company": "Radico Khaitan",
       "verdict": "neutral",
-      "reason": "No material news or filings concerning Radico Khaitan in the provided headlines.",
-      "headline": "Top gainers and losers, Dec 18: BSE shares rally 9%, Sun Pharma surges 5%, IndiGo falls 2%; check list - Dailyhunt",
-      "link": "https://news.google.com/rss/articles/CBMihgJBVV95cUxORVZXQzNnU1hnQU1qZzhuNG00SmxSSktpcTVORmgxSXY1OVVrMk9ENERJVTF5MVl1UnY2a2xDa29yUVJPTTJxN2QzY0JCYWJ4am84elpMUkdVUDd3QTZMem5IYmVINkx1UEhQSDFzbHFsWXNNWTlxbkFDeUJpUXFDWjkydklabzVtc201V0ptSWhBZVR6N2VJdmNBb1JiaGNKRGJYZndWNFVsSnN4a25PanVqVVZoRXZBUzJOd1phZlZqRUtLeVNGNlo0S1ZTZ0VNdE8xa2xXNXYwMHdZbHpfNndMc1VtVWJ4Yzh2elpuT2RCcFIxRjJQd0NlTW1IMHUydFp0Q1hR?oc=5",
+      "reason": "The headline discusses unrelated midcap stock picks and mentions no news about Radico Khaitan.",
+      "headline": "[Facebook, 25.6h ago] Zee Business. . शॉर्ट टर्म, पोजीशनल और लॉन्ग टर्म के लिए SBI सिक्योरिटीज के फंडामेंटल एनालिस्ट सनी अग्रवाल की 3 बेहतरीन मिडकैप Picks",
+      "link": "https://news.google.com/rss/articles/CBMijAdBVV95cUxOQlRaakxPXzYwdm4xNzY1QXpiU2FtZldxcEFpdlBER1ZNdU9NS0VwaFB5VG5id0htemlnUEZFWGdBSGJ4WjYwU2FRUUJBd1dJNElQN0tURHhyQTIxRXRCQmZES0hXc01QNVM5SmROUkN4bjV6WXQ3UDAzd0FiXzJvNjlSRnZtTkhaS1EyaS14M0tMOEl3dGlhcllyVXp4d2dvejZxX1Zrbl9kMG93RVVmcjI0STFGaVNVSkprdGx3M0FlVTJramJtcHVna3lsUDdXMDdvaDJiMUlSWS1tMjFaVlVwcDZMRzFMWTlwT3VRUFZydzZvakx2MHgtb0FVWldUQjAtVEdaeVc4eWxsV3ZQaU9tWFVHN3JyNEJHS1p0OUJtdFYySzJsWUNqc3BCbUxDZk9kSHE4OTRlVVpvdEUySjhWVUJxdnpWMTRJZmx3UDBfanlkUjRJMmpPMEk1RWRybzU0NnZTd3U2WWRKSU15VEVsc2NCX2N2akxXSVR6dnQtWnJlTkR3QTN6amJ2TlREU3R1MWN3ZU1wYWdnVXhDTDAya21iRHYwN2pDbjFuZHVzcFpJbTc1MTFCTUZCRnNkei1rSkR6T3FjUmFoeXBXRm12eUp5TzR6V2dIZGFyN0hWWTBnMF9uNzFaYmhmaHlNR29Tamdmc2xycXB6NUVrU1lRNGpXVjM1X1JHdHF5S0VMM1BCcF96YVpPU2IydjdtNnRhdWhmOXRvS3llZWdhTzMtdUhFRkRoV3N1UTlxejBGRTB0UGNNc1NFTUMzSHJWeTlpcUo5VF9GVFhud3hrNjRIM2ZramNIUHI0WXNHdzRTSFcyZmdLZEZUMkUyLTJTV2ZoZmNNREV6YXg0UmNxaFR1Y2Q3UklaWDRyVjBYeVhscHdQR2Zfd2MwemJfMVlzX1E4WXpWamtvWkVCdU1Pa2RPbDg1aU12R1AxczVlWndKWlZXMXBGdVp1RkdxVFp2THJiaEg1ODYwdERSVmFtclZLMURfRlRVMHVsUGJGNzNuVVl2MW1ING1WbHpPWVpyc09ObEtVREpEQ21MNTl1cS1IVHRxWFFCWnd3eGZqLVRCMGhuVmxaWHRkWUh2WHBtWXF0akRPNDZyTUFOYWtZM3R3dG02b3E3R2NKaXI3bnYtbW0zQkNOcDVYbHZNSlNLV1o1Sk1YV2xMaGF1SWpuM2Y3NWJXTXBFakNpMQ?oc=5",
       "method": "gemini",
       "keyword_alert": false,
-      "items": 7,
-      "new_items": 4,
+      "items": 4,
+      "new_items": 1,
       "sources": {
         "google": "ok (8)"
       },
       "already_sent": false,
-      "fingerprint": "1c7d926492979c49"
+      "fingerprint": "433bc4d74f39efb0"
     },
     {
       "symbol": "SHRIPISTON",
@@ -166,60 +165,77 @@
       "symbol": "TATAPOWER",
       "company": "Tata Power",
       "verdict": "neutral",
-      "reason": "The provided headlines are generic financial summaries and EV stock lists containing no new material facts for Tata Power holders.",
-      "headline": "Tieramet Cash Flow, Financial Statements - The Economic Times",
-      "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9jWVNndEhFTk1WZWNTa3ZXSUFnRkJFUmc2ZGNXbGlzdFg5UVFVNDRlSncyc0JUU2haVklvSTJURWVJVzlaNUl0VXB0NWVSbzVpZE9JZHhLZXR2RUlPcnRWUnRfLUNZc19UQmsxLXZ5UFpjTkYwSkk3ZW1PU3k?oc=5",
+      "reason": "The headlines relate to other companies and generic lists, containing no material news for Tata Power.",
+      "headline": "ACC Yearly Results, Financial summary, ACC Yearly Earnings - The Economic Times",
+      "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE81M1Rxc0wtNWk4UEE5bWxBWWRWMzRhT3NCOW9IcFV3Z2JFeWJNMjJVT0xZamhmZGFsUE42ZUVISno1NEJJWGctR3BkbzFpNnhtZTdVMVlVdnlxOTh0X3ZJMFUzZnlwRjJrNVJhNXdYNVVmUW9UNFBHbw?oc=5",
       "method": "gemini",
       "keyword_alert": false,
-      "items": 7,
+      "items": 6,
       "new_items": 2,
       "sources": {
         "google": "ok (8)"
       },
       "already_sent": false,
-      "fingerprint": "589ba2c92491fb6b"
+      "fingerprint": "733efa52c33344dd"
     },
     {
       "symbol": "TI",
       "company": "Tilaknagar Industries",
-      "verdict": "neutral",
-      "reason": "The earnings transcript is a routine filing and the other headline concerns a different company entirely.",
-      "headline": "[Yahoo Finance, 16.8h ago] TILAKNAGAR INDUSTRIES LTD (TI.NS) Q4 25/26 earnings call transcript - Yahoo Finance",
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQd0tVZ2JfZEVvSFItel9MRFU4SnVJUkJ4RHdBenc2bmt0RnNtMU9tMzVsV3FVcTVTcU1ycEhTd2tPdGFycmc5TG9HR0VTUVk4eUpjeTdNZzZsWGxwV05VZmUtMkduanA3UTFlUk52VjA4RWo2UDByTW1Fb3dBc2RVR3RoYW1hYVVsQzBmbk5adlQ?oc=5",
-      "method": "gemini",
+      "verdict": "none",
+      "reason": "no new headlines",
+      "headline": "",
+      "link": "",
+      "method": "-",
       "keyword_alert": false,
-      "items": 3,
-      "new_items": 2,
+      "items": 0,
+      "new_items": 0,
       "sources": {
         "google": "ok (4)"
       },
       "already_sent": false,
-      "fingerprint": "bd1ba3b10a146dc9"
+      "fingerprint": "f9fa855ec658948a"
     },
     {
       "symbol": "VIJAYA",
       "company": "Vijaya Diagnostic Centre",
-      "verdict": "positive",
-      "reason": "MarketsMojo has upgraded Vijaya Diagnostic Centre to a Buy rating, signaling favorable sentiment.",
-      "headline": "[MarketsMojo, 13.2h ago] Vijaya Diagnostic Centre Ltd is Rated Buy - MarketsMojo",
-      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPeDQ4UFFHVlpnMExkczM2LWsyMThqSTl5cGcyR0RNbkpWbXJiUWx5RDlvbVJRSndsVUx6ZDc1LVZMTVdhU0h5RVNOR2V6VlNnczZMT1cxS0ExUDBReF9KaFBrNDBvX1FTcXg0ak05MjNwdlpEMWoxSTFzM2R1U3ptT2hJdV9SVVlNLWJfWVlSRDRpb05qM3VsTEhsRUtQWFBidUlZMTB3?oc=5",
-      "method": "gemini",
+      "verdict": "none",
+      "reason": "no new headlines",
+      "headline": "",
+      "link": "",
+      "method": "-",
       "keyword_alert": false,
-      "items": 1,
-      "new_items": 1,
+      "items": 0,
+      "new_items": 0,
       "sources": {
-        "google": "ok (3)"
+        "google": "ok (1)"
       },
       "already_sent": false,
-      "fingerprint": "fa96bef00314370c"
+      "fingerprint": "2c416c2ad1c5f975"
     },
     {
       "symbol": "WAAREEENER",
       "company": "Waaree Energies",
       "verdict": "negative",
-      "reason": "Waaree Energies share price crashed to a 52-week low following the PM Surya Ghar update.",
-      "headline": "[Livemint, 6.2h ago] Why is Waaree Energies share price falling today? Solar stock crashes 8.36%, hits 52-week low after PM Surya Ghar update - Livemint",
-      "link": "https://news.google.com/rss/articles/CBMilgJBVV95cUxOYTM5YUFyc1NHRkEwTmIwWlNFamRMclJVdkdIV0ZiRDREVXFrR0hvNXB1RjlRcEJjSFZkWXFWcmlxR1oxZjI0U0xlNHhTR3pEeXhwOVA3MFJDTGJqTms4YmMyX0pWZ1l3UzV2bHJMcVUtYTVKMFBJUUhWZG4xY2lSVFNkVFFlM29IYUgxbTJ1ZGxVZGlWc1NXWFp3YWZlRWFVdTdld0loc1pBMERQNmlnS0tXWGZKZ3c0cUxTcWhlbGo2clFZQ3g4YkxHdlRkcjJ0TXVRT1UtVl9mVVFuUEpYQVcyb2NuQkUtWF9SS0lZTG42elVVV0U5VjhxNHZjMW5mUVRlN3pjQVlZeWxmQVdIeDBSTWNZUdIBmwJBVV95cUxNTE14eGh3NGNZRmp3cWprTlNXU1A5LTh2XzJqdjBqeXVBWlJUNzhnSGtJM1NJVkZMZEZiT3FmYWNoNjJUQlZ3OEgxQUxPOUdpZEc2aE9aTjBlWnBadk5lbDMzNk9ScXc3QWtTYjg4c01NOFpzMXN1WUg4WGx3SGxLNVpnZEctOFktUEZTekJMWXBmUzBITnV0ZFVFTjhOZWwyYjVXU0tkMmo4Ni1PTXNfNUFDMzJybDctQkQ4WGR2SWFZS3J3UWVJTUIxRkZRRHdrNDl5dEJpMV9ObC12NGtoTnNLdk5EbVlRcVpYZktXNmJGNFc3YWFzWDlSd1AwM0NndnNEN2lJTkNzZ1Q5MVdScmszUDJkQlJ6bzZr?oc=5",
+      "reason": "Freezing of rooftop solar applications has caused solar stock prices to plunge up to 12%.",
+      "headline": "Selloff alert! Waaree Energies, Premier Energies, other solar stocks tank up to 12%. What’s behind the slide? - The Economic Times",
+      "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9HWWlXdXlMS3hlRWZjcGxCRzBDRDA5dmlNV0N2VzNuQnh0QnkySVB3UTJYUF94X192VzNpTVBiN1F6X1RZdFNZS0xnRjloUkF3RS0yanhCUHpIM2U1aG90elpn?oc=5",
+      "method": "gemini",
+      "keyword_alert": false,
+      "items": 8,
+      "new_items": 4,
+      "sources": {
+        "google": "ok (8)"
+      },
+      "already_sent": false,
+      "fingerprint": "b4de1a8172e0973b"
+    },
+    {
+      "symbol": "JIOPLATFORMS",
+      "company": "Jio Platforms",
+      "verdict": "neutral",
+      "reason": "The headlines consist of general market updates, competitor movement, and routine stock chart pages without company-specific material impact.",
+      "headline": "Bharti Airtel closes 1.75% lower at ₹2,002.40 on NSE - Multibagg AI",
+      "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5YaU04R19Uc1VwOXQ1WGM5TXNVVE5xd3BUNEU3cWY3TGZ0SElsbEpGQ19JQUkwMnVvVFpEd0p0dkFsanJocnVXWGJXcURBam9scUV5VjVfUzNVRmVHTzRwR2NKLUFISnViVklFQzRvbVlwUWNBMlBMZkdOclc?oc=5",
       "method": "gemini",
       "keyword_alert": false,
       "items": 8,
@@ -228,15 +244,49 @@
         "google": "ok (8)"
       },
       "already_sent": false,
-      "fingerprint": "1c90fdefd8cf90a7"
+      "fingerprint": "70e25f5b97446b56"
     },
     {
-      "symbol": "JIOPLATFORMS",
-      "company": "Jio Platforms",
-      "verdict": "neutral",
-      "reason": "No material company-specific news affecting Jio Platforms in the latest headlines.",
-      "headline": "[Upstox, 2.0h ago] Jio Platforms Share Price - Live NSE: JPL Stock Price & Chart - Upstox",
-      "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE4zTkFaaXgySXdfWkdtVEZGdDR6MnlveXpsdmt0TUp6emFuZWE5OEhMYkt2ckUxUmp3RnQ3Q1hPZ0hLckNQTjlFTWMyNFcwZDF0TUVqT2xHUU81MFZPQVJDNU5R?oc=5",
+      "symbol": "MAFANG",
+      "company": "NYSE FANG+ big tech stocks (Mirae Asset FANG+ ETF)",
+      "verdict": "positive",
+      "reason": "Wall Street extended its rally with gains in key tech names like Nvidia, boosting the sector index.",
+      "headline": "Wall Street Extends Rally for Third Day as Micron Slides; Nvidia and Anthropic Gain - TradingView",
+      "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPUGMwdWt6dm5reHJ5VTZTdDRGSXB4SFhKaE5RQjViZXRFcERSSGF4Q1dSVnVaakl0T28wcnZSaDdVYUo0c1ZxZmNhRnlWWXY4OF9nVmcydFNXam9uN2d4OWRuMVJYSzVpWjVDQ3JEYXBmUnNSRUhzSEtrV2JsOHltaHYtM0xMa1FIX0JvblJnVzFPQmRkMGpWeGtQd1ZITVJqOHR5a1NHaS1RSkQyRWpNV2FVMzNpUFdJcTRIdXlOZTBSc1JxNmdQOWtOcWQ0M1dzbUJINkpQXzdwWTRxaVE?oc=5",
+      "method": "gemini",
+      "keyword_alert": false,
+      "items": 8,
+      "new_items": 8,
+      "sources": {
+        "google": "ok (8)"
+      },
+      "already_sent": false,
+      "fingerprint": "cde87c4f92176702"
+    },
+    {
+      "symbol": "MON100",
+      "company": "Nasdaq 100 (Motilal Oswal Nasdaq 100 ETF)",
+      "verdict": "positive",
+      "reason": "Nasdaq jumped strongly, gaining around 5.5% to 6% for the week driven by tech and software.",
+      "headline": "Nasdaq Today: Composite Jumps 1.92% to 24,888.18 for a 5.5% Weekly Gain as Software Stocks Join the AI Rebound - BBN Times",
+      "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQcE9OcVFVbjlXVGZMNTNwUnVHMEJRS3gydW9SeUFxa1ZpdXNMVmVuY200YlhOME8yWXo2b09SR3R4TWxrRTZGUE5YMGM5NXFxWTRHNjlyRXAzTXgtVjJWODUyRVB1MTh4SEExelU1LXRYRTZFVm50cWFZOEU3S2lqaFd3Q3p6RzllUDhaVFVqXzNwUk1IN1Z6Z2xwaS1IVnA2eFhYeHJCTGdOdU5zV21hZkY2UmZkdHdmWml5bjRDT0s3M1dYcGRxSUVIc2dSbnI0WEl4MUttQ1EtNnM?oc=5",
+      "method": "gemini",
+      "keyword_alert": false,
+      "items": 8,
+      "new_items": 8,
+      "sources": {
+        "google": "ok (8)"
+      },
+      "already_sent": false,
+      "fingerprint": "04fd4bff78a8ec23"
+    },
+    {
+      "symbol": "SILVERBEES/SILVERIETF",
+      "company": "Silver price (silver ETFs)",
+      "verdict": "negative",
+      "reason": "Geopolitical tensions and rate hikes triggered a sharp decline in silver prices.",
+      "headline": "[Hindusthan Samachar English, 1.7h ago] Weekly Review: Geopolitical Tensions Trigger Sharp Rally in MCX Crude Oil; Gold and Silver Prices Decline - Hindusthan Samachar English",
+      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOMVh1Q3JETzJRQzd1NnJRTlRsSVlCZWlhc3VfdV8xRnZ2dnIwTC0wajZEcmJYVUJoTGpyT3dVcU9XWU1rSW9PSjNWZXQxVTd3b01LR0o0aVlSeVZDbkU3el9wYXI1MXdPczl3QlZQbXhLMU9Sc1hWeG56X0VfUllPV0dSWlNJSWtzZnMyeg?oc=5",
       "method": "gemini",
       "keyword_alert": false,
       "items": 8,
@@ -245,58 +295,7 @@
         "google": "ok (8)"
       },
       "already_sent": false,
-      "fingerprint": "dcee5315c1d621c6"
-    },
-    {
-      "symbol": "MAFANG",
-      "company": "NYSE FANG+ big tech stocks (Mirae Asset FANG+ ETF)",
-      "verdict": "positive",
-      "reason": "Megacap rally lifts the FANG+ index",
-      "headline": "US stocks rise as megacaps, financials cushion Micron led chip selloff",
-      "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxOZzBZa0tDaXYyV3UtVE9sUUZSRUhtNmt1M0VkWm4wbGNVZW83MnNJb1NQMzZZcE91M3pNZlRqNVRpeTcxX0d4YzFVa2h0cVVUbkNoamQzS3RJTk5hQVlZUFozR0I2TkNOblhVOFBvdkQ1ZUhWMnJaNmpVNHcweXQxNzgtY1A4SnJQQmhvSVRxRGMzb3VEUjdDendBcDBJZmRXaXBacUJXZXVoSGZMeGZxQUZSbGVQTHFOblp0MnhTTUFBaUczYm1RczZqYjVQc2pLLVdrX0RnUWdDUEVDV3NSMDRWNXZHcEkyYVlzWnN3RS3SAfYBQVVfeXFMTUlMUHBTQ3NJQVJ6dkVtVUNwa2h0ZTUtaTVxREJoM2oxbktXaW9DMWtXU2lxTEJuOWFKcU5STmlaVndxNkg4dWNUOGVZeXNTOUp0b1M0T0FmS2xyLU8yVklGVFN5dFhBNDBUOGdTdzk2UGlGcXRQYXp3UWwzNmloWWdyN1psVGl6aXB1dXFOdkw2TjNSRlpQbmVaT1ptdDFyYXEtNWVyVzl4dEFhZDM3X29MRmZVVFRqSGVGOFRqazdweldMaHQ5ZmpnTEZzZ1lmRHdZcnVQNFFZSXZObGZ6WThMTFFqUlhGVzBJS1lSalBObXk3Um1n?oc=5",
-      "method": "groq",
-      "keyword_alert": false,
-      "items": 8,
-      "new_items": 8,
-      "sources": {
-        "google": "ok (8)"
-      },
-      "already_sent": false,
-      "fingerprint": "4299e14c59e38699"
-    },
-    {
-      "symbol": "MON100",
-      "company": "Nasdaq 100 (Motilal Oswal Nasdaq 100 ETF)",
-      "verdict": "negative",
-      "reason": "Nasdaq 100 dips 100 points as chip stocks face profit booking and correction.",
-      "headline": "[Upstox, 3.2h ago] US stock markets, Dec 18: NASDAQ 100 dips 100 pts, as chip stocks see profit booking - Upstox",
-      "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQcXpISWhTc0hZcEhkUW41LTI2aHIyaUFyRXhWRGlQaFBJYTVlLVRNV0hWS3dmbS1jQ0p2THBHQlBnTEwxQUxueWJ4UzY1ZFZlamotcEZCbkt0a0hlZGw3R2p2R3J1T255MjZ5ZUZfUUR2TlVlUXpYOGRwejhScm85QnZfYmwzdEplbF9ZZHgtVlFCejk5a2RaMDdUOEFvSnhXV0hhNVFaYkpHLXM5TnpZVXgzMDc3Y3RybTRkeUFqeEcwZFFNN0lSdXJvMGZjcmVlRHgzX083YjRiajg?oc=5",
-      "method": "gemini",
-      "keyword_alert": false,
-      "items": 8,
-      "new_items": 8,
-      "sources": {
-        "google": "ok (8)"
-      },
-      "already_sent": false,
-      "fingerprint": "fdebcd8bd2811419"
-    },
-    {
-      "symbol": "SILVERBEES/SILVERIETF",
-      "company": "Silver price (silver ETFs)",
-      "verdict": "positive",
-      "reason": "Silver prices rebounding, MCX rates up ~1%",
-      "headline": "Gold, Silver Prices Rebound On December 15; MCX Rates Rise Nearly 1%",
-      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOX2cybEhwUnJ5ek9velpJT1BsYkxuUmNDNjRNSU9ZN2xLaGpEbnpUR1pwRkYteWRWMkJIQ2NReGhJd2NtX2Ftc2gtWWRVV09yRFNRTTdyMzBkZk1UVDd2MUVZYzhBQURFQk5BdVpySl82TFNZZEktNjJjXzRkSU1tV0lwUGZUYjlhYU5MYlB4VXJ3Q1hSS3l6WExaWlZWOFYzQV9kYTVycEY1UUMxQ2c?oc=5",
-      "method": "groq",
-      "keyword_alert": false,
-      "items": 8,
-      "new_items": 8,
-      "sources": {
-        "google": "ok (8)"
-      },
-      "already_sent": false,
-      "fingerprint": "027fc894016e4df6"
+      "fingerprint": "1c25b7c70ddfc6a1"
     },
     {
       "symbol": "ADANIPOWER",
