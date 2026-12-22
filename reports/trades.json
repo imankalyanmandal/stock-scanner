@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T02:51:14",
+  "updated": "2026-12-22T06:55:13",
   "rules": {
     "target_pct": 15,
     "stoploss_pct": 5,
@@ -68,7 +68,7 @@
       "exit_price": null,
       "result": null,
       "pnl_pct": null,
-      "days_held": 0,
+      "days_held": 0.0,
       "alerted": false,
       "level": null,
       "level_atr": null,
