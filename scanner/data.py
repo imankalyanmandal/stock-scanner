@@ -13,18 +13,18 @@ from .universe import HEADERS
 log = logging.getLogger(__name__)
 
 
-def to_yf(symbol: str) -> str:
+def to_yf(symbol: str, suffix: str = ".NS") -> str:
     special = symbol.startswith("^") or "=" in symbol or "." in symbol
-    return symbol if special else f"{symbol}.NS"
+    return symbol if special else f"{symbol}{suffix}"
 
 
 def download_prices(symbols: list[str], period: str = "1y", chunk: int = 50,
-                    retries: int = 2) -> dict[str, pd.DataFrame]:
+                    retries: int = 2, suffix: str = ".NS") -> dict[str, pd.DataFrame]:
     """Returns {symbol: DataFrame[Open, High, Low, Close, Volume]} with adjusted prices."""
     out: dict[str, pd.DataFrame] = {}
     for i in range(0, len(symbols), chunk):
         batch = symbols[i:i + chunk]
-        tickers = [to_yf(s) for s in batch]
+        tickers = [to_yf(s, suffix) for s in batch]
         for attempt in range(retries + 1):
             try:
                 raw = yf.download(tickers, period=period, interval="1d", auto_adjust=True,

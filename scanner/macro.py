@@ -23,7 +23,7 @@ import pandas as pd
 
 from .data import download_prices
 from .enrich import google_news
-from .news import gemini_text, groq_text
+from .news import _is_us, gemini_text, groq_text
 
 log = logging.getLogger(__name__)
 LEVELS = ["low", "elevated", "high"]
@@ -63,7 +63,7 @@ def headlines(cfg: dict, max_age_hours: float | None = None) -> tuple[list[dict]
     seen, items, status = set(), [], {}
     for q in mc["queries"]:
         try:
-            got = google_news(q, days)
+            got = google_news(q, days, "US") if _is_us(cfg) else google_news(q, days)
             status[q] = len(got)
         except Exception as e:  # one failed query shouldn't stop the rest
             status[q] = f"error: {type(e).__name__}"
@@ -139,6 +139,22 @@ Reply with JSON only:
 {{"risk": "low|elevated|high", "summary": "<= 30 words", "sector_impacts": [{{"sector": "<exact name>", "direction": "negative|positive", "reason": "<= 15 words"}}]}}"""
 
 
+def _prompt_us(moves: dict, items: list[dict], sectors: list[str]) -> str:
+    """The same question asked for US stocks."""
+    text = _prompt(moves, items, sectors)
+    for a, b in (
+            ("an Indian equity swing trader: long-only, NSE large and mid caps,\nholding 1-6 weeks",
+             "a US equity swing trader: long-only, S&P 500 and Nasdaq 100 stocks,\nholding weeks to months"),
+            ("today's Indian market open", "the next US market open"),
+            ("Indian stocks soon", "US stocks soon"),
+            ("major economies or India's neighbours, US market crash,", "major economies, market crash,"),
+            ("sudden US tariffs/sanctions on India, large FII exodus, rupee crisis",
+             "sudden broad tariffs, credit or banking crisis"),
+            ("list NSE sectors", "list US sectors")):
+        text = text.replace(a, b)
+    return text
+
+
 def _parse(text: str, sectors: list[str]) -> dict:
     m = re.search(r"\{.*\}", text or "", re.S)
     d = json.loads(m.group(0) if m else text)
@@ -161,7 +177,7 @@ def assess(cfg: dict, sectors: list[str], moves: dict | None = None,
     items, status = headlines(cfg, max_age_hours)
     floor, why = rule_level(moves, items, cfg)
     result, errors = None, []
-    prompt = _prompt(moves, items, sectors)
+    prompt = (_prompt_us if _is_us(cfg) else _prompt)(moves, items, sectors)
     for name in cfg["news"]["llm"].get("order", ["gemini", "groq"]):
         fn = {"gemini": gemini_text, "groq": groq_text}.get(name)
         if not fn:

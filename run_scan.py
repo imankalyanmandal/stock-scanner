@@ -6,11 +6,10 @@ from datetime import datetime
 import traceback
 from pathlib import Path
 
-import yaml
-
 from scanner import journal as J
 from scanner import notify
 from scanner import tracker as T
+from scanner.config import load_config
 from scanner.pipeline import run
 
 
@@ -55,6 +54,8 @@ def delete_daily_reports(out_dir: str, keep: str | None = None) -> list[Path]:
 
 def scan_and_notify(cfg: dict, with_news: bool = True, limit: int | None = None,
                     send: bool = True, force: bool = False) -> dict:
+    # a market with Telegram switched off (config_us.yaml) never sends anything, not even exit alerts
+    send = send and cfg.get("notify", {}).get("telegram", {}).get("enabled", True)
     try:
         res = run(cfg, with_news=with_news, limit=limit, force=force)
     except Exception as e:
@@ -66,7 +67,7 @@ def scan_and_notify(cfg: dict, with_news: bool = True, limit: int | None = None,
     if st and res.get("duplicate"):
         # nothing new to scan: the data source hasn't published the expected session yet
         if not send:
-            status = {"sendMessage": "skipped: --no-notify"}
+            status = {"sendMessage": "skipped: notifications off"}
         elif J.read_state(state_path).get("stale_warned_for") == st["expected"]:
             status = {"sendMessage": f"skipped: data still behind ({st['session']} < "
                                      f"{st['expected']}), already warned"}
@@ -83,7 +84,7 @@ def scan_and_notify(cfg: dict, with_news: bool = True, limit: int | None = None,
                                            "(use --force to resend)", res["session"])
         status = {"sendMessage": "skipped: session already alerted (run with --force to resend)"}
     elif not send:
-        status = {"sendMessage": "skipped: --no-notify"}
+        status = {"sendMessage": "skipped: notifications off"}
     else:
         html_path = Path(cfg["output"]["dir"]) / f"scan_{res['session']}.html"
         status = notify.send_scan(res, cfg, html_path)
@@ -111,7 +112,7 @@ def main() -> None:
     ap.add_argument("--force", action="store_true",
                     help="alert even if this session was already scanned")
     args = ap.parse_args()
-    cfg = yaml.safe_load(open(args.config))
+    cfg = load_config(args.config)
     setup_logging(cfg["output"]["log_dir"])
     res = scan_and_notify(cfg, with_news=not args.no_news, limit=args.limit,
                           send=not args.no_notify, force=args.force)

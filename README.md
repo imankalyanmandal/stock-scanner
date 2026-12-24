@@ -67,6 +67,22 @@ The per-day `reports/scan_<date>.*` files are deleted once that day's scan has g
 Telegram (kept only if the send failed). Turn this off with `output.delete_daily_reports: false`.
 Percentages and rules live under `tracker:` in `config.yaml`.
 
+## US market (S&P 500 + Nasdaq 100, paper trades)
+
+The same breakout and retest rules run on US stocks through `config_us.yaml`, which lists only what
+differs from `config.yaml`. The two markets keep separate files, so neither affects the other.
+
+- **Track it here:** `reports/us/trades.csv` (and `trades.html`, the readable view).
+- **Exits:** target +30%, stoploss −10% (`tracker` and `exits` in `config_us.yaml`; change both together).
+- **When:** the **US stock scan** workflow, 9:50 AM IST Tue–Sat, after the US close. Backup run at 12:50 PM.
+- **By hand:** `python run_scan.py --config config_us.yaml`, or double-click `run_us_scan.bat` on Windows.
+- **Backtest:** `python backtest.py --config config_us.yaml`, or the Backtest workflow with market `us`.
+- **No Telegram** until `notify.telegram.enabled` is true in `config_us.yaml`.
+- **Not used for the US:** delivery %, shareholding, bulk/block deals and quarterly results (NSE-only).
+  Earnings dates come from Yahoo. News and global-risk checks run with US prompts.
+- **Stock splits:** open trades are rescaled when a stock splits (`tracker.adjust_splits`).
+- Paper P&L is before brokerage, currency conversion and tax.
+
 ## Telegram notifications
 
 After each scan you get a summary message (regime, size multiplier, picks with buy-stop, stop, T1
