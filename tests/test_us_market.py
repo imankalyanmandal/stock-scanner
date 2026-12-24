@@ -23,6 +23,7 @@ def _us_cfg(tmp_path):
     cfg["output"].update(dir=str(tmp_path / "us"), data_dir=str(tmp_path / "data"))
     cfg["journal"] = {"path": str(tmp_path / "j.csv"), "state_path": str(tmp_path / "s.json")}
     cfg["tracker"]["path"] = str(tmp_path / "us" / "trades")
+    cfg["double7"]["path"] = str(tmp_path / "us" / "double7")
     cfg["macro"]["enabled"] = cfg["news"]["enabled"] = False
     cfg["gates"]["min_avg_volume"] = 100000
     return cfg
@@ -170,3 +171,62 @@ def test_us_news_and_macro_prompts(monkeypatch):
     assert news.check_stock("ACME", "Acme Inc.", "", US, {})["verdict"] == "none"
     text = macro._prompt_us({}, [], ["Energy"])
     assert "US equity swing trader" in text and "India" not in text and "NSE" not in text and "rupee" not in text
+
+
+def test_us_experiment_file_runs(tmp_path):
+    from scanner.experiments import run_experiments
+    spec = yaml.safe_load(open("experiments_us.yaml"))
+    syms, uni = _universe(40)
+    data = {s: ohlc(100 * np.cumprod(1 + np.random.default_rng(i).normal(0.0012, 0.013, 700)), seed=i)
+            for i, s in enumerate(syms)}
+    data["^GSPC"] = data["^NDX"] = ohlc(uptrend(700, start=5000, drift=0.0006, seed=5))
+    data["^VIX"] = ohlc(np.full(700, 15.0))
+    r = run_experiments(_us_cfg(tmp_path), spec, universe=uni.assign(indexes="sp500"), prices=data)
+    assert not r["errors"] and len(r["breakout"]) == 4 and len(r["momentum"]) == 3
+    ew = r["momentum"]["EW_all_stocks_equal_weight"]
+    assert ew["months_in_cash_pct"] == 0 and "sp500 (buy & hold)" in r["markdown"]
+
+
+def _dip_feats(close, open_=None):
+    idx = pd.bdate_range(end=END, periods=len(close))
+    c = pd.Series(close, index=idx, dtype=float)
+    f = pd.DataFrame({"close": c, "open": c.shift(1).fillna(c) if open_ is None else open_})
+    return f.assign(sma200=c.rolling(200).mean(), turnover_med20_cr=1e3, req_turnover_cr=50.0,
+                    vol_avg20=1e6, req_avg_volume=1e5)
+
+
+def test_dip_rule_buys_and_sells_at_the_next_open():
+    from scanner.dips import only_after_joining, run_dips
+    c = list(100 * 1.001 ** np.arange(300)) + [130, 126, 122, 133, 134, 135, 136, 137]
+    f = _dip_feats(c)
+    n = len(c)
+    f["open"] = f["close"]              # easy to check by hand
+    f.iloc[301, f.columns.get_loc("open")] = 125.0      # buy: the open after the first oversold close (130)
+    f.iloc[304, f.columns.get_loc("open")] = 132.0      # sell: the open after the close above the 5 DMA (133)
+    cfg = copy.deepcopy(US)
+    cfg["momentum"]["cash_yield_pct"] = 0
+    r = run_dips({"X": f}, cfg, {"rule": "rsi2", "cost_pct": 0, "slots": 1})
+    assert r["overall"]["trades"] == 1 and r["overall"]["avg_bars"] == 3
+    assert r["overall"]["avg_pct"] == pytest.approx((132 / 125 - 1) * 100, abs=.01)
+    assert r["account"]["total_return_pct"] == pytest.approx((132 / 125 - 1) * 100, abs=.1)
+    costly = run_dips({"X": f}, cfg, {"rule": "rsi2", "cost_pct": 0.5, "slots": 1})
+    assert costly["overall"]["avg_pct"] == pytest.approx(r["overall"]["avg_pct"] - .53, abs=.03)
+    late = only_after_joining({"X": f}, {"X": f.index[n - 3].date().isoformat()})
+    assert run_dips(late, cfg, {"rule": "rsi2"})["overall"]["trades"] == 0
+    assert run_dips(only_after_joining({"X": f}, {}), cfg, {"rule": "rsi2"})["overall"]["trades"] == 0
+
+
+def test_published_rules_file_runs(tmp_path):
+    from scanner.experiments import run_experiments
+    spec = yaml.safe_load(open("experiments_us_published.yaml"))
+    syms, uni = _universe(40)
+    uni = uni.assign(indexes="sp500", joined=["2010-01-01"] * 30 + ["2026-01-05"] * 5 + [""] * 5)
+    data = {s: ohlc(100 * np.cumprod(1 + np.random.default_rng(i).normal(0.0008, 0.013, 700)), seed=i)
+            for i, s in enumerate(syms)}
+    data["^GSPC"] = data["^NDX"] = ohlc(uptrend(700, start=5000, drift=0.0006, seed=5))
+    data["^VIX"] = ohlc(np.full(700, 15.0))
+    r = run_experiments(_us_cfg(tmp_path), spec, universe=uni, prices=data)
+    assert not r["errors"] and len(r["dips"]) == 9 and "Buy-the-dip rules" in r["markdown"]
+    d = r["dips"]
+    assert d["P1_rsi2_cost_0.1"]["overall"]["avg_pct"] > d["P1_rsi2_cost_0.5"]["overall"]["avg_pct"]
+    assert d["P3_rsi2_leaders_cost_0.1"]["overall"]["trades"] > 0

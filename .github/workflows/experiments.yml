@@ -7,7 +7,7 @@ on:
         description: "Variant file to run"
         default: experiments.yaml
         type: choice
-        options: [experiments.yaml, experiments_blend.yaml, experiments_smallcap.yaml, experiments_retest.yaml]
+        options: [experiments.yaml, experiments_blend.yaml, experiments_smallcap.yaml, experiments_retest.yaml, experiments_us.yaml, experiments_us_30_15.yaml, experiments_us_published.yaml]
 
 permissions:
   contents: write         # commits the experiments report to reports/
@@ -29,13 +29,16 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Run experiments
         run: |
-          python experiments.py --spec "${{ inputs.spec || 'experiments.yaml' }}"
-          cat reports/experiments_*.md >> "$GITHUB_STEP_SUMMARY"
+          SPEC="${{ inputs.spec || 'experiments.yaml' }}"
+          CONFIG=config.yaml; DIR=reports
+          case "$SPEC" in experiments_us*) CONFIG=config_us.yaml; DIR=reports/us;; esac
+          python experiments.py --config "$CONFIG" --spec "$SPEC"
+          cat "$DIR"/experiments_*.md >> "$GITHUB_STEP_SUMMARY"
       - name: Commit report
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898294+github-actions[bot]@users.noreply.github.com"
-          git add reports/experiments_*
+          git add reports
           git diff --cached --quiet || git commit -m "Experiments report $(date -u +%F)"
-          git pull --rebase origin main
+          git pull --rebase origin "$GITHUB_REF_NAME"
           git push

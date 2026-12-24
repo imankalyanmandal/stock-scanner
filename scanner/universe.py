@@ -23,7 +23,8 @@ INDEX_FILES = {
 US_FILES = {
     "sp500": ("sp500.csv",
               "https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv",
-              {"Symbol": "Symbol", "Security": "Company Name", "GICS Sector": "Industry"}),
+              {"Symbol": "Symbol", "Security": "Company Name", "GICS Sector": "Industry",
+               "Date added": "Joined"}),
     "nasdaq100": ("nasdaq100.csv",
                   "https://raw.githubusercontent.com/Gary-Strauss/NASDAQ100_Constituents/master/data/nasdaq100_constituents.csv",
                   {"Ticker": "Symbol", "Company": "Company Name", "GICS_Sector": "Industry"}),
@@ -59,6 +60,8 @@ def _fetch_us(url: str, columns: dict[str, str]) -> pd.DataFrame | None:
         r = requests.get(url, headers=HEADERS, timeout=20)
         r.raise_for_status()
         df = pd.read_csv(io.StringIO(r.text), keep_default_na=False)
+        if "Date added" in columns and "Date added" not in df:
+            df["Date added"] = ""       # only the research backtests need it
         df = df[list(columns)].rename(columns=columns)
     except (requests.RequestException, KeyError, ValueError) as e:
         log.warning("fetch %s failed: %s", url, e)
@@ -69,7 +72,7 @@ def _fetch_us(url: str, columns: dict[str, str]) -> pd.DataFrame | None:
 
 
 def load_universe(index_keys: list[str], data_dir: str = "data") -> pd.DataFrame:
-    """Returns DataFrame[symbol, company, industry, isin, indexes]."""
+    """Returns DataFrame[symbol, company, industry, isin, indexes, joined]."""
     cache = Path(data_dir)
     cache.mkdir(parents=True, exist_ok=True)
     frames = []
@@ -104,6 +107,7 @@ def load_universe(index_keys: list[str], data_dir: str = "data") -> pd.DataFrame
                     "isin": (df["ISIN Code"].astype(str).str.strip() if "ISIN Code" in df
                              else ""),
                     "indexes": key,
+                    "joined": df["Joined"].astype(str).str.strip() if "Joined" in df else "",
                 }
             )
         )
@@ -111,6 +115,7 @@ def load_universe(index_keys: list[str], data_dir: str = "data") -> pd.DataFrame
     uni = (
         uni.groupby("symbol", as_index=False)
         .agg(company=("company", "first"), industry=("industry", "first"), isin=("isin", "first"),
+             joined=("joined", "max"),      # the date, if any of its lists has one
              indexes=("indexes", lambda s: ",".join(sorted(set(s)))))
     )
     return uni

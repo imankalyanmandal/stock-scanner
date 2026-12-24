@@ -13,6 +13,7 @@ import pandas as pd
 
 from .backtest import run_backtest
 from .config import deep_merge
+from .dips import only_after_joining, run_dips
 from .data import download_prices
 from .momentum import run_momentum
 from .pipeline import load_market_data, market_symbols, price_args
@@ -69,24 +70,38 @@ def run_experiments(cfg: dict, spec: dict, universe: pd.DataFrame | None = None,
                           "by_setup": res["by_setup"], "first_half": h1, "second_half": h2,
                           "exit_reasons": res["exit_reasons"], "retest": res.get("retest") or {}, "by_year": res["by_year"]}
 
-    momentum = {}
-    if spec.get("momentum_variants"):
+    momentum, dips = {}, {}
+    joined = dict(zip(universe["symbol"], universe["joined"])) if "joined" in universe else {}
+    if spec.get("momentum_variants") or spec.get("dip_variants"):
         feats, benchmarks, _ = load_market_data(cfg, symbols, period, prices,
                                                 liquidity_requirements(universe, cfg))
-        for name, over in spec["momentum_variants"].items():
+        for name, over in (spec.get("momentum_variants") or {}).items():
             log.info("Momentum variant %s", name)
             try:
                 vcfg = deep_merge(cfg, over)
                 keep = set(_subset(universe, vcfg)["symbol"])
+                use = {s: f for s, f in feats.items() if s in keep}
+                if vcfg["momentum"].get("joined_only"):
+                    use = only_after_joining(use, joined)
                 momentum[name] = {"overrides": over, "stocks": len(keep),
-                                  **run_momentum({s: f for s, f in feats.items() if s in keep},
+                                  **run_momentum(use,
                                                  benchmarks, vcfg)}
             except Exception as e:
                 log.exception("variant %s failed", name)
                 errors[name] = f"{type(e).__name__}: {e}"
 
+        for name, over in (spec.get("dip_variants") or {}).items():
+            log.info("Dip variant %s", name)
+            try:
+                use = only_after_joining(feats, joined) if over.get("joined_only") else feats
+                dips[name] = run_dips(use, cfg, over)
+                dips[name].pop("trades_df")
+            except Exception as e:
+                log.exception("variant %s failed", name)
+                errors[name] = f"{type(e).__name__}: {e}"
+
     result = {"run_date": date.today().isoformat(), "period_setting": period,
-              "symbols": len(symbols), "breakout": breakout, "momentum": momentum,
+              "symbols": len(symbols), "breakout": breakout, "momentum": momentum, "dips": dips,
               "errors": errors}
     d = Path(out_dir or cfg["output"]["dir"])
     d.mkdir(parents=True, exist_ok=True)
@@ -121,7 +136,7 @@ def to_markdown(r: dict) -> str:
                      f"{_v(h1.get('expectancy_r'))} ({h1.get('trades', 0)}) | "
                      f"{_v(h2.get('expectancy_r'))} ({h2.get('trades', 0)}) | {_v(o.get('profit_factor'))} | "
                      f"{_v(o.get('return_pct_simple'))} | {_v(o.get('max_drawdown_pct'))} |")
-        L += ["", "In rupee terms: average return per trade after costs, and the total when no stock gets more "
+        L += ["", "In money terms: average return per trade after costs, and the total when no stock gets more "
               "than the maximum position size. Use this table to compare variants whose stops differ, because "
               "1R is a different amount of money in each.", "",
               "| Variant | Avg return % per trade | Total return % (position cap) | Max DD % (position cap) | Avg sessions held |",
@@ -141,6 +156,19 @@ def to_markdown(r: dict) -> str:
                   for n, w in watched.items()]
         L += ["", "Variant settings:", ""]
         L += [f"- **{n}**: `{json.dumps(b['overrides'])}`" for n, b in r["breakout"].items()]
+        L.append("")
+    if r.get("dips"):
+        p = next(iter(r["dips"].values()))["period"]
+        L += [f"## Buy-the-dip rules ({p[0]} to {p[1]})", "",
+              "All per-trade figures are after costs. No stoploss, as published.", "",
+              "| Variant | Trades | Win % | Avg % per trade | Avg win % | Avg loss % | Worst trade % | Avg sessions | 1st half avg % (win %) | 2nd half avg % (win %) | Return % a year | Max DD % | Invested % |",
+              "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+        for name, d in r["dips"].items():
+            o, h1, h2, a = d["overall"], d["first_half"], d["second_half"], d["account"]
+            L.append(f"| {name} | {o['trades']} | {_v(o.get('win_rate_pct'))} | **{_v(o.get('avg_pct'))}** | "
+                     f"{_v(o.get('avg_win_pct'))} | {_v(o.get('avg_loss_pct'))} | {_v(o.get('worst_pct'))} | {_v(o.get('avg_bars'))} | "
+                     f"{_v(h1.get('avg_pct'))} ({_v(h1.get('win_rate_pct'))}) | {_v(h2.get('avg_pct'))} ({_v(h2.get('win_rate_pct'))}) | "
+                     f"**{_v(a.get('cagr_pct'))}** | {_v(a.get('max_drawdown_pct'))} | {d['invested_pct']} |")
         L.append("")
     if r["momentum"]:
         first = next(iter(r["momentum"].values()))

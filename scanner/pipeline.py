@@ -14,6 +14,7 @@ from .enrich import upcoming_events
 from .news import bse_code_map, check_stock
 from .ownership import annotate
 from .results import NSEClient, get_snapshot, results_calendar, summary_line
+from . import double7 as D7
 from . import macro as M
 from .filters import (arrays, evaluate, features, liquidity_requirements, metrics_at,
                       momentum_rank_table, rs_rank_table, select, set_liquidity)
@@ -154,6 +155,7 @@ def run(cfg: dict, with_news: bool = True, limit: int | None = None, force: bool
             return regime_at(_bench_at(benchmarks, ts), breadth.get(ts, math.nan), _vix_at(vix, ts),
                              cfg)["allow_new_longs"]
         T.update(trades, tracker_prices(trades, feats, cfg), cfg, cutoff=expected, can_buy=can_buy)
+    dip = D7.run(cfg, feats, benchmarks, universe) if D7.settings(cfg)["enabled"] else None
     stale = pd.Timestamp(session).date() < expected
 
     regime = regime_at(_bench_at(benchmarks, last_ts),
@@ -344,7 +346,7 @@ def run(cfg: dict, with_news: bool = True, limit: int | None = None, force: bool
               "passed_gates": len(passed), "min_score": cfg["selection"]["min_score"],
               "currency": cfg["market"].get("currency", "₹"),
               "vix_label": cfg["market"].get("vix_label", "India VIX"),
-              "duplicate": duplicate, "note": " ".join(notes), "macro": gm,
+              "double7": dip, "duplicate": duplicate, "note": " ".join(notes), "macro": gm,
               "stale": {"session": session, "expected": expected.isoformat()} if stale else None,
               "news_vetoed": [{"symbol": p["symbol"], "company": p["company"],
                                "reason": p["news"].get("reason"),
