@@ -252,7 +252,12 @@ indicators:                   # extra filters, all OFF until the experiments sho
   squeeze_lookback: 126
   squeeze_quantile: 0.25
 
-momentum:                     # monthly rotation (backtest only for now: experiments.py)
+rotation:                     # paper portfolio for the momentum rules below (run_momentum.py)
+  capital: 1000000            # paper money, in rupees
+  path: reports/momentum      # .csv holdings and sales, _value.csv daily value, .html
+  title: India momentum paper portfolio
+
+momentum:                     # monthly rotation: paper portfolio (rotation) and backtests (experiments.py)
   top_n: 30
   exit_rank: 45               # keep a holding while it ranks within this (cuts turnover)
   regime_filter: true         # go to cash when Nifty 50 closes below its 200 DMA at month end

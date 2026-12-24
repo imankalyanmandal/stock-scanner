@@ -14,6 +14,7 @@ import pandas as pd
 from .backtest import run_backtest
 from .config import deep_merge
 from .dips import only_after_joining, run_dips
+from .membership import coverage, load_spells, only_while_member
 from .data import download_prices
 from .momentum import run_momentum
 from .pipeline import load_market_data, market_symbols, price_args
@@ -49,6 +50,10 @@ def run_experiments(cfg: dict, spec: dict, universe: pd.DataFrame | None = None,
     if limit:
         universe = universe.head(limit)
     symbols = universe["symbol"].tolist()
+    today, spells, cover = set(symbols), None, None
+    if spec.get("membership"):          # research: every stock that was ever a member, not only today's
+        spells = {k: load_spells(v) for k, v in spec["membership"].items()}
+        symbols += sorted(set(spells["index"]["symbol"]) - today)
     if prices is None:
         prices = download_prices(symbols + market_symbols(cfg), period=period,
                                  **price_args(cfg))
@@ -75,6 +80,15 @@ def run_experiments(cfg: dict, spec: dict, universe: pd.DataFrame | None = None,
     if spec.get("momentum_variants") or spec.get("dip_variants"):
         feats, benchmarks, _ = load_market_data(cfg, symbols, period, prices,
                                                 liquidity_requirements(universe, cfg))
+        if spells:
+            g, sc = cfg["gates"], (cfg["universe"].get("liquidity_overrides") or {}).get("niftysmallcap250") or {}
+            base = (g["min_median_turnover_cr"], g["min_avg_volume"])
+            member_feats = only_while_member(feats, spells["index"], spells.get("smallcap"),
+                                             (sc.get("min_median_turnover_cr", base[0]), sc.get("min_avg_volume", base[1])), base)
+            days = next(iter(benchmarks.values())).index[cfg["backtest"]["warmup_bars"]:]
+            cover = coverage(feats, spells["index"], days)
+            log.info("Index members with price data, %% by year: %s", cover)
+            feats = {s: f for s, f in feats.items() if s in today}
         for name, over in (spec.get("momentum_variants") or {}).items():
             log.info("Momentum variant %s", name)
             try:
@@ -83,6 +97,8 @@ def run_experiments(cfg: dict, spec: dict, universe: pd.DataFrame | None = None,
                 use = {s: f for s, f in feats.items() if s in keep}
                 if vcfg["momentum"].get("joined_only"):
                     use = only_after_joining(use, joined)
+                if vcfg["momentum"].get("members_only"):
+                    use = member_feats
                 momentum[name] = {"overrides": over, "stocks": len(keep),
                                   **run_momentum(use,
                                                  benchmarks, vcfg)}
@@ -94,6 +110,8 @@ def run_experiments(cfg: dict, spec: dict, universe: pd.DataFrame | None = None,
             log.info("Dip variant %s", name)
             try:
                 use = only_after_joining(feats, joined) if over.get("joined_only") else feats
+                if over.get("members_only"):
+                    use = member_feats
                 dips[name] = run_dips(use, cfg, over)
                 dips[name].pop("trades_df")
             except Exception as e:
@@ -101,7 +119,7 @@ def run_experiments(cfg: dict, spec: dict, universe: pd.DataFrame | None = None,
                 errors[name] = f"{type(e).__name__}: {e}"
 
     result = {"run_date": date.today().isoformat(), "period_setting": period,
-              "symbols": len(symbols), "breakout": breakout, "momentum": momentum, "dips": dips,
+              "symbols": len(symbols), "breakout": breakout, "momentum": momentum, "dips": dips, "member_price_coverage_pct": cover,
               "errors": errors}
     d = Path(out_dir or cfg["output"]["dir"])
     d.mkdir(parents=True, exist_ok=True)
@@ -157,6 +175,9 @@ def to_markdown(r: dict) -> str:
         L += ["", "Variant settings:", ""]
         L += [f"- **{n}**: `{json.dumps(b['overrides'])}`" for n, b in r["breakout"].items()]
         L.append("")
+    if r.get("member_price_coverage_pct"):
+        L += ["Index members with price data, % by year (the rest left the market and is missing): "
+              + ", ".join(f"{y}: {v}" for y, v in r["member_price_coverage_pct"].items()), ""]
     if r.get("dips"):
         p = next(iter(r["dips"].values()))["period"]
         L += [f"## Buy-the-dip rules ({p[0]} to {p[1]})", "",
@@ -198,8 +219,10 @@ def to_markdown(r: dict) -> str:
     if r.get("errors"):
         L += ["## Variants that failed", ""] + [f"- **{k}**: {v}" for k, v in r["errors"].items()] + [""]
     L += ["## Read with care", "",
-          "- **Survivorship bias:** every variant uses today's index members for the whole period, "
-          "which flatters results, more so the further back the test goes.",
+          "- **Survivorship bias:** " + ("the `members` variants use the real past index lists; the others use "
+          "today's members for the whole period, which flatters them."
+          if r.get("member_price_coverage_pct") else "every variant uses today's index members for the whole period, "
+          "which flatters results, more so the further back the test goes."),
           "- **Picking the best of many variants overfits.** Prefer a variant that wins in both halves "
           "and for a reason you can explain.",
           "- Swing results: earnings, delivery % and the exclusion list are not applied historically.",
