@@ -121,7 +121,7 @@ def to_markdown(r: dict) -> str:
                      f"{_v(h1.get('expectancy_r'))} ({h1.get('trades', 0)}) | "
                      f"{_v(h2.get('expectancy_r'))} ({h2.get('trades', 0)}) | {_v(o.get('profit_factor'))} | "
                      f"{_v(o.get('return_pct_simple'))} | {_v(o.get('max_drawdown_pct'))} |")
-        L += ["", "In rupee terms: average return per trade after costs, and the total when no stock gets more "
+        L += ["", "In money terms: average return per trade after costs, and the total when no stock gets more "
               "than the maximum position size. Use this table to compare variants whose stops differ, because "
               "1R is a different amount of money in each.", "",
               "| Variant | Avg return % per trade | Total return % (position cap) | Max DD % (position cap) | Avg sessions held |",

@@ -170,3 +170,17 @@ def test_us_news_and_macro_prompts(monkeypatch):
     assert news.check_stock("ACME", "Acme Inc.", "", US, {})["verdict"] == "none"
     text = macro._prompt_us({}, [], ["Energy"])
     assert "US equity swing trader" in text and "India" not in text and "NSE" not in text and "rupee" not in text
+
+
+def test_us_experiment_file_runs(tmp_path):
+    from scanner.experiments import run_experiments
+    spec = yaml.safe_load(open("experiments_us.yaml"))
+    syms, uni = _universe(40)
+    data = {s: ohlc(100 * np.cumprod(1 + np.random.default_rng(i).normal(0.0012, 0.013, 700)), seed=i)
+            for i, s in enumerate(syms)}
+    data["^GSPC"] = data["^NDX"] = ohlc(uptrend(700, start=5000, drift=0.0006, seed=5))
+    data["^VIX"] = ohlc(np.full(700, 15.0))
+    r = run_experiments(_us_cfg(tmp_path), spec, universe=uni.assign(indexes="sp500"), prices=data)
+    assert not r["errors"] and len(r["breakout"]) == 4 and len(r["momentum"]) == 3
+    ew = r["momentum"]["EW_all_stocks_equal_weight"]
+    assert ew["months_in_cash_pct"] == 0 and "sp500 (buy & hold)" in r["markdown"]

@@ -77,6 +77,8 @@ differs from `config.yaml`. The two markets keep separate files, so neither affe
 - **When:** the **US stock scan** workflow, 9:50 AM IST Tue–Sat, after the US close. Backup run at 12:50 PM.
 - **By hand:** `python run_scan.py --config config_us.yaml`, or double-click `run_us_scan.bat` on Windows.
 - **Backtest:** `python backtest.py --config config_us.yaml`, or the Backtest workflow with market `us`.
+- **Experiments:** `python experiments.py --config config_us.yaml --spec experiments_us.yaml`, or the
+  Experiments workflow with `experiments_us.yaml`. Reports go to `reports/us/`.
 - **No Telegram** until `notify.telegram.enabled` is true in `config_us.yaml`.
 - **Not used for the US:** delivery %, shareholding, bulk/block deals and quarterly results (NSE-only).
   Earnings dates come from Yahoo. News and global-risk checks run with US prompts.
