@@ -7,7 +7,7 @@ on:
         description: "Variant file to run"
         default: experiments.yaml
         type: choice
-        options: [experiments.yaml, experiments_blend.yaml, experiments_smallcap.yaml, experiments_retest.yaml, experiments_us.yaml]
+        options: [experiments.yaml, experiments_blend.yaml, experiments_smallcap.yaml, experiments_retest.yaml, experiments_us.yaml, experiments_us_30_15.yaml]
 
 permissions:
   contents: write         # commits the experiments report to reports/
@@ -31,7 +31,7 @@ jobs:
         run: |
           SPEC="${{ inputs.spec || 'experiments.yaml' }}"
           CONFIG=config.yaml; DIR=reports
-          [ "$SPEC" = "experiments_us.yaml" ] && CONFIG=config_us.yaml && DIR=reports/us
+          case "$SPEC" in experiments_us*) CONFIG=config_us.yaml; DIR=reports/us;; esac
           python experiments.py --config "$CONFIG" --spec "$SPEC"
           cat "$DIR"/experiments_*.md >> "$GITHUB_STEP_SUMMARY"
       - name: Commit report
