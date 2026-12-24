@@ -1,0 +1,106 @@
+"""Backtest of published "buy the dip in an uptrend" rules (Larry Connors; open-source versions on GitHub).
+
+Signals use the close; every buy and sell happens at the next session's open.
+  rsi2     buy: close > 200 DMA and RSI(2) < 10. Sell: close > 5 DMA, or after `max_hold` sessions.
+  double7  buy: close > 200 DMA and a 7-day closing low. Sell: a 7-day closing high.
+No stoploss: the published rules have none. The account is split into `slots` equal parts; when there are
+more signals than free slots, the lowest RSI(2) goes first. Idle cash earns momentum.cash_yield_pct.
+"""
+import numpy as np
+import pandas as pd
+
+from .filters import rs_rank_table
+from .indicators import rsi, sma
+from .momentum import _series_stats
+
+DEFAULTS = {"rule": "rsi2", "slots": 10, "max_hold": 10, "min_rs_rank": 0}
+
+
+def only_after_joining(feats: dict, joined: dict) -> dict:
+    """Make a stock untradeable before the day it joined the index (no join date = never tradeable).
+
+    Works through the liquidity gate that every ranking already applies. It removes the hindsight of buying
+    a future index member early; companies that were later dropped from the index are still missing.
+    """
+    out = {}
+    for s, f in feats.items():
+        d = pd.to_datetime(joined.get(s) or None, errors="coerce")
+        t = f["turnover_med20_cr"].where(f.index >= d) if pd.notna(d) else np.nan
+        out[s] = f.assign(turnover_med20_cr=t)
+    return out
+
+
+def run_dips(feats: dict, cfg: dict, settings: dict, dates_from: pd.Timestamp | None = None) -> dict:
+    s = {**DEFAULTS, **settings}
+    g = cfg["gates"]
+    side = float(s.get("cost_pct", cfg["exits"]["cost_pct"])) / 200
+    frame = lambda k: pd.DataFrame({x: f[k] for x, f in feats.items()}).sort_index()   # noqa: E731
+    close, open_ = frame("close"), frame("open")
+    r2 = pd.DataFrame({x: rsi(f["close"], 2) for x, f in feats.items()}).reindex(close.index)
+    sm5 = pd.DataFrame({x: sma(f["close"], 5) for x, f in feats.items()}).reindex(close.index)
+    ok = (close >= g["min_price"]) & (frame("turnover_med20_cr") >= frame("req_turnover_cr")) \
+        & (frame("vol_avg20") >= frame("req_avg_volume")) & (close > frame("sma200"))
+    if s["min_rs_rank"]:
+        ok &= rs_rank_table(feats, cfg).reindex(close.index) >= s["min_rs_rank"]
+    if s["rule"] == "rsi2":
+        buy, sell = ok & (r2 < 10), close > sm5
+    elif s["rule"] == "double7":
+        lo = pd.DataFrame({x: f["close"].rolling(7).min() for x, f in feats.items()}).reindex(close.index)
+        hi = pd.DataFrame({x: f["close"].rolling(7).max() for x, f in feats.items()}).reindex(close.index)
+        buy, sell = ok & (close <= lo), close >= hi
+    else:
+        raise ValueError(f"unknown rule {s['rule']!r}")
+
+    dates = close.index[cfg["backtest"]["warmup_bars"]:]
+    if dates_from is not None:
+        dates = dates[dates >= dates_from]
+    col = {x: j for j, x in enumerate(close.columns)}
+    O, C = open_.to_numpy(float), close.ffill().to_numpy(float)
+    B, S, R = buy.to_numpy(bool), sell.to_numpy(bool), r2.to_numpy(float)
+    names = list(close.columns)
+    cash_r = (1 + cfg["momentum"].get("cash_yield_pct", 0) / 100) ** (1 / 252) - 1
+    cash, held, trades, eq, used = 1.0, {}, [], {}, []
+    first = close.index.get_loc(dates[0])
+    for i in range(first, len(close.index)):
+        cash *= 1 + cash_r
+        # yesterday's signals, today's open
+        for x in list(held):
+            h = held[x]
+            j = col[x]
+            due = S[i - 1, j] or (s["rule"] == "rsi2" and i - h["i"] >= s["max_hold"])
+            if i > h["i"] and due and np.isfinite(O[i, j]):
+                cash += h["n"] * O[i, j] * (1 - side)
+                gross = O[i, j] / h["px"] - 1
+                trades.append({"symbol": x, "bought": close.index[h["i"]], "sold": close.index[i],
+                               "net_pct": ((1 + gross) * (1 - side) / (1 + side) - 1) * 100, "bars": i - h["i"]})
+                del held[x]
+        free = s["slots"] - len(held)
+        if free > 0:
+            value = cash + sum(h["n"] * C[i - 1, col[x]] for x, h in held.items())
+            want = sorted((j for j in np.flatnonzero(B[i - 1]) if names[j] not in held and np.isfinite(O[i, j])),
+                          key=lambda j: (R[i - 1, j], names[j]))[:free]
+            for j in want:
+                spend = min(value / s["slots"], cash)
+                if spend <= 0:
+                    break
+                held[names[j]] = {"i": i, "px": O[i, j], "n": spend / (1 + side) / O[i, j]}
+                cash -= spend
+        inv = sum(h["n"] * C[i, col[x]] for x, h in held.items())
+        eq[close.index[i]] = cash + inv
+        used.append(inv / (cash + inv))
+    equity, t = pd.Series(eq), pd.DataFrame(trades)
+
+    def stats(d):
+        if d.empty:
+            return {"trades": 0}
+        p = d["net_pct"]
+        return {"trades": len(d), "win_rate_pct": round(100 * float((p > 0).mean()), 1),
+                "avg_pct": round(float(p.mean()), 2), "avg_win_pct": round(float(p[p > 0].mean()), 2),
+                "avg_loss_pct": round(float(p[p <= 0].mean()), 2), "worst_pct": round(float(p.min()), 1),
+                "avg_bars": round(float(d["bars"].mean()), 1)}
+    mid = equity.index[0] + (equity.index[-1] - equity.index[0]) / 2
+    halves = [stats(t[t["bought"] < mid]), stats(t[t["bought"] >= mid])] if len(t) else [stats(t)] * 2
+    return {"overall": stats(t), "first_half": halves[0], "second_half": halves[1],
+            "account": _series_stats(equity), "invested_pct": round(100 * float(np.mean(used)), 1),
+            "period": [equity.index[0].date().isoformat(), equity.index[-1].date().isoformat()],
+            "cost_pct": round(side * 200, 3), "settings": s}
