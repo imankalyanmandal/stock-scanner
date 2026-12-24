@@ -1,0 +1,78 @@
+signal_date,symbol,industry,setup,score,regime,size_mult,trigger,stop,stop_atr,entry_type,weight,status,fill_date,fill_price,exit_date,exit_price,exit_reason,partial_taken,r_multiple,pct_return,bars_held,risk_pct
+2023-01-17,FLEX,Information Technology,breakout,69.0,strong,1.0,18.95,17.38,2.81,breakout,1.0,not_triggered,,,,,,,,,,
+2023-01-26,APO,Financials,breakout,72.5,strong,1.0,65.89,63.14,1.48,breakout,1.0,closed,2023-01-27,65.89,2023-03-10,59.3,stop,False,-1.05,-10.0,29.0,10.0
+2023-01-31,JCI,Industrials,breakout,58.5,strong,1.0,65.25,63.95,1.01,breakout,1.0,not_triggered,,,,,,,,,,
+2023-02-01,ITW,Industrials,breakout,52.6,strong,1.0,221.71,209.87,2.6,breakout,1.0,skipped_gap,2023-02-02,,,,,,,,,
+2023-02-01,OTIS,Industrials,breakout,47.5,strong,1.0,79.32,76.26,2.02,breakout,1.0,closed,2023-02-02,79.53,2023-10-25,70.72,gap_stop,False,-1.158,-11.08,183.0,10.0
+2023-02-02,BSX,Health Care,breakout,57.4,strong,1.0,48.24,46.42,2.22,breakout,1.0,closed,2023-02-03,48.24,2024-01-31,64.0,target,False,3.217,32.67,248.0,10.0
+2023-02-02,CMI,Industrials,breakout,44.5,strong,1.0,236.37,227.57,1.68,breakout,1.0,closed,2023-02-03,236.37,2023-03-15,212.73,stop,False,-1.05,-10.0,27.0,10.0
+2023-02-10,CDW,Information Technology,breakout,60.5,strong,0.5,194.31,190.16,1.07,breakout,1.0,closed,2023-02-13,194.34,2023-03-28,174.9,stop,False,-1.05,-10.0,30.0,10.0
+2023-03-30,WDAY,Information Technology,breakout,53.9,neutral,0.5,202.03,190.21,2.22,breakout,1.0,closed,2023-03-31,202.03,2023-05-04,181.83,stop,False,-1.05,-10.0,23.0,10.0
+2023-04-27,VRTX,Health Care,breakout,63.9,neutral,0.5,340.56,323.81,2.43,breakout,1.0,closed,2023-04-28,340.56,2024-01-22,442.73,target,False,2.95,30.0,183.0,10.0
+2023-05-05,ZTS,Health Care,breakout,63.5,neutral,0.5,178.85,167.86,2.55,breakout,1.0,not_triggered,,,,,,,,,,
+2023-05-08,ZTS,Health Care,breakout,66.2,neutral,0.5,178.85,167.87,2.59,breakout,1.0,not_triggered,,,,,,,,,,
+2023-05-16,COR,Health Care,breakout,61.2,neutral,0.5,169.86,165.35,1.66,breakout,1.0,closed,2023-05-17,169.88,2024-01-31,222.51,target,False,3.048,30.98,177.0,10.0
+2023-05-17,CPRT,Industrials,breakout,70.9,neutral,0.5,41.08,40.3,1.44,breakout,1.0,closed,2023-05-18,41.24,2024-03-01,53.62,target,False,2.95,30.0,197.0,10.0
+2023-11-03,CBOE,Financials,breakout,73.0,neutral,0.5,165.22,157.19,2.67,breakout,1.0,closed,2023-11-06,165.91,2024-11-26,215.68,target,False,2.95,30.0,266.0,10.0
+2024-01-25,CAT,Industrials,breakout,46.1,strong,1.0,293.25,282.52,1.78,breakout,1.0,not_triggered,,,,,,,,,,
+2024-01-26,CAT,Industrials,breakout,41.1,strong,1.0,293.25,282.53,1.82,breakout,1.0,closed,2024-01-29,293.25,2024-09-26,381.22,target,False,2.95,30.0,167.0,10.0
+2024-01-31,C,Financials,breakout,63.0,strong,1.0,53.31,50.44,2.51,breakout,1.0,not_triggered,,,,,,,,,,
+2024-02-05,HUBB,Industrials,breakout,63.3,strong,1.0,343.46,329.47,1.8,breakout,1.0,not_triggered,,,,,,,,,,
+2024-02-08,EXPE,Consumer Discretionary,breakout,71.0,strong,1.0,157.71,151.98,1.37,breakout,1.0,not_triggered,,,,,,,,,,
+2024-02-08,EFX,Industrials,breakout,55.0,strong,1.0,248.72,230.64,2.9,breakout,1.0,not_triggered,,,,,,,,,,
+2024-02-08,HII,Industrials,breakout,52.1,strong,1.0,259.77,250.06,2.09,breakout,1.0,not_triggered,,,,,,,,,,
+2024-02-14,GPN,Financials,breakout,62.2,neutral,0.5,134.83,126.77,2.64,breakout,1.0,closed,2024-02-15,135.39,2024-04-04,121.85,stop,False,-1.05,-10.0,33.0,10.0
+2024-02-15,ABNB,Consumer Discretionary,breakout,67.7,strong,1.0,158.43,148.22,1.93,breakout,1.0,not_triggered,,,,,,,,,,
+2024-02-15,DLR,Real Estate,breakout,58.5,strong,1.0,136.5,130.5,1.83,breakout,1.0,not_triggered,,,,,,,,,,
+2024-02-21,FERG,Industrials,breakout,62.9,neutral,0.5,194.14,187.51,1.99,breakout,1.0,closed,2024-02-22,194.14,2024-12-18,174.72,stop,False,-1.05,-10.0,208.0,10.0
+2024-03-01,LEN,Consumer Discretionary,breakout,64.1,strong,1.0,149.3,142.29,2.11,breakout,1.0,closed,2024-03-04,149.65,2024-07-02,131.1,gap_stop,False,-1.29,-12.4,83.0,10.0
+2024-04-04,ETN,Industrials,breakout,68.9,neutral,0.5,315.83,304.63,2.13,breakout,1.0,closed,2024-04-05,315.83,2024-07-25,284.24,stop,False,-1.05,-10.0,76.0,10.0
+2024-07-16,C,Financials,breakout,75.5,strong,1.0,63.26,60.41,1.97,breakout,1.0,closed,2024-07-17,63.26,2024-08-02,55.85,gap_stop,False,-1.221,-11.71,12.0,10.0
+2024-08-14,ALL,Financials,breakout,66.6,neutral,0.5,173.15,167.23,1.38,breakout,1.0,closed,2024-08-15,174.45,2026-06-23,226.79,target,False,2.95,30.0,463.0,10.0
+2024-08-14,MSI,Information Technology,breakout,65.2,neutral,0.5,409.19,399.89,1.27,breakout,1.0,closed,2024-08-15,409.57,2025-11-18,368.61,stop,False,-1.05,-10.0,316.0,10.0
+2024-09-30,AFL,Financials,breakout,57.8,strong,1.0,107.11,104.86,1.44,breakout,1.0,closed,2024-10-01,107.11,2024-12-18,96.4,stop,False,-1.05,-10.0,55.0,10.0
+2024-11-26,DASH,Consumer Discretionary,breakout,78.3,strong,1.0,181.48,173.46,1.79,breakout,1.0,not_triggered,,,,,,,,,,
+2024-11-26,NTRS,Financials,breakout,70.9,strong,1.0,105.44,103.16,1.22,breakout,1.0,closed,2024-11-27,105.44,2024-12-20,94.9,stop,False,-1.05,-10.0,16.0,10.0
+2025-01-17,KEY,Financials,breakout,40.5,neutral,0.5,16.87,16.32,1.24,breakout,1.0,not_triggered,,,,,,,,,,
+2025-01-29,NCLH,Consumer Discretionary,breakout,72.4,neutral,0.5,28.76,26.35,2.37,breakout,1.0,closed,2025-01-30,28.76,2025-02-11,25.88,stop,False,-1.05,-10.0,8.0,10.0
+2025-01-29,CRWD,Information Technology,breakout,70.0,neutral,0.5,102.93,92.75,2.57,breakout,1.0,not_triggered,,,,,,,,,,
+2025-01-30,DECK,Consumer Discretionary,breakout,77.4,neutral,0.5,224.2,218.31,1.0,breakout,1.0,not_triggered,,,,,,,,,,
+2025-02-04,GOOGL,Communication Services,breakout,55.3,neutral,0.5,205.89,200.98,1.01,breakout,1.0,not_triggered,,,,,,,,,,
+2025-02-04,GOOG,Communication Services,breakout,53.2,neutral,0.5,207.53,202.43,1.05,breakout,1.0,not_triggered,,,,,,,,,,
+2025-02-07,CRH,Materials,breakout,70.4,neutral,0.5,103.27,99.86,1.65,breakout,1.0,not_triggered,,,,,,,,,,
+2025-02-11,AEE,Utilities,breakout,66.1,neutral,0.5,92.95,91.04,1.16,breakout,1.0,not_triggered,,,,,,,,,,
+2025-02-12,NI,Utilities,breakout,64.2,neutral,0.5,37.24,35.78,1.99,breakout,1.0,closed,2025-02-13,37.24,2026-06-26,48.42,target,False,2.95,30.0,342.0,10.0
+2025-02-14,HWM,Industrials,breakout,72.7,neutral,0.5,133.51,126.04,2.25,breakout,1.0,skipped_gap,2025-02-18,,,,,,,,,
+2025-02-14,MCO,Financials,breakout,67.4,neutral,0.5,523.78,498.21,2.6,breakout,1.0,not_triggered,,,,,,,,,,
+2025-02-18,DE,Industrials,breakout,65.6,strong,1.0,491.92,468.63,2.0,breakout,1.0,closed,2025-02-19,491.92,2025-03-04,442.73,stop,False,-1.05,-10.0,9.0,10.0
+2025-02-19,COF,Financials,breakout,64.7,strong,1.0,205.03,197.43,1.6,breakout,1.0,closed,2025-02-20,205.03,2025-03-04,184.53,stop,False,-1.05,-10.0,8.0,10.0
+2025-05-16,DRI,Consumer Discretionary,breakout,63.9,strong,1.0,202.44,197.8,1.0,breakout,1.0,not_triggered,,,,,,,,,,
+2025-05-30,CME,Financials,breakout,61.6,strong,1.0,275.82,270.78,1.09,breakout,1.0,closed,2025-06-02,275.82,2025-09-08,248.24,stop,False,-1.05,-10.0,67.0,10.0
+2025-05-30,RSG,Industrials,breakout,58.9,strong,1.0,253.82,249.2,1.13,breakout,1.0,not_triggered,,,,,,,,,,
+2025-06-02,RSG,Industrials,breakout,57.5,strong,1.0,254.0,249.21,1.19,breakout,1.0,closed,2025-06-03,254.0,2025-07-30,228.6,stop,False,-1.05,-10.0,39.0,10.0
+2025-07-31,STX,Information Technology,breakout,70.5,strong,1.0,155.99,144.88,2.19,breakout,1.0,not_triggered,,,,,,,,,,
+2025-08-13,TPR,Consumer Discretionary,breakout,73.7,strong,1.0,111.89,108.87,1.0,breakout,1.0,not_triggered,,,,,,,,,,
+2025-08-14,LYV,Communication Services,breakout,58.1,strong,1.0,163.11,156.55,1.58,breakout,1.0,not_triggered,,,,,,,,,,
+2025-08-15,LYV,Communication Services,breakout,58.3,strong,1.0,163.11,156.55,1.61,breakout,1.0,not_triggered,,,,,,,,,,
+2025-09-03,GLW,Information Technology,breakout,77.8,neutral,0.5,69.09,65.52,2.31,breakout,1.0,closed,2025-09-04,69.09,2025-10-29,89.82,target,False,2.95,30.0,39.0,10.0
+2025-09-09,APH,Information Technology,breakout,71.3,neutral,0.5,58.08,54.59,2.34,breakout,1.0,closed,2025-09-10,58.4,2026-01-15,75.92,target,False,2.95,30.0,88.0,10.0
+2025-10-29,CMI,Industrials,breakout,73.9,neutral,0.5,434.57,409.48,2.28,breakout,1.0,closed,2025-10-30,434.57,2026-01-15,564.95,target,False,2.95,30.0,52.0,10.0
+2025-11-25,A,Health Care,breakout,70.0,neutral,0.5,159.24,146.46,2.91,breakout,1.0,not_triggered,,,,,,,,,,
+2025-12-18,CHRW,Industrials,breakout,69.6,neutral,0.5,163.53,156.95,1.7,breakout,1.0,closed,2025-12-19,163.53,2026-02-12,147.18,stop,False,-1.05,-10.0,36.0,10.0
+2026-01-15,MS,Financials,breakout,74.5,strong,1.0,188.09,176.59,2.92,breakout,1.0,closed,2026-01-16,188.09,2026-02-12,169.28,stop,False,-1.05,-10.0,18.0,10.0
+2026-01-16,GS,Financials,breakout,68.0,strong,1.0,965.74,903.7,2.75,breakout,1.0,not_triggered,,,,,,,,,,
+2026-01-21,TMO,Health Care,breakout,66.7,neutral,0.5,636.42,616.73,1.4,breakout,1.0,closed,2026-01-22,636.42,2026-01-29,572.77,stop,False,-1.05,-10.0,5.0,10.0
+2026-02-03,PSX,Energy,breakout,55.0,neutral,0.5,144.47,137.43,1.76,breakout,1.0,closed,2026-02-04,146.17,2026-07-10,190.03,target,False,2.95,30.0,107.0,10.0
+2026-02-26,TKO,Communication Services,breakout,64.4,neutral,0.5,223.64,204.04,2.7,breakout,1.0,not_triggered,,,,,,,,,,
+2026-04-09,DLR,Real Estate,breakout,50.6,neutral,0.5,186.3,178.1,2.07,breakout,1.0,not_triggered,,,,,,,,,,
+2026-04-23,NEE,Utilities,breakout,53.3,neutral,0.5,94.68,90.09,2.17,breakout,1.0,closed,2026-04-24,95.11,2026-05-18,85.6,stop,False,-1.05,-10.0,16.0,10.0
+2026-04-28,VTR,Real Estate,breakout,55.5,neutral,0.5,87.05,83.52,1.78,breakout,1.0,closed,2026-04-29,87.05,2026-06-03,78.35,stop,False,-1.05,-10.0,24.0,10.0
+2026-05-18,JBHT,Industrials,breakout,68.7,neutral,0.5,263.5,248.73,1.77,breakout,1.0,not_triggered,,,,,,,,,,
+2026-05-20,GS,Financials,breakout,54.3,neutral,0.5,968.88,923.78,1.77,breakout,1.0,closed,2026-05-21,968.88,2026-10-07,872.0,stop,False,-1.05,-10.0,95.0,10.0
+2026-06-09,EXPD,Industrials,breakout,63.5,neutral,0.5,166.49,159.45,1.93,breakout,1.0,not_triggered,,,,,,,,,,
+2026-06-10,FRT,Real Estate,breakout,65.4,neutral,0.25,123.22,120.02,1.71,breakout,1.0,closed,2026-06-11,123.22,2026-09-16,110.9,stop,False,-1.05,-10.0,66.0,10.0
+2026-06-30,TROW,Financials,breakout,56.7,strong,1.0,113.65,106.72,2.66,breakout,1.0,closed,2026-07-01,113.65,2026-09-15,102.28,stop,False,-1.05,-10.0,52.0,10.0
+2026-07-06,STT,Financials,breakout,69.4,strong,1.0,175.21,170.01,1.23,breakout,1.0,closed,2026-07-07,175.72,2026-10-14,158.15,stop,False,-1.05,-10.0,70.0,10.0
+2026-07-15,MTB,Financials,breakout,62.0,neutral,0.5,245.31,237.35,1.68,breakout,1.0,closed,2026-07-16,247.18,2026-09-16,222.46,stop,False,-1.05,-10.0,43.0,10.0
+2026-10-15,TMO,Health Care,breakout,64.3,neutral,0.5,704.21,669.1,1.84,breakout,1.0,not_triggered,,,,,,,,,,
+2026-10-20,BIIB,Health Care,breakout,64.8,neutral,0.5,244.89,235.3,1.46,breakout,1.0,not_triggered,,,,,,,,,,

@@ -1,0 +1,294 @@
+{
+  "overall": {
+    "trades": 40,
+    "win_rate_pct": 30.0,
+    "avg_win_r": 2.98,
+    "avg_loss_r": -1.07,
+    "expectancy_r": 0.146,
+    "total_r": 5.85,
+    "profit_factor": 1.2,
+    "max_drawdown_r": -8.4,
+    "avg_bars_held": 99.4,
+    "return_pct_simple": -1.3,
+    "max_drawdown_pct": -7.4,
+    "avg_return_pct": 1.46,
+    "return_capped_pct": -1.3,
+    "max_drawdown_capped_pct": -7.4,
+    "fill_rate_pct": 51.9
+  },
+  "status_counts": {
+    "closed": 40,
+    "not_triggered": 35,
+    "skipped_gap": 2
+  },
+  "retest": {},
+  "by_setup": {
+    "breakout": {
+      "trades": 40,
+      "win_rate_pct": 30.0,
+      "avg_win_r": 2.98,
+      "avg_loss_r": -1.07,
+      "expectancy_r": 0.146,
+      "total_r": 5.85,
+      "profit_factor": 1.2,
+      "max_drawdown_r": -8.4,
+      "avg_bars_held": 99.4
+    }
+  },
+  "by_regime": {
+    "neutral": {
+      "trades": 23,
+      "win_rate_pct": 43.5,
+      "avg_win_r": 2.96,
+      "avg_loss_r": -1.05,
+      "expectancy_r": 0.693,
+      "total_r": 15.95,
+      "profit_factor": 2.17,
+      "max_drawdown_r": -4.2,
+      "avg_bars_held": 124.5
+    },
+    "strong": {
+      "trades": 17,
+      "win_rate_pct": 11.8,
+      "avg_win_r": 3.08,
+      "avg_loss_r": -1.08,
+      "expectancy_r": -0.594,
+      "total_r": -10.1,
+      "profit_factor": 0.38,
+      "max_drawdown_r": -10.1,
+      "avg_bars_held": 65.5
+    }
+  },
+  "by_year": {
+    "2023": {
+      "trades": 5,
+      "win_rate_pct": 0.0,
+      "avg_win_r": 0.0,
+      "avg_loss_r": -1.07,
+      "expectancy_r": -1.072,
+      "total_r": -5.36,
+      "profit_factor": 0.0,
+      "max_drawdown_r": -5.36,
+      "avg_bars_held": 58.4
+    },
+    "2024": {
+      "trades": 13,
+      "win_rate_pct": 46.2,
+      "avg_win_r": 3.01,
+      "avg_loss_r": -1.11,
+      "expectancy_r": 0.793,
+      "total_r": 10.3,
+      "profit_factor": 2.33,
+      "max_drawdown_r": -4.61,
+      "avg_bars_held": 132.4
+    },
+    "2025": {
+      "trades": 7,
+      "win_rate_pct": 14.3,
+      "avg_win_r": 2.95,
+      "avg_loss_r": -1.05,
+      "expectancy_r": -0.479,
+      "total_r": -3.35,
+      "profit_factor": 0.47,
+      "max_drawdown_r": -5.25,
+      "avg_bars_held": 69.4
+    },
+    "2026": {
+      "trades": 15,
+      "win_rate_pct": 33.3,
+      "avg_win_r": 2.95,
+      "avg_loss_r": -1.05,
+      "expectancy_r": 0.283,
+      "total_r": 4.25,
+      "profit_factor": 1.4,
+      "max_drawdown_r": -5.25,
+      "avg_bars_held": 98.5
+    }
+  },
+  "exit_reasons": {
+    "stop": 25,
+    "target": 12,
+    "gap_stop": 3
+  },
+  "equity": [
+    {
+      "date": "2023-03-10",
+      "pct": -1.05
+    },
+    {
+      "date": "2023-03-15",
+      "pct": -2.1
+    },
+    {
+      "date": "2023-03-28",
+      "pct": -2.62
+    },
+    {
+      "date": "2023-05-04",
+      "pct": -3.15
+    },
+    {
+      "date": "2023-10-25",
+      "pct": -4.31
+    },
+    {
+      "date": "2024-01-22",
+      "pct": -2.83
+    },
+    {
+      "date": "2024-01-31",
+      "pct": 0.38
+    },
+    {
+      "date": "2024-01-31",
+      "pct": 1.91
+    },
+    {
+      "date": "2024-03-01",
+      "pct": 3.38
+    },
+    {
+      "date": "2024-04-04",
+      "pct": 2.86
+    },
+    {
+      "date": "2024-07-02",
+      "pct": 1.57
+    },
+    {
+      "date": "2024-07-25",
+      "pct": 1.04
+    },
+    {
+      "date": "2024-08-02",
+      "pct": -0.18
+    },
+    {
+      "date": "2024-09-26",
+      "pct": 2.77
+    },
+    {
+      "date": "2024-11-26",
+      "pct": 4.25
+    },
+    {
+      "date": "2024-12-18",
+      "pct": 3.72
+    },
+    {
+      "date": "2024-12-18",
+      "pct": 2.67
+    },
+    {
+      "date": "2024-12-20",
+      "pct": 1.62
+    },
+    {
+      "date": "2025-02-11",
+      "pct": 1.1
+    },
+    {
+      "date": "2025-03-04",
+      "pct": 0.05
+    },
+    {
+      "date": "2025-03-04",
+      "pct": -1.0
+    },
+    {
+      "date": "2025-07-30",
+      "pct": -2.05
+    },
+    {
+      "date": "2025-09-08",
+      "pct": -3.1
+    },
+    {
+      "date": "2025-10-29",
+      "pct": -1.63
+    },
+    {
+      "date": "2025-11-18",
+      "pct": -2.15
+    },
+    {
+      "date": "2026-01-15",
+      "pct": -0.68
+    },
+    {
+      "date": "2026-01-15",
+      "pct": 0.8
+    },
+    {
+      "date": "2026-01-29",
+      "pct": 0.27
+    },
+    {
+      "date": "2026-02-12",
+      "pct": -0.25
+    },
+    {
+      "date": "2026-02-12",
+      "pct": -1.3
+    },
+    {
+      "date": "2026-05-18",
+      "pct": -1.83
+    },
+    {
+      "date": "2026-06-03",
+      "pct": -2.35
+    },
+    {
+      "date": "2026-06-23",
+      "pct": -0.88
+    },
+    {
+      "date": "2026-06-26",
+      "pct": 0.6
+    },
+    {
+      "date": "2026-07-10",
+      "pct": 2.07
+    },
+    {
+      "date": "2026-09-15",
+      "pct": 1.02
+    },
+    {
+      "date": "2026-09-16",
+      "pct": 0.76
+    },
+    {
+      "date": "2026-09-16",
+      "pct": 0.23
+    },
+    {
+      "date": "2026-10-07",
+      "pct": -0.29
+    },
+    {
+      "date": "2026-10-14",
+      "pct": -1.34
+    }
+  ],
+  "period": [
+    "2023-01-09",
+    "2026-12-23"
+  ],
+  "symbols": 514,
+  "days": 994,
+  "signal_days": 279,
+  "signal_days_blocked_by_regime": 63,
+  "regime_days": {
+    "weak": 297,
+    "neutral": 346,
+    "strong": 351
+  },
+  "limits": [
+    "Survivorship bias: uses today's index constituents for the whole period.",
+    "Earnings, delivery %, sector flags and the exclusion list are not applied historically.",
+    "Daily bars: when a bar hits both stop and target, the stop is assumed to hit first.",
+    "Results are per-trade R, net of cost_pct; equity assumes risk_per_trade_pct x regime size."
+  ]
+}
