@@ -225,7 +225,7 @@ def test_published_rules_file_runs(tmp_path):
     data["^GSPC"] = data["^NDX"] = ohlc(uptrend(700, start=5000, drift=0.0006, seed=5))
     data["^VIX"] = ohlc(np.full(700, 15.0))
     r = run_experiments(_us_cfg(tmp_path), spec, universe=uni, prices=data)
-    assert not r["errors"] and len(r["dips"]) == 7 and "Buy-the-dip rules" in r["markdown"]
+    assert not r["errors"] and len(r["dips"]) == 9 and "Buy-the-dip rules" in r["markdown"]
     d = r["dips"]
     assert d["P1_rsi2_cost_0.1"]["overall"]["avg_pct"] > d["P1_rsi2_cost_0.5"]["overall"]["avg_pct"]
     assert d["P3_rsi2_leaders_cost_0.1"]["overall"]["trades"] > 0

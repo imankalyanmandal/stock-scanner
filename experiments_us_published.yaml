@@ -13,6 +13,9 @@ dip_variants:
   P3_rsi2_leaders_cost_0.1: {rule: rsi2, min_rs_rank: 70, cost_pct: 0.1}
   P3_rsi2_leaders_cost_0.5: {rule: rsi2, min_rs_rank: 70, cost_pct: 0.5}
   J1_rsi2_after_joining_cost_0.1: {rule: rsi2, cost_pct: 0.1, joined_only: true}
+  # added after the first run: the hindsight check for Double 7s (a robustness check, not a new idea)
+  J4_double7_after_joining_cost_0.1: {rule: double7, cost_pct: 0.1, joined_only: true}
+  J4_double7_after_joining_cost_0.5: {rule: double7, cost_pct: 0.5, joined_only: true}
 
 momentum_variants:          # is momentum's edge just hindsight about who would join the index?
   M1_momentum_always_invested:
