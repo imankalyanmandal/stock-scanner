@@ -1,0 +1,33 @@
+"""Update the monthly momentum paper portfolio.  Usage: python run_momentum.py [--config config.yaml]
+
+Separate from the daily scan: it reads the same stock list and prices, and writes only reports/momentum*.
+"""
+import argparse
+
+from run_scan import setup_logging
+from scanner import rotation
+from scanner.config import load_config
+from scanner.filters import liquidity_requirements
+from scanner.market_calendar import expected_session
+from scanner.pipeline import load_market_data
+from scanner.universe import load_universe
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--config", default="config.yaml")
+    cfg = load_config(ap.parse_args().config)
+    setup_logging(cfg["output"]["log_dir"])
+    uni = load_universe(cfg["universe"]["indexes"], cfg["output"]["data_dir"])
+    done = expected_session(cfg)
+    feats, benchmarks, _ = load_market_data(cfg, uni["symbol"].tolist(), "2y", cutoff=done,
+                                            liquidity=liquidity_requirements(uni, cfg))
+    r = rotation.run(cfg, feats, benchmarks, uni, cutoff=done)
+    s = r["summary"]
+    print(f"\nMomentum paper portfolio, {s['since']} to {s['to']}: value {s['value']:,.0f}, {s['holdings']} holdings")
+    print("  returns %:", s["return_pct"], "| worst drop %:", s["max_drawdown_pct"])
+    print("  next open:", s["next"] or "no trades", f" ->  {r['path']}.{{csv,html}}")
+
+
+if __name__ == "__main__":
+    main()

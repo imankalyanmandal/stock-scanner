@@ -219,8 +219,10 @@ def to_markdown(r: dict) -> str:
     if r.get("errors"):
         L += ["## Variants that failed", ""] + [f"- **{k}**: {v}" for k, v in r["errors"].items()] + [""]
     L += ["## Read with care", "",
-          "- **Survivorship bias:** every variant uses today's index members for the whole period, "
-          "which flatters results, more so the further back the test goes.",
+          "- **Survivorship bias:** " + ("the `members` variants use the real past index lists; the others use "
+          "today's members for the whole period, which flatters them."
+          if r.get("member_price_coverage_pct") else "every variant uses today's index members for the whole period, "
+          "which flatters results, more so the further back the test goes."),
           "- **Picking the best of many variants overfits.** Prefer a variant that wins in both halves "
           "and for a reason you can explain.",
           "- Swing results: earnings, delivery % and the exclusion list are not applied historically.",

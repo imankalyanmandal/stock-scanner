@@ -118,7 +118,7 @@ def run_momentum(feats: dict[str, pd.DataFrame], benchmarks: dict[str, pd.DataFr
                               key=lambda s: pos[s])[:sl["top_n"]]
                 new = [s for s in ranked.index if s not in keep][:sl["top_n"] - len(keep)]
                 held[k] = set(keep + new)
-                for s in held[k]:
+                for s in keep + new:                 # rank order, so every run gives the same result
                     weights[s] = weights.get(s, 0.0) + sl["weight"] / len(held[k])
             target = list(weights)
 

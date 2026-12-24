@@ -67,6 +67,18 @@ The per-day `reports/scan_<date>.*` files are deleted once that day's scan has g
 Telegram (kept only if the send failed). Turn this off with `output.delete_daily_reports: false`.
 Percentages and rules live under `tracker:` in `config.yaml`.
 
+## India momentum paper portfolio
+
+A second India strategy, separate from the daily scan. Once a month it holds the 30 strongest Nifty 500 stocks
+(6- and 12-month momentum) in equal parts, or cash when the Nifty 50 closes below its 200 DMA.
+
+- **Track it here:** `reports/momentum.html`, or `reports/momentum.csv` (holdings and sales) and
+  `reports/momentum_value.csv` (daily value next to the Nifty and an equal-weight portfolio of all the stocks).
+- **When:** the **Momentum paper portfolio** workflow updates it on weekdays after the close. It trades only on
+  the first session of a month. By hand: `python run_momentum.py`.
+- **Rules:** `momentum` and `rotation` in `config.yaml`. The code picks the same trades as the backtest.
+- **Research behind it:** `experiments_india_members.yaml` tests it with the real past Nifty 500 lists.
+
 ## US market (S&P 500 + Nasdaq 100, paper trades)
 
 The same breakout and retest rules run on US stocks through `config_us.yaml`, which lists only what
