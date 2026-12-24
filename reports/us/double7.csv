@@ -1,0 +1,2 @@
+id,symbol,company,industry,status,signal_date,rsi2,entry_date,entry_price,last_date,last_close,current_pct,exit_date,exit_price,result,pnl_pct,pnl_after_cost_pct,index_pct,days_held
+1,CLX,Clorox,Consumer Staples,BUY_NEXT_OPEN,2026-12-23,7.0,,,2026-12-23,103.7,,,,,,,,
