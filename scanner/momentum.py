@@ -79,6 +79,7 @@ def run_momentum(feats: dict[str, pd.DataFrame], benchmarks: dict[str, pd.DataFr
     tables = score_tables(feats, cfg, {sl["score"] for sl in sleeves})
     scores = next(iter(tables.values()))
     close = pd.DataFrame({s: f["close"] for s, f in feats.items()}).sort_index().ffill(limit=5)
+    last = close.ffill()          # a held stock that stops trading is worth its last price until it is sold
     open_ = pd.DataFrame({s: f["open"] for s, f in feats.items()}).reindex(close.index)
     dates = close.index
     nifty = benchmarks[cfg["market"].get("primary_benchmark", "nifty50")]["Close"].astype(float).reindex(dates).ffill()
@@ -123,7 +124,7 @@ def run_momentum(feats: dict[str, pd.DataFrame], benchmarks: dict[str, pd.DataFr
 
             def px(s):
                 p = open_.at[d, s]
-                return p if np.isfinite(p) else close[s].loc[:d].iloc[-2]
+                return p if np.isfinite(p) else last[s].loc[:d].iloc[-2]
             value = cash + sum(n * px(s) for s, n in shares.items())
             traded = 0.0
             for s in list(shares):                       # sells and trims first
@@ -150,8 +151,7 @@ def run_momentum(feats: dict[str, pd.DataFrame], benchmarks: dict[str, pd.DataFr
                 traded += buy
             log.append({"date": d.date().isoformat(), "holdings": len(shares), "in_cash": in_cash,
                         "turnover_pct": round(100 * traded / value, 1) if value else 0.0})
-        eq[d] = cash + sum(n * close.at[d, s] for s, n in shares.items()
-                           if np.isfinite(close.at[d, s]))
+        eq[d] = cash + sum(n * last.at[d, s] for s, n in shares.items())
 
     equity = pd.Series(eq)
     out = {"strategy": _series_stats(equity),
