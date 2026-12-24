@@ -3,7 +3,7 @@
 Signals use the close; every buy and sell happens at the next session's open.
   rsi2     buy: close > 200 DMA and RSI(2) < 10. Sell: close > 5 DMA, or after `max_hold` sessions.
   double7  buy: close > 200 DMA and a 7-day closing low. Sell: a 7-day closing high.
-No stoploss: the published rules have none. The account is split into `slots` equal parts; when there are
+No stoploss: the published rules have none (target_pct / stoploss_pct add one, for research). The account is split into `slots` equal parts; when there are
 more signals than free slots, the lowest RSI(2) goes first. Idle cash earns momentum.cash_yield_pct.
 """
 import numpy as np
@@ -12,6 +12,7 @@ import pandas as pd
 from .filters import rs_rank_table
 from .indicators import rsi, sma
 from .momentum import _series_stats
+from .trade_stats import bar_exit, halves, net_pct, trade_stats
 
 DEFAULTS = {"rule": "rsi2", "slots": 10, "max_hold": 10, "min_rs_rank": 0}
 
@@ -65,6 +66,8 @@ def run_dips(feats: dict, cfg: dict, settings: dict, dates_from: pd.Timestamp | 
         dates = dates[dates >= dates_from]
     col = {x: j for j, x in enumerate(close.columns)}
     O, C = open_.to_numpy(float), close.ffill().to_numpy(float)
+    H, L = (pd.DataFrame({x: f[k] for x, f in feats.items()}).reindex(close.index).to_numpy(float) if k in
+            next(iter(feats.values())) else O for k in ("high", "low"))
     B, S, R = buy.to_numpy(bool), sell.to_numpy(bool), r2.to_numpy(float)
     names = list(close.columns)
     cash_r = (1 + cfg["momentum"].get("cash_yield_pct", 0) / 100) ** (1 / 252) - 1
@@ -79,9 +82,8 @@ def run_dips(feats: dict, cfg: dict, settings: dict, dates_from: pd.Timestamp | 
             due = S[i - 1, j] or (s["rule"] == "rsi2" and i - h["i"] >= s["max_hold"])
             if i > h["i"] and due and np.isfinite(O[i, j]):
                 cash += h["n"] * O[i, j] * (1 - side)
-                gross = O[i, j] / h["px"] - 1
                 trades.append({"symbol": x, "bought": close.index[h["i"]], "sold": close.index[i],
-                               "net_pct": ((1 + gross) * (1 - side) / (1 + side) - 1) * 100, "bars": i - h["i"]})
+                               "net_pct": net_pct(h["px"], O[i, j], side), "bars": i - h["i"], "reason": "signal"})
                 del held[x]
         free = s["slots"] - len(held)
         if free > 0:
@@ -94,22 +96,22 @@ def run_dips(feats: dict, cfg: dict, settings: dict, dates_from: pd.Timestamp | 
                     break
                 held[names[j]] = {"i": i, "px": O[i, j], "n": spend / (1 + side) / O[i, j]}
                 cash -= spend
+        if s.get("target_pct") or s.get("stoploss_pct"):
+            for x in list(held):
+                h, j = held[x], col[x]
+                hit = bar_exit(h["px"], O[i, j], H[i, j], L[i, j], s.get("target_pct"), s.get("stoploss_pct"))
+                if hit:
+                    cash += h["n"] * hit[0] * (1 - side)
+                    trades.append({"symbol": x, "bought": close.index[h["i"]], "sold": close.index[i],
+                                   "net_pct": net_pct(h["px"], hit[0], side), "bars": i - h["i"], "reason": hit[1]})
+                    del held[x]
         inv = sum(h["n"] * C[i, col[x]] for x, h in held.items())
         eq[close.index[i]] = cash + inv
         used.append(inv / (cash + inv))
     equity, t = pd.Series(eq), pd.DataFrame(trades)
 
-    def stats(d):
-        if d.empty:
-            return {"trades": 0}
-        p = d["net_pct"]
-        return {"trades": len(d), "win_rate_pct": round(100 * float((p > 0).mean()), 1),
-                "avg_pct": round(float(p.mean()), 2), "avg_win_pct": round(float(p[p > 0].mean()), 2),
-                "avg_loss_pct": round(float(p[p <= 0].mean()), 2), "worst_pct": round(float(p.min()), 1),
-                "avg_bars": round(float(d["bars"].mean()), 1)}
-    mid = equity.index[0] + (equity.index[-1] - equity.index[0]) / 2
-    halves = [stats(t[t["bought"] < mid]), stats(t[t["bought"] >= mid])] if len(t) else [stats(t)] * 2
-    return {"overall": stats(t), "first_half": halves[0], "second_half": halves[1],
+    h1, h2 = halves(t, equity.index[0], equity.index[-1])
+    return {"overall": trade_stats(t), "first_half": h1, "second_half": h2, "open_at_end": len(held),
             "account": _series_stats(equity), "invested_pct": round(100 * float(np.mean(used)), 1),
             "period": [equity.index[0].date().isoformat(), equity.index[-1].date().isoformat()],
             "cost_pct": round(side * 200, 3), "settings": s, "trades_df": t}

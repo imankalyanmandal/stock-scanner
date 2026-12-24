@@ -13,6 +13,7 @@ import pandas as pd
 
 from .filters import momentum_scores
 from .indicators import sma
+from .trade_stats import bar_exit, halves, net_pct, trade_stats
 
 
 def _series_stats(eq: pd.Series) -> dict:
@@ -99,6 +100,14 @@ def run_momentum(feats: dict[str, pd.DataFrame], benchmarks: dict[str, pd.DataFr
     cash, shares = 1.0, {}
     held = [set() for _ in sleeves]          # what each sleeve currently owns
     eq, log = {}, []
+    tp_pct, sl_pct = mc.get("target_pct"), mc.get("stoploss_pct")      # research only: exits between rebalances
+    high, low = (pd.DataFrame({s: f[k] for s, f in feats.items()}).reindex(close.index) for k in ("high", "low"))
+    book, trades = {}, []                    # average buying price per holding, and finished trades
+
+    def finish(s, price, day, reason):
+        b = book.pop(s)
+        trades.append({"symbol": s, "bought": b["bought"], "sold": day, "net_pct": net_pct(b["avg"], price, side),
+                       "bars": dates.get_loc(day) - dates.get_loc(b["bought"]), "reason": reason})
     first = dates.get_loc(sig_dates[0]) + 1
     for d in dates[first:]:
         cash *= 1 + cash_r
@@ -138,6 +147,7 @@ def run_momentum(feats: dict[str, pd.DataFrame], benchmarks: dict[str, pd.DataFr
                     shares[s] = want / p
                     if shares[s] <= 0:
                         del shares[s]
+                        finish(s, p, d, "cash rule" if in_cash else "rank")
             for s in target:                             # then buys
                 p = px(s)
                 if not np.isfinite(p) or p <= 0:
@@ -146,15 +156,29 @@ def run_momentum(feats: dict[str, pd.DataFrame], benchmarks: dict[str, pd.DataFr
                 if buy <= 0:
                     continue
                 buy = min(buy, cash / (1 + side))
-                shares[s] = shares.get(s, 0.0) + buy / p
+                n0 = shares.get(s, 0.0)
+                shares[s] = n0 + buy / p
+                b = book.setdefault(s, {"avg": p, "bought": d})
+                b["avg"] = (b["avg"] * n0 + p * buy / p) / shares[s]
                 cash -= buy * (1 + side)
                 traded += buy
             log.append({"date": d.date().isoformat(), "holdings": len(shares), "in_cash": in_cash,
                         "turnover_pct": round(100 * traded / value, 1) if value else 0.0})
+        if tp_pct or sl_pct:
+            for s in list(shares):
+                hit = bar_exit(book[s]["avg"], *(float(t.at[d, s]) for t in (open_, high, low)), tp_pct, sl_pct)
+                if hit:                       # stays in cash until the next monthly rebalance
+                    cash += shares.pop(s) * hit[0] * (1 - side)
+                    finish(s, hit[0], d, hit[1])
+                    for h in held:
+                        h.discard(s)
         eq[d] = cash + sum(n * last.at[d, s] for s, n in shares.items())
 
     equity = pd.Series(eq)
+    tdf = pd.DataFrame(trades)
+    h1, h2 = halves(tdf, equity.index[0], equity.index[-1])
     out = {"strategy": _series_stats(equity),
+           "trades": trade_stats(tdf), "trades_first_half": h1, "trades_second_half": h2, "open_at_end": len(shares),
            "rebalances": len(log),
            "months_in_cash_pct": round(100 * sum(x["in_cash"] for x in log) / len(log), 1),
            "avg_turnover_pct": round(float(np.mean([x["turnover_pct"] for x in log])), 1),
