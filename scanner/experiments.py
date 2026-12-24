@@ -4,7 +4,6 @@ Variants are config overrides (deep-merged into config.yaml) listed in experimen
 Each breakout variant also reports expectancy for the first and second half of the
 period separately: a change that only helps in one half is probably noise.
 """
-import copy
 import json
 import logging
 from datetime import date
@@ -13,21 +12,15 @@ from pathlib import Path
 import pandas as pd
 
 from .backtest import run_backtest
+from .config import deep_merge
 from .data import download_prices
 from .momentum import run_momentum
-from .pipeline import load_market_data, market_symbols
+from .pipeline import load_market_data, market_symbols, price_args
 from .trade import trade_stats
 from .filters import liquidity_requirements
 from .universe import load_universe
 
 log = logging.getLogger(__name__)
-
-
-def deep_merge(base: dict, over: dict) -> dict:
-    out = copy.deepcopy(base)
-    for k, v in (over or {}).items():
-        out[k] = deep_merge(out[k], v) if isinstance(v, dict) and isinstance(out.get(k), dict) else v
-    return out
 
 
 def _subset(universe: pd.DataFrame, cfg: dict) -> pd.DataFrame:
@@ -56,7 +49,8 @@ def run_experiments(cfg: dict, spec: dict, universe: pd.DataFrame | None = None,
         universe = universe.head(limit)
     symbols = universe["symbol"].tolist()
     if prices is None:
-        prices = download_prices(symbols + market_symbols(cfg), period=period)
+        prices = download_prices(symbols + market_symbols(cfg), period=period,
+                                 **price_args(cfg))
     cfg = deep_merge(cfg, {"backtest": {"period": period}})
 
     breakout, errors = {}, {}

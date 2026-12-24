@@ -1,0 +1,91 @@
+# US market scan (S&P 500 + Nasdaq 100), paper trades only.
+# Same rules as config.yaml. Only the differences live here; anything not listed is inherited, so a
+# rule changed in config.yaml changes in the US scan too.
+#   python run_scan.py --config config_us.yaml --no-notify
+
+extends: config.yaml
+replace: [universe.liquidity_overrides, market.benchmarks, macro.markets]
+
+universe:
+  indexes: [sp500, nasdaq100]       # sp500 first: its sector names win for stocks in both
+  exclude_file: data/us/exclude.csv # optional: symbol,reason
+
+data:
+  symbol_suffix: ""                 # Yahoo uses plain tickers for US stocks (India: .NS)
+  delivery: false                   # NSE-only data
+
+market:
+  region: US                        # news edition, prompts and keywords
+  currency: "$"
+  benchmarks:
+    sp500: "^GSPC"
+    nasdaq100: "^NDX"
+  primary_benchmark: sp500          # under its 50 DMA = weak market
+  rs_benchmark: sp500
+  vix_symbol: "^VIX"
+  vix_label: VIX
+  timezone: America/New_York
+  data_ready_hour: 17               # 5 PM New York: today's session counts as complete
+  turnover_unit: 1000000            # turnover below is in $ million (India: crore)
+  # NYSE / Nasdaq full-day closures. Update each December from nyse.com/markets/hours-calendars
+  holidays: [2026-12-25, 2027-01-01, 2027-01-18, 2027-02-15, 2027-03-26, 2027-05-31, 2027-06-18,
+             2027-07-05, 2027-09-06, 2027-11-25, 2027-12-24]
+
+gates:
+  min_price: 10                     # dollars
+  min_median_turnover_cr: 50        # $ million a day (see market.turnover_unit)
+  min_avg_volume: 200000
+
+exits:                              # backtest and journal use the paper-trade exits too
+  mode: fixed
+  target_pct: 30
+  stoploss_pct: 10
+  cost_pct: 0.5                     # backtest only. ASSUMPTION: brokerage + currency conversion; set your broker's
+
+sizing:
+  capital: 10000                    # dollars; only used for the quantity shown in the scan report
+
+tracker:                            # the paper trades: reports/us/trades.csv
+  target_pct: 30
+  stoploss_pct: 10
+  path: reports/us/trades
+  title: US paper trades
+  adjust_splits: true               # a stock split mid-trade must not look like a stoploss
+
+news:
+  sources: {bse: false, google: true}
+
+macro:
+  queries:
+    - Federal Reserve interest rates
+    - Wall Street stocks
+    - crude oil prices
+    - US tariffs
+    - war geopolitical tensions
+    - US inflation jobs report
+    - China economy
+    - global recession
+  markets:
+    sp500: "^GSPC"
+    nasdaq: "^IXIC"
+    brent: "BZ=F"
+    us10y: "^TNX"
+    dxy: "DX-Y.NYB"
+    nikkei: "^N225"
+    hangseng: "^HSI"
+
+results: {enabled: false}           # NSE filings; US earnings dates come from Yahoo
+ownership: {enabled: false}         # NSE filings
+deals: {enabled: false}             # NSE bulk/block deals
+holdings_news: {enabled: false}
+
+journal:
+  path: data/us/journal.csv
+  state_path: data/us/state.json
+
+notify:
+  telegram: {enabled: false}        # CSV only
+
+output:
+  dir: reports/us
+  data_dir: data/us

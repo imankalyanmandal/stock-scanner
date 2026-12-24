@@ -30,6 +30,12 @@ def market_symbols(cfg: dict) -> list[str]:
     return list(mk["benchmarks"].values()) + ([mk["vix_symbol"]] if mk.get("vix_symbol") else [])
 
 
+def price_args(cfg: dict) -> dict:
+    """Extra download_prices() arguments for markets other than NSE."""
+    sfx = cfg["data"].get("symbol_suffix", ".NS")
+    return {} if sfx == ".NS" else {"suffix": sfx}
+
+
 def load_market_data(cfg: dict, symbols: list[str], period: str, prices: dict | None = None,
                      liquidity: dict | None = None, cutoff=None):
     """Download prices (unless given) and build features. Returns (feats, benchmarks, vix_close).
@@ -41,16 +47,17 @@ def load_market_data(cfg: dict, symbols: list[str], period: str, prices: dict | 
     bench_syms = mk["benchmarks"]
     vix_sym = mk.get("vix_symbol")
     prices = dict(prices) if prices is not None else \
-        download_prices(symbols + market_symbols(cfg), period=period)
+        download_prices(symbols + market_symbols(cfg), period=period, **price_args(cfg))
     if cutoff is not None:
         cut = pd.Timestamp(cutoff)
         prices = {k: v[v.index <= cut] for k, v in prices.items()}
     benchmarks = {k: prices.pop(v) for k, v in bench_syms.items() if v in prices}
     vix_df = prices.pop(vix_sym, None) if vix_sym else None
-    if "nifty50" not in benchmarks:
-        raise RuntimeError("Nifty 50 benchmark data missing; cannot judge the market")
-    rs_key = mk.get("rs_benchmark", "nifty50")
-    rs_close = benchmarks.get(rs_key, benchmarks["nifty50"])["Close"]
+    main = mk.get("primary_benchmark", "nifty50")
+    if main not in benchmarks:
+        raise RuntimeError(f"{main} benchmark data missing; cannot judge the market")
+    rs_key = mk.get("rs_benchmark", main)
+    rs_close = benchmarks.get(rs_key, benchmarks[main])["Close"]
     feats = {}
     for s in symbols:
         if s in prices:
@@ -77,22 +84,38 @@ def _vix_at(vix, ts):
     return float(v.iloc[-1]) if len(v) else None
 
 
-def tracker_prices(trades: list[dict], feats: dict) -> dict:
+def tracker_prices(trades: list[dict], feats: dict, cfg: dict | None = None) -> dict:
     """Daily bars for every active tracked stock; downloads any that fell out of the universe."""
     want = {r["symbol"] for r in trades if r["status"] in T.ACTIVE}
     out = {s: feats[s] for s in want if s in feats}
     missing = sorted(want - set(out))
     if missing:
         try:
-            raw = download_prices(missing, period="6mo")
+            raw = download_prices(missing, period="6mo", **(price_args(cfg) if cfg else {}))
             out.update({s: RT.with_indicators(df.rename(columns=str.lower)) for s, df in raw.items()})
         except Exception as e:  # noqa: BLE001 - tracking must never break the scan
             log.warning("tracker: price download failed for %s: %s", missing, e)
     return out
 
 
+def use_fixed_levels(p: dict, cfg: dict) -> None:
+    """exits.mode fixed: show and size the trade with the stop and target it will really use."""
+    ex = cfg["exits"]
+    if ex.get("mode", "rules") != "fixed":
+        return
+    p["stop"] = p["trigger"] * (1 - ex["stoploss_pct"] / 100)
+    p["t1"] = p["trigger"] * (1 + ex["target_pct"] / 100)
+    p["risk_per_share"] = p["trigger"] - p["stop"]
+    if p.get("atr"):
+        p["stop_atr"] = p["risk_per_share"] / p["atr"]
+
+
 def exit_plan_text(p: dict, cfg: dict) -> str:
     ex = cfg["exits"]
+    if ex.get("mode", "rules") == "fixed":
+        return (f"Buy-stop {p['trigger']:.2f} (skip if it opens above {p['max_entry']:.2f}). "
+                f"Sell all at {p['t1']:.2f} (+{ex['target_pct']:g}%) or {p['stop']:.2f} "
+                f"(-{ex['stoploss_pct']:g}%), whichever comes first.")
     return (f"Buy-stop {p['trigger']:.2f} (skip if it opens above {p['max_entry']:.2f}). "
             f"Stop {p['stop']:.2f}. Book {ex['partial_pct']}% at {p['t1']:.2f} "
             f"({ex['partial_r']:g}R), move stop to entry, trail the rest on a close below "
@@ -130,7 +153,7 @@ def run(cfg: dict, with_news: bool = True, limit: int | None = None, force: bool
         def can_buy(ts):
             return regime_at(_bench_at(benchmarks, ts), breadth.get(ts, math.nan), _vix_at(vix, ts),
                              cfg)["allow_new_longs"]
-        T.update(trades, tracker_prices(trades, feats), cfg, cutoff=expected, can_buy=can_buy)
+        T.update(trades, tracker_prices(trades, feats, cfg), cfg, cutoff=expected, can_buy=can_buy)
     stale = pd.Timestamp(session).date() < expected
 
     regime = regime_at(_bench_at(benchmarks, last_ts),
@@ -162,7 +185,7 @@ def run(cfg: dict, with_news: bool = True, limit: int | None = None, force: bool
         {"industry": info.at[s, "industry"],
          "above50": bool(f["close"].iloc[-1] > f["sma50"].iloc[-1])} for s, f in current.items()])
 
-    delivery = fetch_delivery(date.fromisoformat(session))
+    delivery = fetch_delivery(date.fromisoformat(session)) if cfg["data"].get("delivery", True) else {}
     passed, rejected = [], []
     for s in symbols:
         if s not in feats:
@@ -206,7 +229,8 @@ def run(cfg: dict, with_news: bool = True, limit: int | None = None, force: bool
     survivors = []
     for p in passed:
         p["events"] = upcoming_events(p["symbol"], ref,
-                                      max(ecfg["earnings_window_days"], ecfg["dividend_flag_days"]))
+                                      max(ecfg["earnings_window_days"], ecfg["dividend_flag_days"]),
+                                      *price_args(cfg).values())
         if nse_cal is not None:
             p["events"] = [e for e in p["events"] if e["type"] != "earnings"] + [
                 {"type": "earnings", "date": d, "source": "nse"}
@@ -241,7 +265,8 @@ def run(cfg: dict, with_news: bool = True, limit: int | None = None, force: bool
     ncfg = cfg["news"]
     news_on = with_news and ncfg.get("enabled", False)
     vetoed, checked = [], set()
-    codes = bse_code_map(out_cfg["data_dir"]) if news_on and survivors else {}
+    codes = bse_code_map(out_cfg["data_dir"]) if news_on and survivors \
+        and ncfg.get("sources", {}).get("bse", True) else {}
     while True:
         gone = {id(v) for v in vetoed}
         chosen, dropped = choose([p for p in survivors if id(p) not in gone])
@@ -267,6 +292,8 @@ def run(cfg: dict, with_news: bool = True, limit: int | None = None, force: bool
         rejected += dropped
     picks, watchlist = ([], chosen) if blocked else (chosen, [])
 
+    for p in picks + watchlist + vetoed:
+        use_fixed_levels(p, cfg)
     for p in picks + vetoed:
         p.update(size_position(p["trigger"], p["stop"], cfg, regime["size_mult"]))
         p["exit_plan"] = exit_plan_text(p, cfg)
@@ -315,6 +342,8 @@ def run(cfg: dict, with_news: bool = True, limit: int | None = None, force: bool
     result = {"session": session, "regime": regime, "picks": picks, "watchlist": watchlist,
               "rejected": rejected, "universe_size": len(symbols), "evaluated": len(current),
               "passed_gates": len(passed), "min_score": cfg["selection"]["min_score"],
+              "currency": cfg["market"].get("currency", "₹"),
+              "vix_label": cfg["market"].get("vix_label", "India VIX"),
               "duplicate": duplicate, "note": " ".join(notes), "macro": gm,
               "stale": {"session": session, "expected": expected.isoformat()} if stale else None,
               "news_vetoed": [{"symbol": p["symbol"], "company": p["company"],

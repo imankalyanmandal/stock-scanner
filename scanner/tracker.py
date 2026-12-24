@@ -124,6 +124,28 @@ def _close_trade(r: dict, price: float, day: str, status: str, held: int) -> Non
              alerted=False)
 
 
+def _adjust_for_split(r: dict, f) -> None:
+    """Rescale a trade's levels when the stock split since the last run (tracker.adjust_splits).
+
+    Yahoo rewrites the whole price history after a split, so the close stored for `last_date` no longer
+    matches. Small differences (dividends, data fixes) are left alone.
+    """
+    if not r.get("last_date") or not r.get("last_close"):
+        return
+    ts = pd.Timestamp(r["last_date"])
+    if ts not in f.index or not float(f.at[ts, "close"]) > 0:
+        return
+    k = float(f.at[ts, "close"]) / float(r["last_close"])
+    if 0.8 < k < 1.25:
+        return
+    log.info("tracker: %s split, levels x %.4f", r["symbol"], k)
+    for c in ("buy_above", "skip_above", "entry_price", "target", "stoploss", "last_close", "level", "retest_low"):
+        if r.get(c) is not None:
+            r[c] = round(float(r[c]) * k, 2)
+    if r.get("level_atr") is not None:
+        r["level_atr"] = round(float(r["level_atr"]) * k, 4)
+
+
 def update(rows: list[dict], prices: dict, cfg: dict, cutoff=None, can_buy=None) -> list[dict]:
     """Walk each active trade forward over sessions it hasn't seen yet.
 
@@ -143,6 +165,8 @@ def update(rows: list[dict], prices: dict, cfg: dict, cutoff=None, can_buy=None)
         if f is None or not len(f):
             log.warning("tracker: no prices for %s", r["symbol"])
             continue
+        if s.get("adjust_splits"):
+            _adjust_for_split(r, f)
         seen = pd.Timestamp(r.get("last_date") or r["recommended_on"])
         bars = f[f.index > seen]
         if cut is not None:
@@ -380,10 +404,12 @@ def render_html(rows: list[dict], s: dict) -> str:
         f"{_pct_cell(v['total_pnl_pct'] if v['closed'] else None)}</tr>"
         for k, v in by_strategy(rows).items()) or '<tr><td colspan="8" class="empty">No paper trades yet</td></tr>'
 
+    title = e(s.get("title") or "Swing trades tracker")
+    source = "picked by the scan" if s.get("title") else "recommended on Telegram"
     updated = datetime.now().strftime("%d %b %Y, %H:%M")
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Swing trades tracker</title>
+<title>{title}</title>
 <style>
 :root{{--bg:#f6f7f9;--panel:#fff;--ink:#1b1f24;--mute:#6b7280;--line:#e5e7eb;--up:#0f8a4b;--down:#c2352b;
 --wait:#b7791f;--open:#2563eb;--chip:#f1f3f6}}
@@ -423,8 +449,8 @@ border:2px solid var(--panel);transform:translate(-50%,-50%)}}
 .barlbl{{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:4px}}
 .foot{{color:var(--mute);font-size:12px;margin-top:26px}}
 </style></head><body><div class="wrap">
-<h1>Swing trades tracker</h1>
-<div class="sub">Paper trades: every stock recommended on Telegram, tracked from buy to exit · updated {updated}</div>
+<h1>{title}</h1>
+<div class="sub">Paper trades: every stock {source}, tracked from buy to exit · updated {updated}</div>
 <div class="rules"><span>Breakout: buy the breakout</span><span>Retest: wait for the breakout level to hold</span><span>Target +{s['target_pct']:g}%</span>
 <span>Stoploss −{s['stoploss_pct']:g}%</span><span>Breakout cancelled if not bought in {s['wait_sessions']} sessions</span></div>
 <div class="cards">{cards}</div>

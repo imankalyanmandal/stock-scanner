@@ -81,7 +81,7 @@ def run_momentum(feats: dict[str, pd.DataFrame], benchmarks: dict[str, pd.DataFr
     close = pd.DataFrame({s: f["close"] for s, f in feats.items()}).sort_index().ffill(limit=5)
     open_ = pd.DataFrame({s: f["open"] for s, f in feats.items()}).reindex(close.index)
     dates = close.index
-    nifty = benchmarks["nifty50"]["Close"].astype(float).reindex(dates).ffill()
+    nifty = benchmarks[cfg["market"].get("primary_benchmark", "nifty50")]["Close"].astype(float).reindex(dates).ffill()
     nifty200 = sma(nifty, 200)
 
     per = pd.Series(dates.to_period("M"), index=dates)
