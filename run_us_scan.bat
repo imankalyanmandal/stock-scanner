@@ -4,6 +4,7 @@ set PYTHONUTF8=1
 python -m pip install -q -r requirements.txt || goto :fail
 python run_scan.py --config config_us.yaml || goto :fail
 start "" "reports\us\trades.html"
+start "" "reports\us\double7.html"
 pause
 exit /b 0
 :fail

@@ -30,19 +30,20 @@ def only_after_joining(feats: dict, joined: dict) -> dict:
     return out
 
 
-def run_dips(feats: dict, cfg: dict, settings: dict, dates_from: pd.Timestamp | None = None) -> dict:
-    s = {**DEFAULTS, **settings}
+def signals(feats: dict, cfg: dict, s: dict) -> dict[str, pd.DataFrame]:
+    """dates x symbols tables: open, close, buy, sell and RSI(2). Shared by the backtest and the paper trades."""
     g = cfg["gates"]
-    side = float(s.get("cost_pct", cfg["exits"]["cost_pct"])) / 200
-    frame = lambda k: pd.DataFrame({x: f[k] for x, f in feats.items()}).sort_index()   # noqa: E731
-    close, open_ = frame("close"), frame("open")
+
+    def frame(k):
+        return pd.DataFrame({x: f[k] for x, f in feats.items()}).sort_index()
+    close = frame("close")
     r2 = pd.DataFrame({x: rsi(f["close"], 2) for x, f in feats.items()}).reindex(close.index)
-    sm5 = pd.DataFrame({x: sma(f["close"], 5) for x, f in feats.items()}).reindex(close.index)
     ok = (close >= g["min_price"]) & (frame("turnover_med20_cr") >= frame("req_turnover_cr")) \
         & (frame("vol_avg20") >= frame("req_avg_volume")) & (close > frame("sma200"))
-    if s["min_rs_rank"]:
+    if s.get("min_rs_rank"):
         ok &= rs_rank_table(feats, cfg).reindex(close.index) >= s["min_rs_rank"]
     if s["rule"] == "rsi2":
+        sm5 = pd.DataFrame({x: sma(f["close"], 5) for x, f in feats.items()}).reindex(close.index)
         buy, sell = ok & (r2 < 10), close > sm5
     elif s["rule"] == "double7":
         lo = pd.DataFrame({x: f["close"].rolling(7).min() for x, f in feats.items()}).reindex(close.index)
@@ -50,6 +51,14 @@ def run_dips(feats: dict, cfg: dict, settings: dict, dates_from: pd.Timestamp | 
         buy, sell = ok & (close <= lo), close >= hi
     else:
         raise ValueError(f"unknown rule {s['rule']!r}")
+    return {"open": frame("open"), "close": close, "buy": buy, "sell": sell, "rsi2": r2}
+
+
+def run_dips(feats: dict, cfg: dict, settings: dict, dates_from: pd.Timestamp | None = None) -> dict:
+    s = {**DEFAULTS, **settings}
+    side = float(s.get("cost_pct", cfg["exits"]["cost_pct"])) / 200
+    t = signals(feats, cfg, s)
+    open_, close, buy, sell, r2 = t["open"], t["close"], t["buy"], t["sell"], t["rsi2"]
 
     dates = close.index[cfg["backtest"]["warmup_bars"]:]
     if dates_from is not None:
@@ -103,4 +112,4 @@ def run_dips(feats: dict, cfg: dict, settings: dict, dates_from: pd.Timestamp | 
     return {"overall": stats(t), "first_half": halves[0], "second_half": halves[1],
             "account": _series_stats(equity), "invested_pct": round(100 * float(np.mean(used)), 1),
             "period": [equity.index[0].date().isoformat(), equity.index[-1].date().isoformat()],
-            "cost_pct": round(side * 200, 3), "settings": s}
+            "cost_pct": round(side * 200, 3), "settings": s, "trades_df": t}

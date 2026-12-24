@@ -23,6 +23,7 @@ def _us_cfg(tmp_path):
     cfg["output"].update(dir=str(tmp_path / "us"), data_dir=str(tmp_path / "data"))
     cfg["journal"] = {"path": str(tmp_path / "j.csv"), "state_path": str(tmp_path / "s.json")}
     cfg["tracker"]["path"] = str(tmp_path / "us" / "trades")
+    cfg["double7"]["path"] = str(tmp_path / "us" / "double7")
     cfg["macro"]["enabled"] = cfg["news"]["enabled"] = False
     cfg["gates"]["min_avg_volume"] = 100000
     return cfg

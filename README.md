@@ -72,9 +72,14 @@ Percentages and rules live under `tracker:` in `config.yaml`.
 The same breakout and retest rules run on US stocks through `config_us.yaml`, which lists only what
 differs from `config.yaml`. The two markets keep separate files, so neither affects the other.
 
-- **Track it here:** `reports/us/trades.csv` (and `trades.html`, the readable view).
-- **Exits:** target +30%, stoploss −10% (`tracker` and `exits` in `config_us.yaml`; change both together).
-- **When:** the **US stock scan** workflow, 9:50 AM IST Tue–Sat, after the US close. Backup run at 12:50 PM.
+- **Track it here:** `reports/us/trades.csv` for breakouts and retests, `reports/us/double7.csv` for Double 7s.
+  Each has an `.html` readable view.
+- **Breakout and retest exits:** target +30%, stoploss −10% (`tracker` and `exits` in `config_us.yaml`; change both together).
+- **Double 7s:** buy a stock above its 200 DMA that closes at a 7-day low, sell when it closes at a 7-day high.
+  Both happen at the next open. No stoploss and no market filter, as published and as backtested; at most
+  10 trades at once, lowest RSI(2) first. If a day is missed, the next run replays it.
+- **When:** the **US stock scan** workflow runs once per US session, planned for 3:50 AM IST Tue–Sat with backups
+  at 6:50 and 9:50 AM. GitHub often starts jobs hours late; anything before the US open (evening in India) is fine.
 - **By hand:** `python run_scan.py --config config_us.yaml`, or double-click `run_us_scan.bat` on Windows.
 - **Backtest:** `python backtest.py --config config_us.yaml`, or the Backtest workflow with market `us`.
 - **Experiments:** `python experiments.py --config config_us.yaml --spec experiments_us.yaml`, or the

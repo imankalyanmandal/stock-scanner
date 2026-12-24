@@ -132,6 +132,12 @@ def main() -> None:
         print(f"Tracker: {t['open']} open, {t['waiting']} waiting, {t['closed']} closed, "
               f"total {t['total_pnl_pct']:+.2f}%  ->  {T.settings(cfg)['path']}.{{csv,json,html}}")
 
+    d7 = res.get("double7")
+    if d7:
+        t = d7["summary"]
+        print(f"Double 7s: {t['open']} open, {t['to_buy']} to buy, {t['to_sell']} to sell at the next open, "
+              f"{t['closed']} closed, win {t['win_rate_pct']}%  ->  {d7['path']}.{{csv,json,html}}")
+
 
 if __name__ == "__main__":
     main()

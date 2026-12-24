@@ -95,6 +95,7 @@ def run_experiments(cfg: dict, spec: dict, universe: pd.DataFrame | None = None,
             try:
                 use = only_after_joining(feats, joined) if over.get("joined_only") else feats
                 dips[name] = run_dips(use, cfg, over)
+                dips[name].pop("trades_df")
             except Exception as e:
                 log.exception("variant %s failed", name)
                 errors[name] = f"{type(e).__name__}: {e}"

@@ -53,8 +53,13 @@ tracker:                            # the paper trades: reports/us/trades.csv
   target_pct: 30
   stoploss_pct: 10
   path: reports/us/trades
-  title: US paper trades
+  title: US breakout and retest paper trades
   adjust_splits: true               # a stock split mid-trade must not look like a stoploss
+
+double7:                            # second strategy, tracked on its own: reports/us/double7.csv
+  enabled: true                     # buy a 7-day closing low above the 200 DMA, sell a 7-day closing high
+  slots: 10                         # at most this many trades at once, 10% of the account each
+  path: reports/us/double7          # P&L after costs uses exits.cost_pct
 
 news:
   sources: {bse: false, google: true}
