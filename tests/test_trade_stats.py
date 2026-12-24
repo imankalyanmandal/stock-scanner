@@ -28,10 +28,10 @@ def test_period():
 
 
 def test_momentum_trades_and_stops(tmp_path):
-    cfg, raw, bench, _ = _setup(tmp_path)
+    cfg, raw, bench, _ = _setup(tmp_path, regime=False)
     feats = _feats(raw, bench, cfg)
     base = run_momentum(feats, bench, cfg)
-    assert base["trades"]["trades"] > 5 and set(base["trades"]["exits"]) <= {"rank", "cash rule"}
+    assert base["trades"]["trades"] > 5 and set(base["trades"]["exits"]) == {"rank"}
     c = copy.deepcopy(cfg)
     c["momentum"].update(target_pct=10, stoploss_pct=5, cost_pct=0)
     r = run_momentum(feats, bench, c)
