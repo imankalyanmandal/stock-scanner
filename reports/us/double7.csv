@@ -1,2 +1,3 @@
 id,symbol,company,industry,status,signal_date,rsi2,entry_date,entry_price,last_date,last_close,current_pct,exit_date,exit_price,result,pnl_pct,pnl_after_cost_pct,index_pct,days_held
-1,CLX,Clorox,Consumer Staples,BUY_NEXT_OPEN,2026-12-23,7.0,,,2026-12-23,103.7,,,,,,,,
+1,CLX,Clorox,Consumer Staples,OPEN,2026-12-23,7.0,2026-12-24,104.38,2026-12-24,105.84,1.4,,,,,,,0.0
+2,TGT,Target Corporation,Consumer Staples,BUY_NEXT_OPEN,2026-12-24,15.9,,,2026-12-24,157.95,,,,,,,,
