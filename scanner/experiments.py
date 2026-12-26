@@ -45,6 +45,9 @@ def run_experiments(cfg: dict, spec: dict, universe: pd.DataFrame | None = None,
                     prices: dict | None = None, limit: int | None = None,
                     out_dir: str | None = None) -> dict:
     period = spec.get("period", cfg["backtest"]["period"])
+    cfg = deep_merge(cfg, spec.get("config") or {})
+    if spec.get("benchmarks"):          # replaces the market's own list
+        cfg["market"]["benchmarks"] = dict(spec["benchmarks"])
     if universe is None:
         universe = load_universe(cfg["universe"]["indexes"], cfg["output"]["data_dir"])
     if limit:

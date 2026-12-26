@@ -7,7 +7,7 @@ on:
         description: "Variant file to run"
         default: experiments.yaml
         type: choice
-        options: [experiments.yaml, experiments_blend.yaml, experiments_smallcap.yaml, experiments_retest.yaml, experiments_us.yaml, experiments_us_30_15.yaml, experiments_us_published.yaml, experiments_india_double7.yaml, experiments_india_members.yaml, experiments_us_ten_years.yaml, experiments_india_ten_years.yaml]
+        options: [experiments.yaml, experiments_blend.yaml, experiments_smallcap.yaml, experiments_retest.yaml, experiments_us.yaml, experiments_us_30_15.yaml, experiments_us_published.yaml, experiments_india_double7.yaml, experiments_india_members.yaml, experiments_us_ten_years.yaml, experiments_india_ten_years.yaml, experiments_india_ssrn.yaml, experiments_india_crash.yaml]
 
 permissions:
   contents: write         # commits the experiments report to reports/
