@@ -1,0 +1,20 @@
+{
+  "last_session": "2026-12-24",
+  "rules": {
+    "slots": 10,
+    "cost_pct": 0.25
+  },
+  "summary": {
+    "open": 0,
+    "to_buy": 0,
+    "to_sell": 0,
+    "closed": 0,
+    "wins": 0,
+    "win_rate_pct": null,
+    "avg_pct": null,
+    "avg_after_cost_pct": null,
+    "avg_index_pct": null,
+    "account_after_cost_pct": 0.0
+  },
+  "trades": []
+}
