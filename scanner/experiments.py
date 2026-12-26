@@ -45,6 +45,9 @@ def run_experiments(cfg: dict, spec: dict, universe: pd.DataFrame | None = None,
                     prices: dict | None = None, limit: int | None = None,
                     out_dir: str | None = None) -> dict:
     period = spec.get("period", cfg["backtest"]["period"])
+    cfg = deep_merge(cfg, spec.get("config") or {})
+    if spec.get("benchmarks"):          # replaces the market's own list
+        cfg["market"]["benchmarks"] = dict(spec["benchmarks"])
     if universe is None:
         universe = load_universe(cfg["universe"]["indexes"], cfg["output"]["data_dir"])
     if limit:
@@ -59,6 +62,7 @@ def run_experiments(cfg: dict, spec: dict, universe: pd.DataFrame | None = None,
                                  **price_args(cfg))
     cfg = deep_merge(cfg, {"backtest": {"period": period}})
 
+    test_from = pd.Timestamp(spec["test_from"]) if spec.get("test_from") else None
     breakout, errors = {}, {}
     for name, over in (spec.get("breakout_variants") or {}).items():
         log.info("Breakout variant %s", name)
@@ -101,7 +105,7 @@ def run_experiments(cfg: dict, spec: dict, universe: pd.DataFrame | None = None,
                     use = member_feats
                 momentum[name] = {"overrides": over, "stocks": len(keep),
                                   **run_momentum(use,
-                                                 benchmarks, vcfg)}
+                                                 benchmarks, vcfg, start=test_from)}
             except Exception as e:
                 log.exception("variant %s failed", name)
                 errors[name] = f"{type(e).__name__}: {e}"
@@ -112,7 +116,8 @@ def run_experiments(cfg: dict, spec: dict, universe: pd.DataFrame | None = None,
                 use = only_after_joining(feats, joined) if over.get("joined_only") else feats
                 if over.get("members_only"):
                     use = member_feats
-                dips[name] = run_dips(use, cfg, over)
+                dips[name] = run_dips(use, cfg, over, dates_from=test_from, index_close=benchmarks[
+                    cfg["market"].get("primary_benchmark", "nifty50")]["Close"])
                 dips[name].pop("trades_df")
             except Exception as e:
                 log.exception("variant %s failed", name)
@@ -181,7 +186,7 @@ def to_markdown(r: dict) -> str:
     if r.get("dips"):
         p = next(iter(r["dips"].values()))["period"]
         L += [f"## Buy-the-dip rules ({p[0]} to {p[1]})", "",
-              "All per-trade figures are after costs. No stoploss, as published.", "",
+              "All per-trade figures are after costs. No stoploss unless the variant sets one.", "",
               "| Variant | Trades | Win % | Avg % per trade | Avg win % | Avg loss % | Worst trade % | Avg sessions | 1st half avg % (win %) | 2nd half avg % (win %) | Return % a year | Max DD % | Invested % |",
               "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
         for name, d in r["dips"].items():
@@ -205,6 +210,14 @@ def to_markdown(r: dict) -> str:
             L.append(f"| {k} (buy & hold) | **{_v(s.get('cagr_pct'))}** | {_v(s.get('vol_pct'))} | "
                      f"{_v(s.get('max_drawdown_pct'))} | {_v(s.get('worst_year_pct'))} | "
                      f"{_v(s.get('return_over_vol'))} | – | – |")
+        L += ["", "Per trade, after costs (a trade runs from the first buy to the full exit):", "",
+              "| Strategy | Closed trades | Win % | Avg % | Avg win % | Avg loss % | Worst % | Avg sessions | Win % 1st / 2nd half | Exits |",
+              "|---|---|---|---|---|---|---|---|---|---|"]
+        for name, m in r["momentum"].items():
+            t = m["trades"]
+            L.append(f"| {name} | {t['trades']} | **{_v(t.get('win_rate_pct'))}** | {_v(t.get('avg_pct'))} | {_v(t.get('avg_win_pct'))} | "
+                     f"{_v(t.get('avg_loss_pct'))} | {_v(t.get('worst_pct'))} | {_v(t.get('avg_bars'))} | "
+                     f"{_v(m['trades_first_half'].get('win_rate_pct'))} / {_v(m['trades_second_half'].get('win_rate_pct'))} | {t.get('exits', {})} |")
         years = sorted({y for m in r["momentum"].values() for y in m["strategy"].get("yearly_pct", {})})
         rows = {n: m["strategy"].get("yearly_pct", {}) for n, m in r["momentum"].items()}
         rows.update({f"{k} B&H": s.get("yearly_pct", {}) for k, s in first["benchmarks"].items()})

@@ -18,6 +18,13 @@ def to_yf(symbol: str, suffix: str = ".NS") -> str:
     return symbol if special else f"{symbol}{suffix}"
 
 
+def _span(period: str) -> dict:
+    """Yahoo knows 1y, 2y, 5y and 10y; any other number of years becomes a start date."""
+    if period.endswith("y") and period[:-1].isdigit() and period not in ("1y", "2y", "5y", "10y"):
+        return {"start": (pd.Timestamp.today().normalize() - pd.DateOffset(years=int(period[:-1]))).date().isoformat()}
+    return {"period": period}
+
+
 def download_prices(symbols: list[str], period: str = "1y", chunk: int = 50,
                     retries: int = 2, suffix: str = ".NS") -> dict[str, pd.DataFrame]:
     """Returns {symbol: DataFrame[Open, High, Low, Close, Volume]} with adjusted prices."""
@@ -27,7 +34,7 @@ def download_prices(symbols: list[str], period: str = "1y", chunk: int = 50,
         tickers = [to_yf(s, suffix) for s in batch]
         for attempt in range(retries + 1):
             try:
-                raw = yf.download(tickers, period=period, interval="1d", auto_adjust=True,
+                raw = yf.download(tickers, **_span(period), interval="1d", auto_adjust=True,
                                   group_by="ticker", threads=True, progress=False)
                 break
             except Exception as e:  # yfinance raises assorted errors

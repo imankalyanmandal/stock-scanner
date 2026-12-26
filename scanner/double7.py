@@ -4,6 +4,10 @@ After each close: a stock above its 200 DMA that closes at a 7-day low is bought
 stock that closes at a 7-day high is sold at the next open. At most `slots` trades at once, lowest RSI(2)
 first. The signals come from dips.signals(), the same code as the backtest.
 
+One config block per strategy, each with its own files: `double7` (plain) and `selective7`, which adds filters:
+top_momentum (only the N strongest stocks), max_rsi2 (only sharp dips) and market_filter (main index above its
+200 DMA). Filters only limit new buys; held trades are sold by the same rule.
+
 Every session since the last run is replayed in order, so late or missed runs change nothing, and running
 twice for one session adds nothing. Files: <path>.csv, <path>.json (also remembers the last session), <path>.html.
 """
@@ -27,13 +31,34 @@ COLS = ["id", "symbol", "company", "industry", "status", "signal_date", "rsi2", 
         "pnl_after_cost_pct", "index_pct", "days_held"]
 HELD = ("OPEN", "SELL_NEXT_OPEN")
 ACTIVE = HELD + ("BUY_NEXT_OPEN",)
-DEFAULTS = {"enabled": False, "slots": 10, "path": "reports/double7"}
+DEFAULTS = {"enabled": False, "slots": 10, "path": "reports/double7", "title": "Double 7s paper trades",
+            "top_momentum": None, "max_rsi2": None, "market_filter": False}
+STRATEGIES = ("double7", "selective7")
 MIN_COVERAGE = 0.8      # share of stocks that must have a bar before a session is processed
 GONE_AFTER = 10         # sessions without a price before a trade is closed at its last close
 
 
 def settings(cfg: dict) -> dict:
     return {**DEFAULTS, **(cfg.get("double7") or {})}
+
+
+def run_all(cfg: dict, feats: dict, benchmarks: dict, universe: pd.DataFrame) -> dict[str, dict]:
+    """Update every enabled strategy. Returns {config block: result}."""
+    out = {}
+    for name in STRATEGIES:
+        view = {**cfg, "double7": cfg.get(name) or {}}
+        if settings(view)["enabled"]:
+            out[name] = run(view, feats, benchmarks, universe)
+    return out
+
+
+def describe(results: dict[str, dict]) -> str:
+    lines = []
+    for r in results.values():
+        t = r["summary"]
+        lines.append(f"{r['title']}: {t['open']} open, {t['to_buy']} to buy, {t['to_sell']} to sell at the next open, "
+                     f"{t['closed']} closed, win {t['win_rate_pct']}%  ->  {r['path']}.{{csv,json,html}}")
+    return "\n".join(lines)
 
 
 def load(path: str) -> tuple[list[dict], str | None]:
@@ -164,10 +189,10 @@ def run(cfg: dict, feats: dict, benchmarks: dict, universe: pd.DataFrame) -> dic
         except Exception as e:  # noqa: BLE001 - one unlisted stock must not stop the rest
             log.warning("double7: price download failed for %s: %s", missing, e)
     main = benchmarks[cfg["market"].get("primary_benchmark", "nifty50")]
-    last = step_sessions(rows, last, signals(feats, cfg, {"rule": "double7"}), extra,
+    last = step_sessions(rows, last, signals(feats, cfg, {**s, "rule": "double7"}, main["Close"]), extra,
                          universe.set_index("symbol").to_dict("index"), main.get("Open"), cfg)
     save(rows, last, cfg)
-    return {"summary": summary(rows, s["slots"]), "last_session": last, "path": s["path"]}
+    return {"summary": summary(rows, s["slots"]), "last_session": last, "path": s["path"], "title": s["title"]}
 
 
 def save(rows: list[dict], last_session: str | None, cfg: dict) -> None:
@@ -178,10 +203,10 @@ def save(rows: list[dict], last_session: str | None, cfg: dict) -> None:
     Path(f"{base}.json").write_text(json.dumps({
         "last_session": last_session, "rules": {"slots": s["slots"], "cost_pct": cost},
         "summary": summary(rows, s["slots"]), "trades": rows}, indent=2, default=str) + "\n", encoding="utf-8")
-    Path(f"{base}.html").write_text(render_html(rows, last_session, s, cost), encoding="utf-8")
+    Path(f"{base}.html").write_text(render_html(rows, last_session, s, cost, cfg["market"].get("index_label", "Nifty 50")), encoding="utf-8")
 
 
-def render_html(rows: list[dict], last_session: str | None, s: dict, cost: float) -> str:
+def render_html(rows: list[dict], last_session: str | None, s: dict, cost: float, index: str = "index") -> str:
     e, sm = html.escape, summary(rows, s["slots"])
 
     def num(v, pct=False):
@@ -213,11 +238,15 @@ def render_html(rows: list[dict], last_session: str | None, s: dict, cost: float
         ("Open", sm["open"] + sm["to_sell"]), ("Buy at next open", sm["to_buy"]), ("Closed", sm["closed"]),
         ("Win rate, after costs", "–" if sm["win_rate_pct"] is None else f"{sm['win_rate_pct']}%"),
         ("Average trade, after costs", pct(sm["avg_after_cost_pct"])),
-        ("S&amp;P 500 over the same days", pct(sm["avg_index_pct"])),
+        (f"{e(index)} over the same days", pct(sm["avg_index_pct"])),
         ("Closed trades on the account", pct(sm["account_after_cost_pct"]) if sm["closed"] else "–")))
+    limits = [t for ok, t in ((s["top_momentum"], f"the stock is in the top {s['top_momentum']} by momentum"),
+                              (s["max_rsi2"], f"the dip is sharp (RSI(2) below {s['max_rsi2']})"),
+                              (s["market_filter"], f"the {e(index)} is above its 200-day average")) if ok]
+    only = f" Buys only when {', '.join(limits[:-1])}{' and ' if limits[1:] else ''}{limits[-1]}." if limits else ""
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>US Double 7s paper trades</title><style>
+<title>{e(s["title"])}</title><style>
 :root{{color-scheme:light dark;--line:#8884;--mute:#7a808a;--up:#0f8a4b;--down:#c2352b}}
 @media (prefers-color-scheme:dark){{:root{{--up:#34c47c;--down:#f0675c}}}}
 body{{font:15px/1.45 system-ui,sans-serif;max-width:1000px;margin:0 auto;padding:20px}}
@@ -225,12 +254,12 @@ small,.m{{color:var(--mute)}}h2{{margin-top:28px;font-size:18px}}.w{{overflow-x:
 table{{border-collapse:collapse;width:100%}}td,th{{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left}}
 .n{{text-align:right;font-variant-numeric:tabular-nums}}.up{{color:var(--up)}}.down{{color:var(--down)}}
 .g{{display:flex;flex-wrap:wrap;gap:10px}}.c{{border:1px solid var(--line);border-radius:8px;padding:9px 13px}}
-</style></head><body><h1>US Double 7s paper trades</h1>
+</style></head><body><h1>{e(s["title"])}</h1>
 <p class="m">Prices up to {last_session or '–'}. Buys a stock above its 200-day average that closes at a 7-day low, sells
 when it closes at a 7-day high, both at the next open. At most {s['slots']} trades, each {100 / s['slots']:g}% of the
-account. No stoploss. Costs assumed at {cost:g}% per round trip.</p><div class="g">{cards}</div>
+account. No stoploss.{only} Costs assumed at {cost:g}% per round trip.</p><div class="g">{cards}</div>
 <h2>Buy at the next open</h2>{table(["Stock", "Signal", "#Close", "#RSI(2)"], buy, "Nothing to buy")}
 <h2>Held</h2>{table(["Stock", "Bought", "#Price", "#Last", "#Now", "#Sessions", "Action"], held, "No open trades")}
-<h2>Closed</h2>{table(["Stock", "Bought", "#Price", "Sold", "#Price", "#P&L", "#After costs", "#S&P 500", "#Sessions"], closed, "No closed trades yet")}
+<h2>Closed</h2>{table(["Stock", "Bought", "#Price", "Sold", "#Price", "#P&L", "#After costs", f"#{e(index)}", "#Sessions"], closed, "No closed trades yet")}
 </body></html>
 """

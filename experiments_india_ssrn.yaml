@@ -1,0 +1,27 @@
+# India momentum: three ideas from SSRN papers, each against the live version. Fixed before any result was seen.
+# Only while a stock was really in the Nifty 500. Costs 0.25% round trip.
+#   smooth  half momentum, half "frog in the pan" steadiness   ssrn.com/abstract=2370931, 4977717
+#   high52  closeness to the 52-week high                      ssrn.com/abstract=6951339, 4587697
+#   risk    invest 15% / the basket's 6-month volatility, never above 100%   ssrn.com/abstract=2041429
+name: india_ssrn
+period: 12y
+test_from: 2016-12-24
+membership:
+  index: data/research/nifty_members/NIFTY500.csv
+  smallcap: data/research/nifty_members/NIFTYSMALLCAP250.csv
+
+momentum_variants:
+  Live_cash_rule:
+    momentum: {members_only: true}
+  1_smooth_climbers:
+    momentum: {members_only: true, score: smooth}
+  2_near_52w_high:
+    momentum: {members_only: true, score: high52}
+  3a_risk_sizing_plus_cash_rule:
+    momentum: {members_only: true, target_vol_pct: 15}
+  3b_risk_sizing_only:
+    momentum: {members_only: true, target_vol_pct: 15, regime_filter: false}
+  Always_invested:
+    momentum: {members_only: true, regime_filter: false}
+  All_stocks_equal_weight:
+    momentum: {members_only: true, top_n: 1000, exit_rank: 1000, regime_filter: false}

@@ -47,7 +47,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898294+github-actions[bot]@users.noreply.github.com"
-          git add data/us reports/us/trades.* reports/us/double7.*
+          git add data/us reports/us/trades.* reports/us/double7.* reports/us/selective7.*
           git diff --cached --quiet || git commit -m "US paper trades $(date -u +%F)"
           for i in 1 2 3 4 5; do        # another workflow may push at the same moment
             git pull --rebase --autostash origin main && git push && exit 0

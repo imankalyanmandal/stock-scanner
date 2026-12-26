@@ -13,6 +13,7 @@ import pandas as pd
 
 from .filters import momentum_scores
 from .indicators import sma
+from .trade_stats import bar_exit, halves, net_pct, trade_stats
 
 
 def _series_stats(eq: pd.Series) -> dict:
@@ -44,6 +45,23 @@ def sleeves_from(mc: dict) -> list[dict]:
              "regime_filter": bool(x.get("regime_filter", mc.get("regime_filter", False)))} for x in raw]
 
 
+def smoothness(feats: dict[str, pd.DataFrame], mom: pd.DataFrame) -> pd.DataFrame:
+    """sign(12m return) x (% up days - % down days) over a year (Da, Gurun, Warachka). Higher = steadier rise."""
+    out = {}
+    for s, f in feats.items():
+        r = f["close"].diff()
+        up_less_down = (np.sign(r)).rolling(252, min_periods=200).mean()
+        out[s] = np.sign(f["ret252"]) * up_less_down
+    return pd.DataFrame(out).reindex(mom.index).where(mom.notna())
+
+
+def risk_scale(close: pd.DataFrame, names: list[str], day, target_vol_pct: float, bars: int = 126) -> float:
+    """Share of the account to invest: target volatility / the basket's own volatility over ~6 months, at most 1."""
+    r = close.loc[:day, names].iloc[-bars - 1:].pct_change(fill_method=None).iloc[1:].mean(axis=1)
+    vol = float(r.std() * math.sqrt(252) * 100)
+    return min(1.0, target_vol_pct / vol) if vol > 0 else 1.0
+
+
 def score_tables(feats: dict[str, pd.DataFrame], cfg: dict, kinds: set[str]) -> dict[str, pd.DataFrame]:
     """dates x symbols ranking scores (higher = better) for each requested kind.
 
@@ -66,6 +84,12 @@ def score_tables(feats: dict[str, pd.DataFrame], cfg: dict, kinds: set[str]) -> 
             out[k] = low
         elif k == "blend":
             out[k] = w * z(mom) + (1 - w) * z(low)
+        elif k == "smooth":         # research: "frog in the pan", half momentum, half a steady climb
+            out[k] = 0.5 * z(mom) + 0.5 * z(smoothness(feats, mom))
+        elif k == "high52":         # research: closeness to the 52-week high
+            c = pd.DataFrame({s: f["close"] for s, f in feats.items()}).reindex(mom.index)
+            top = pd.DataFrame({s: f["high"].rolling(252, min_periods=200).max() for s, f in feats.items()})
+            out[k] = (c / top.reindex(mom.index)).where(mom.notna())
         else:
             raise ValueError(f"unknown score {k!r}")
     return out
@@ -99,6 +123,15 @@ def run_momentum(feats: dict[str, pd.DataFrame], benchmarks: dict[str, pd.DataFr
     cash, shares = 1.0, {}
     held = [set() for _ in sleeves]          # what each sleeve currently owns
     eq, log = {}, []
+    tp_pct, sl_pct = mc.get("target_pct"), mc.get("stoploss_pct")      # research only: exits between rebalances
+    high, low = (pd.DataFrame({s: f[k] for s, f in feats.items()}).reindex(close.index) for k in ("high", "low"))
+    picks: dict[str, list] = {}
+    book, trades = {}, []                    # average buying price per holding, and finished trades
+
+    def finish(s, price, day, reason):
+        b = book.pop(s)
+        trades.append({"symbol": s, "bought": b["bought"], "sold": day, "net_pct": net_pct(b["avg"], price, side),
+                       "bars": dates.get_loc(day) - dates.get_loc(b["bought"]), "reason": reason})
     first = dates.get_loc(sig_dates[0]) + 1
     for d in dates[first:]:
         cash *= 1 + cash_r
@@ -120,6 +153,10 @@ def run_momentum(feats: dict[str, pd.DataFrame], benchmarks: dict[str, pd.DataFr
                 held[k] = set(keep + new)
                 for s in keep + new:                 # rank order, so every run gives the same result
                     weights[s] = weights.get(s, 0.0) + sl["weight"] / len(held[k])
+            scale = 1.0
+            if mc.get("target_vol_pct") and weights:
+                scale = risk_scale(close, list(weights), sig, mc["target_vol_pct"])
+                weights = {s: x * scale for s, x in weights.items()}
             target = list(weights)
 
             def px(s):
@@ -138,6 +175,7 @@ def run_momentum(feats: dict[str, pd.DataFrame], benchmarks: dict[str, pd.DataFr
                     shares[s] = want / p
                     if shares[s] <= 0:
                         del shares[s]
+                        finish(s, p, d, "cash rule" if in_cash else "rank")
             for s in target:                             # then buys
                 p = px(s)
                 if not np.isfinite(p) or p <= 0:
@@ -146,16 +184,32 @@ def run_momentum(feats: dict[str, pd.DataFrame], benchmarks: dict[str, pd.DataFr
                 if buy <= 0:
                     continue
                 buy = min(buy, cash / (1 + side))
-                shares[s] = shares.get(s, 0.0) + buy / p
+                n0 = shares.get(s, 0.0)
+                shares[s] = n0 + buy / p
+                b = book.setdefault(s, {"avg": p, "bought": d})
+                b["avg"] = (b["avg"] * n0 + p * buy / p) / shares[s]
                 cash -= buy * (1 + side)
                 traded += buy
-            log.append({"date": d.date().isoformat(), "holdings": len(shares), "in_cash": in_cash,
+            if len(weights) <= 100:
+                picks[sig.date().isoformat()] = target
+            log.append({"date": d.date().isoformat(), "invested_pct": round(100 * scale * bool(weights), 1), "holdings": len(shares), "in_cash": in_cash,
                         "turnover_pct": round(100 * traded / value, 1) if value else 0.0})
+        if tp_pct or sl_pct:
+            for s in list(shares):
+                hit = bar_exit(book[s]["avg"], *(float(t.at[d, s]) for t in (open_, high, low)), tp_pct, sl_pct)
+                if hit:                       # stays in cash until the next monthly rebalance
+                    cash += shares.pop(s) * hit[0] * (1 - side)
+                    finish(s, hit[0], d, hit[1])
+                    for h in held:
+                        h.discard(s)
         eq[d] = cash + sum(n * last.at[d, s] for s, n in shares.items())
 
     equity = pd.Series(eq)
+    tdf = pd.DataFrame(trades)
+    h1, h2 = halves(tdf, equity.index[0], equity.index[-1])
     out = {"strategy": _series_stats(equity),
-           "rebalances": len(log),
+           "trades": trade_stats(tdf), "trades_first_half": h1, "trades_second_half": h2, "open_at_end": len(shares),
+           "rebalances": len(log), "picks": picks, "invested_pct_by_date": {x["date"]: x["invested_pct"] for x in log},
            "months_in_cash_pct": round(100 * sum(x["in_cash"] for x in log) / len(log), 1),
            "avg_turnover_pct": round(float(np.mean([x["turnover_pct"] for x in log])), 1),
            "period": [equity.index[0].date().isoformat(), equity.index[-1].date().isoformat()],
