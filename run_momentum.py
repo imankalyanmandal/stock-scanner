@@ -1,11 +1,12 @@
-"""Update the monthly momentum paper portfolio.  Usage: python run_momentum.py [--config config.yaml]
+"""Update the India paper portfolios that run apart from the daily scan: monthly momentum and Selective Double 7s.  Usage: python run_momentum.py [--config config.yaml]
 
-Separate from the daily scan: it reads the same stock list and prices, and writes only reports/momentum*.
+Separate from the daily scan: it reads the same stock list and prices, and writes only
+reports/momentum* and reports/selective7*.
 """
 import argparse
 
 from run_scan import setup_logging
-from scanner import rotation
+from scanner import double7, rotation
 from scanner.config import load_config
 from scanner.filters import liquidity_requirements
 from scanner.market_calendar import expected_session
@@ -26,7 +27,9 @@ def main() -> None:
     s = r["summary"]
     print(f"\nMomentum paper portfolio, {s['since']} to {s['to']}: value {s['value']:,.0f}, {s['holdings']} holdings")
     print("  returns %:", s["return_pct"], "| worst drop %:", s["max_drawdown_pct"])
+    dips = double7.run_all(cfg, feats, benchmarks, uni)
     print("  next open:", s["next"] or "no trades", f" ->  {r['path']}.{{csv,html}}")
+    print(double7.describe(dips))
 
 
 if __name__ == "__main__":

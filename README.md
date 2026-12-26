@@ -74,10 +74,19 @@ A second India strategy, separate from the daily scan. Once a month it holds the
 
 - **Track it here:** `reports/momentum.html`, or `reports/momentum.csv` (holdings and sales) and
   `reports/momentum_value.csv` (daily value next to the Nifty and an equal-weight portfolio of all the stocks).
-- **When:** the **Momentum paper portfolio** workflow updates it on weekdays after the close. It trades only on
+- **When:** the **India paper portfolios** workflow updates it on weekdays after the close. It trades only on
   the first session of a month. By hand: `python run_momentum.py`.
 - **Rules:** `momentum` and `rotation` in `config.yaml`. The code picks the same trades as the backtest.
 - **Research behind it:** `experiments_india_members.yaml` tests it with the real past Nifty 500 lists.
+
+## Selective Double 7s (paper trades, India and US)
+
+Double 7s with three extra conditions, for fewer and stronger trades: the stock is in the top 50 by momentum, the
+dip is sharp (RSI(2) under 5), and the main index is above its 200 DMA. Sold at a 7-day closing high, no stoploss.
+
+- **India:** `reports/selective7.csv` / `.html`, updated by the **India paper portfolios** workflow after the close.
+- **US:** `reports/us/selective7.csv` / `.html`, updated by the **US stock scan** workflow, next to plain Double 7s.
+- **Settings:** `selective7` in `config.yaml` and `config_us.yaml`. Backtests: `experiments_*_selective.yaml`.
 
 ## US market (S&P 500 + Nasdaq 100, paper trades)
 

@@ -257,6 +257,15 @@ rotation:                     # paper portfolio for the momentum rules below (ru
   path: reports/momentum      # .csv holdings and sales, _value.csv daily value, .html
   title: India momentum paper portfolio
 
+selective7:                   # paper trades (run_momentum.py): buy sharp dips in the strongest stocks
+  enabled: true               # 7-day closing low above the 200 DMA, sold at a 7-day closing high
+  slots: 10                   # at most this many trades at once, 10% of the account each
+  top_momentum: 50            # only the 50 strongest stocks by momentum
+  max_rsi2: 5                 # only sharp dips
+  market_filter: true         # no new buys while the Nifty 50 is below its 200 DMA
+  path: reports/selective7
+  title: India Selective Double 7s paper trades
+
 momentum:                     # monthly rotation: paper portfolio (rotation) and backtests (experiments.py)
   top_n: 30
   exit_rank: 45               # keep a holding while it ranks within this (cuts turnover)

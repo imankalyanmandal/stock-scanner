@@ -24,6 +24,7 @@ market:
   rs_benchmark: sp500
   vix_symbol: "^VIX"
   vix_label: VIX
+  index_label: S&P 500
   timezone: America/New_York
   data_ready_hour: 17               # 5 PM New York: today's session counts as complete
   turnover_unit: 1000000            # turnover below is in $ million (India: crore)
@@ -60,6 +61,16 @@ double7:                            # second strategy, tracked on its own: repor
   enabled: true                     # buy a 7-day closing low above the 200 DMA, sell a 7-day closing high
   slots: 10                         # at most this many trades at once, 10% of the account each
   path: reports/us/double7          # P&L after costs uses exits.cost_pct
+  title: US Double 7s paper trades
+
+selective7:                         # the same signals, fewer and stronger buys: reports/us/selective7.csv
+  enabled: true
+  slots: 10
+  top_momentum: 50                  # only the 50 strongest stocks by momentum
+  max_rsi2: 5                       # only sharp dips
+  market_filter: true               # no new buys while the S&P 500 is below its 200 DMA
+  path: reports/us/selective7
+  title: US Selective Double 7s paper trades
 
 news:
   sources: {bse: false, google: true}

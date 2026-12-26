@@ -95,5 +95,32 @@ def test_split_and_delisting(tmp_path, monkeypatch):
     assert rows[1]["status"] == "CLOSED" and rows[1]["result"] == "NO LONGER TRADED"
 
 
-def test_india_scan_has_no_double7():
-    assert not D7.settings(load_config("config.yaml"))["enabled"]
+def test_india_daily_scan_has_no_double7():
+    cfg = load_config("config.yaml")
+    assert not cfg.get("double7") and cfg["selective7"]["enabled"]      # selective7 runs from run_momentum.py
+
+
+def test_selective_paper_trades_equal_the_backtest(tmp_path):
+    cfg, feats, bench, uni = _setup(tmp_path)
+    idx = next(iter(feats.values())).index
+    r = np.random.default_rng(2).normal(0.001, 0.008, len(idx))
+    r[370:385] = -0.03                              # the index drops below its 200 DMA: buying pauses
+    bench["sp500"] = ohlc(5000 * np.cumprod(1 + r)).set_index(idx)
+    filters = {"top_momentum": 12, "max_rsi2": 8, "market_filter": True}
+    for k in ("double7", "selective7"):
+        cfg[k].update(path=str(tmp_path / k), slots=4)
+    cfg["selective7"].update(filters)
+    days = idx[330:]
+    s = {"rule": "double7", "slots": 4, **filters}
+    back = run_dips(feats, cfg, s, dates_from=days[1], index_close=bench["sp500"]["Close"])["trades_df"]
+    for d in days:
+        out = D7.run_all(cfg, {k: f[f.index <= d] for k, f in feats.items()},
+                         {k: b[b.index <= d] for k, b in bench.items()}, uni)
+    assert set(out) == {"double7", "selective7"} and "Selective" in D7.describe(out)
+    got = {k: [r for r in D7.load(str(tmp_path / k))[0] if r["status"] == "CLOSED"] for k in out}
+    assert 0 < len(got["selective7"]) < len(got["double7"])
+    assert {(r["symbol"], r["entry_date"], r["exit_date"]) for r in got["selective7"]} == \
+        {(t.symbol, t.bought.date().isoformat(), t.sold.date().isoformat()) for t in back.itertuples()}
+    page = (tmp_path / "selective7.html").read_text(encoding="utf-8")
+    assert "top 12 by momentum" in page and "S&amp;P 500 is above its 200-day average" in page
+    assert "Buys only when" not in (tmp_path / "double7.html").read_text(encoding="utf-8")

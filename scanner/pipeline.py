@@ -155,7 +155,7 @@ def run(cfg: dict, with_news: bool = True, limit: int | None = None, force: bool
             return regime_at(_bench_at(benchmarks, ts), breadth.get(ts, math.nan), _vix_at(vix, ts),
                              cfg)["allow_new_longs"]
         T.update(trades, tracker_prices(trades, feats, cfg), cfg, cutoff=expected, can_buy=can_buy)
-    dip = D7.run(cfg, feats, benchmarks, universe) if D7.settings(cfg)["enabled"] else None
+    dip = D7.run_all(cfg, feats, benchmarks, universe) if cfg.get("double7") else None      # US only
     stale = pd.Timestamp(session).date() < expected
 
     regime = regime_at(_bench_at(benchmarks, last_ts),

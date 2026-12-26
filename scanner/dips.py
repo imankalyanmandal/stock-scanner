@@ -31,7 +31,7 @@ def only_after_joining(feats: dict, joined: dict) -> dict:
     return out
 
 
-def signals(feats: dict, cfg: dict, s: dict) -> dict[str, pd.DataFrame]:
+def signals(feats: dict, cfg: dict, s: dict, index_close: pd.Series | None = None) -> dict[str, pd.DataFrame]:
     """dates x symbols tables: open, close, buy, sell and RSI(2). Shared by the backtest and the paper trades."""
     g = cfg["gates"]
 
@@ -57,6 +57,9 @@ def signals(feats: dict, cfg: dict, s: dict) -> dict[str, pd.DataFrame]:
         buy, sell = ok & (close <= lo), close >= hi
     else:
         raise ValueError(f"unknown rule {s['rule']!r}")
+    if s.get("market_filter"):          # no new buys while the main index is below its 200 DMA; sells go on
+        ix = index_close.astype(float).reindex(close.index).ffill()
+        buy = buy.where(ix > sma(ix, 200), False)
     return {"open": frame("open"), "close": close, "buy": buy, "sell": sell, "rsi2": r2}
 
 
@@ -64,12 +67,8 @@ def run_dips(feats: dict, cfg: dict, settings: dict, dates_from: pd.Timestamp | 
              index_close: pd.Series | None = None) -> dict:
     s = {**DEFAULTS, **settings}
     side = float(s.get("cost_pct", cfg["exits"]["cost_pct"])) / 200
-    t = signals(feats, cfg, s)
+    t = signals(feats, cfg, s, index_close)
     open_, close, buy, sell, r2 = t["open"], t["close"], t["buy"], t["sell"], t["rsi2"]
-
-    if s.get("market_filter"):          # no new buys while the main index is below its 200 DMA; sells go on
-        ix = index_close.astype(float).reindex(close.index).ffill()
-        buy = buy.where(ix > sma(ix, 200), False)
 
     dates = close.index[cfg["backtest"]["warmup_bars"]:]
     if dates_from is not None:

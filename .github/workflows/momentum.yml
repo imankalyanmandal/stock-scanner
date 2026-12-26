@@ -1,15 +1,15 @@
-name: Momentum paper portfolio
+name: India paper portfolios
 
 on:
   schedule:
-    # Trades happen once a month; the weekday runs only update prices. Planned right after the NSE close so
-    # that, even hours late, a month-end plan is out before the next 9:15 AM open.
+    # Monthly momentum and daily Selective Double 7s. Planned right after the NSE close so that, even hours
+    # late, the next session's buys and sells are out before the 9:15 AM open.
     - cron: "0 12 * * 1-5"    # 5:30 PM IST
     - cron: "0 16 * * 1-5"    # 9:30 PM IST backup; adds nothing if the session was already processed
   workflow_dispatch:
 
 permissions:
-  contents: write         # commits reports/momentum*
+  contents: write         # commits reports/momentum* and reports/selective7*
 
 concurrency:
   group: momentum
@@ -26,14 +26,14 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - run: python -m pytest -q tests/test_rotation.py
+      - run: python -m pytest -q tests/test_rotation.py tests/test_double7.py tests/test_selective_dips.py
       - run: python run_momentum.py
       - name: Commit the portfolio
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898294+github-actions[bot]@users.noreply.github.com"
-          git add reports/momentum.csv reports/momentum_value.csv reports/momentum.json reports/momentum.html
-          git diff --cached --quiet || git commit -m "Momentum paper portfolio $(date -u +%F)"
+          git add reports/momentum.csv reports/momentum_value.csv reports/momentum.json reports/momentum.html reports/selective7.*
+          git diff --cached --quiet || git commit -m "India paper portfolios $(date -u +%F)"
           for i in 1 2 3 4 5; do        # another workflow may push at the same moment
             git pull --rebase --autostash origin main && git push && exit 0
             sleep $((i * 5))
