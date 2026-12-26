@@ -116,7 +116,8 @@ def run_experiments(cfg: dict, spec: dict, universe: pd.DataFrame | None = None,
                 use = only_after_joining(feats, joined) if over.get("joined_only") else feats
                 if over.get("members_only"):
                     use = member_feats
-                dips[name] = run_dips(use, cfg, over, dates_from=test_from)
+                dips[name] = run_dips(use, cfg, over, dates_from=test_from, index_close=benchmarks[
+                    cfg["market"].get("primary_benchmark", "nifty50")]["Close"])
                 dips[name].pop("trades_df")
             except Exception as e:
                 log.exception("variant %s failed", name)

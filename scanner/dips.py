@@ -11,7 +11,7 @@ import pandas as pd
 
 from .filters import rs_rank_table
 from .indicators import rsi, sma
-from .momentum import _series_stats
+from .momentum import _series_stats, momentum_scores
 from .trade_stats import bar_exit, halves, net_pct, trade_stats
 
 DEFAULTS = {"rule": "rsi2", "slots": 10, "max_hold": 10, "min_rs_rank": 0}
@@ -43,6 +43,11 @@ def signals(feats: dict, cfg: dict, s: dict) -> dict[str, pd.DataFrame]:
         & (frame("vol_avg20") >= frame("req_avg_volume")) & (close > frame("sma200"))
     if s.get("min_rs_rank"):
         ok &= rs_rank_table(feats, cfg).reindex(close.index) >= s["min_rs_rank"]
+    if s.get("top_momentum"):           # only the N strongest stocks by the momentum portfolio's own ranking
+        m = momentum_scores(feats, cfg).reindex(index=close.index, columns=close.columns)
+        ok &= m.rank(axis=1, ascending=False) <= s["top_momentum"]
+    if s.get("max_rsi2"):               # only a deep dip
+        ok &= r2 < s["max_rsi2"]
     if s["rule"] == "rsi2":
         sm5 = pd.DataFrame({x: sma(f["close"], 5) for x, f in feats.items()}).reindex(close.index)
         buy, sell = ok & (r2 < 10), close > sm5
@@ -55,11 +60,16 @@ def signals(feats: dict, cfg: dict, s: dict) -> dict[str, pd.DataFrame]:
     return {"open": frame("open"), "close": close, "buy": buy, "sell": sell, "rsi2": r2}
 
 
-def run_dips(feats: dict, cfg: dict, settings: dict, dates_from: pd.Timestamp | None = None) -> dict:
+def run_dips(feats: dict, cfg: dict, settings: dict, dates_from: pd.Timestamp | None = None,
+             index_close: pd.Series | None = None) -> dict:
     s = {**DEFAULTS, **settings}
     side = float(s.get("cost_pct", cfg["exits"]["cost_pct"])) / 200
     t = signals(feats, cfg, s)
     open_, close, buy, sell, r2 = t["open"], t["close"], t["buy"], t["sell"], t["rsi2"]
+
+    if s.get("market_filter"):          # no new buys while the main index is below its 200 DMA; sells go on
+        ix = index_close.astype(float).reindex(close.index).ffill()
+        buy = buy.where(ix > sma(ix, 200), False)
 
     dates = close.index[cfg["backtest"]["warmup_bars"]:]
     if dates_from is not None:
