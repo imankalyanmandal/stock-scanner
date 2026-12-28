@@ -98,6 +98,13 @@ def run_experiments(cfg: dict, spec: dict, universe: pd.DataFrame | None = None,
             res["overall"]["account"] = slot_account(done, vcfg["sizing"]["max_open_positions"], vcfg["exits"]["cost_pct"],
                                                      cfg["momentum"].get("cash_yield_pct", 0), *res["period"])
             res["overall"]["open_at_end"] = int((done["status"] == "open").sum())
+            net = done["pct_return"].astype(float) - vcfg["exits"]["cost_pct"]
+            yr = pd.to_datetime(done["signal_date"])
+            mid = pd.Timestamp(res["period"][0]) + (pd.Timestamp(res["period"][1]) - pd.Timestamp(res["period"][0])) / 2
+            res["overall"].update(          # open trades included at their last price
+                avg_pct_1st_half=round(float(net[yr < mid].mean()), 2), avg_pct_2nd_half=round(float(net[yr >= mid].mean()), 2),
+                avg_pct_with_open=round(float(net.mean()), 2),
+                avg_pct_by_signal_year={int(k): [round(float(v.mean()), 1), len(v)] for k, v in net.groupby(yr.dt.year)})
         breakout[name] = {"overrides": over, "period": res["period"], "overall": res["overall"],
                           "by_setup": res["by_setup"], "first_half": h1, "second_half": h2,
                           "exit_reasons": res["exit_reasons"], "retest": res.get("retest") or {}, "by_year": res["by_year"]}
