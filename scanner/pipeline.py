@@ -149,11 +149,17 @@ def run(cfg: dict, with_news: bool = True, limit: int | None = None, force: bool
     # trade tracker: move every tracked BUY forward with the new prices (target / stoploss)
     tcfg = T.settings(cfg)
     trades = T.load(tcfg["path"]) if tcfg["enabled"] else None
+    # the same picks tracked a second time with other exits, in its own files; never alerted on Telegram
+    wide_cfg = {**cfg, "tracker": cfg.get("tracker_wide") or {"enabled": False}}
+    wide = T.load(T.settings(wide_cfg)["path"]) if T.settings(wide_cfg)["enabled"] else None
     breadth = breadth_series(feats)
+
+    def can_buy(ts):
+        return regime_at(_bench_at(benchmarks, ts), breadth.get(ts, math.nan), _vix_at(vix, ts),
+                         cfg)["allow_new_longs"]
+    if wide:
+        T.update(wide, tracker_prices(wide, feats, cfg), wide_cfg, cutoff=expected, can_buy=can_buy)
     if trades:
-        def can_buy(ts):
-            return regime_at(_bench_at(benchmarks, ts), breadth.get(ts, math.nan), _vix_at(vix, ts),
-                             cfg)["allow_new_longs"]
         T.update(trades, tracker_prices(trades, feats, cfg), cfg, cutoff=expected, can_buy=can_buy)
     dip = D7.run_all(cfg, feats, benchmarks, universe) if cfg.get("double7") else None      # US only
     stale = pd.Timestamp(session).date() < expected
@@ -333,6 +339,10 @@ def run(cfg: dict, with_news: bool = True, limit: int | None = None, force: bool
         if not duplicate:
             trades = T.add_picks(trades, picks, session, tcfg["strategies"])
         T.save(trades, cfg)
+    if wide is not None:
+        if not duplicate:
+            wide = T.add_picks(wide, picks, session, T.settings(wide_cfg)["strategies"])
+        T.save(wide, wide_cfg)
     J.mark_session(jcfg["state_path"], session)
 
     if stale:

@@ -57,6 +57,8 @@ tracker:                            # the paper trades: reports/us/trades.csv
   title: US breakout and retest paper trades
   adjust_splits: true               # a stock split mid-trade must not look like a stoploss
 
+tracker_wide: {enabled: false}      # India only: wide exits did not help in the US backtest
+
 double7:                            # second strategy, tracked on its own: reports/us/double7.csv
   enabled: true                     # buy a 7-day closing low above the 200 DMA, sell a 7-day closing high
   slots: 10                         # at most this many trades at once, 10% of the account each
