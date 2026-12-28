@@ -296,6 +296,7 @@ def _cfg(tmp_path):
     cfg["ownership"]["enabled"] = cfg["deals"]["enabled"] = False   # network; tested with FakeNSE
     cfg["ownership"]["cache_dir"] = str(tmp_path / "ownership")
     cfg["tracker"]["path"] = str(tmp_path / "reports" / "trades")
+    cfg["tracker_wide"]["path"] = str(tmp_path / "reports" / "trades_wide")
     return cfg
 
 

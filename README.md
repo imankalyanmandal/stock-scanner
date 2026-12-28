@@ -79,6 +79,12 @@ A second India strategy, separate from the daily scan. Once a month it holds the
 - **Rules:** `momentum` and `rotation` in `config.yaml`. The code picks the same trades as the backtest.
 - **Research behind it:** `experiments_india_members.yaml` tests it with the real past Nifty 500 lists.
 
+## India breakouts with wide exits (paper trades)
+
+`reports/trades_50_15.csv` / `.html` tracks the daily scan's breakout picks a second time, sold only at +50% or
+-15%, next to the usual +15% / -5% in `reports/trades.csv`. No Telegram alerts. Settings: `tracker_wide` in
+`config.yaml`. Backtests: `experiments_india_50_15.yaml` and `experiments_india_exit_grid.yaml`.
+
 ## Selective Double 7s (paper trades, India and US)
 
 Double 7s with three extra conditions, for fewer and stronger trades: the stock is in the top 50 by momentum, the

@@ -54,3 +54,46 @@ def test_dip_stops(tmp_path):
 def test_spec_files_are_the_same_test():
     a, b = (yaml.safe_load(open(f"experiments_{m}_ten_years.yaml")) for m in ("us", "india"))
     assert list(a["momentum_variants"]) == list(b["momentum_variants"]) and list(a["dip_variants"]) == list(b["dip_variants"])
+
+
+def test_slot_account():
+    import pandas as pd
+    from scanner.trade_stats import slot_account
+    t = pd.DataFrame([("2020-01-02", "2020-06-01", 50.0), ("2020-01-02", "2020-06-01", -15.0),
+                      ("2020-06-01", "2020-06-01", 10.0), ("2020-07-01", None, 20.0)],
+                     columns=["fill_date", "exit_date", "pct_return"])
+    a = slot_account(t, 2, 0, 0, "2020-01-01", "2021-01-01")
+    v = 0.75 + 0.425
+    v += v / 2 * 0.10
+    v += v / 2 * 0.20
+    assert a["final_multiple"] == pytest.approx(v, abs=.001)
+    assert slot_account(t, 2, 1, 0, "2020-01-01", "2021-01-01")["final_multiple"] < a["final_multiple"]
+    assert slot_account(t[:0], 5, 0, 6, "2020-01-01", "2021-01-01")["final_multiple"] == pytest.approx(1.06, abs=.001)
+
+
+def test_dip_exits_only_at_target_or_stop(tmp_path):
+    cfg, feats, _, _ = dip_setup(tmp_path)
+    r = run_dips(feats, cfg, {"rule": "double7", "cost_pct": 0, "target_pct": 8, "stoploss_pct": 4, "signal_exit": False})
+    assert set(r["overall"]["exits"]) <= {"target", "stoploss"} and r["overall"]["trades"] > 3
+
+
+def test_breakout_only_while_member():
+    from test_us_market import INDIA
+    from test_scanner import _universe, ohlc, uptrend
+    from scanner.backtest import run_backtest
+    syms, uni = _universe(40)
+    px = {}
+    for i, s in enumerate(syms):
+        spikes = 1 + 2 * (np.random.default_rng(i + 5).random(700) > .9)
+        px[s] = ohlc(100 * np.cumprod(1 + np.random.default_rng(i).normal(0.0012, 0.013, 700)),
+                     vol=2e6 * (0.6 + np.random.default_rng(i + 999).random(700) * spikes), seed=i)
+    for k in INDIA["market"]["benchmarks"].values():
+        px[k] = ohlc(uptrend(700, start=5000, drift=0.0006, seed=5))
+    px[INDIA["market"]["vix_symbol"]] = ohlc(np.full(700, 15.0))
+    from scanner.dips import only_after_joining
+    u = uni.assign(indexes="nifty50")
+    day = next(iter(px.values())).index[500].date().isoformat()
+    a = run_backtest(INDIA, universe=u, prices=px, write=False)["trades_df"]
+    b = run_backtest(INDIA, universe=u, prices=px, write=False,
+                     prepare=lambda f: only_after_joining(f, {s: day for s in syms}))["trades_df"]
+    assert (a.signal_date < day).any() and len(b) and (b.signal_date >= day).all()
