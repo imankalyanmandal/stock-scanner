@@ -88,7 +88,7 @@ def run_dips(feats: dict, cfg: dict, settings: dict, dates_from: pd.Timestamp | 
         for x in list(held):
             h = held[x]
             j = col[x]
-            due = S[i - 1, j] or (s["rule"] == "rsi2" and i - h["i"] >= s["max_hold"])
+            due = s.get("signal_exit", True) and (S[i - 1, j] or (s["rule"] == "rsi2" and i - h["i"] >= s["max_hold"]))
             if i > h["i"] and due and np.isfinite(O[i, j]):
                 cash += h["n"] * O[i, j] * (1 - side)
                 trades.append({"symbol": x, "bought": close.index[h["i"]], "sold": close.index[i],

@@ -14,6 +14,7 @@ import pandas as pd
 from .backtest import run_backtest
 from .config import deep_merge
 from .dips import only_after_joining, run_dips
+from .trade_stats import slot_account
 from .membership import coverage, load_spells, only_while_member
 from .data import download_prices
 from .momentum import run_momentum
@@ -39,6 +40,13 @@ def _halves(tdf: pd.DataFrame, period: list[str]) -> tuple[dict, dict]:
     mid = pd.Timestamp(period[0]) + (pd.Timestamp(period[1]) - pd.Timestamp(period[0])) / 2
     sd = pd.to_datetime(closed["signal_date"])
     return trade_stats(closed[sd < mid]), trade_stats(closed[sd >= mid])
+
+
+def _members(feats: dict, spells: dict, cfg: dict) -> dict:
+    g, sc = cfg["gates"], (cfg["universe"].get("liquidity_overrides") or {}).get("niftysmallcap250") or {}
+    base = (g["min_median_turnover_cr"], g["min_avg_volume"])
+    return only_while_member(feats, spells["index"], spells.get("smallcap"),
+                             (sc.get("min_median_turnover_cr", base[0]), sc.get("min_avg_volume", base[1])), base)
 
 
 def run_experiments(cfg: dict, spec: dict, universe: pd.DataFrame | None = None,
@@ -68,13 +76,28 @@ def run_experiments(cfg: dict, spec: dict, universe: pd.DataFrame | None = None,
         log.info("Breakout variant %s", name)
         try:
             vcfg = deep_merge(cfg, over)
-            res = run_backtest(vcfg, universe=_subset(universe, vcfg), prices=prices, write=False)
+            how, uni = vcfg["backtest"].get("stocks"), _subset(universe, vcfg)
+            prepare = None
+            if how == "joined":
+                dates = dict(zip(uni["symbol"], uni["joined"]))
+                prepare = lambda f, dates=dates: only_after_joining(f, dates)     # noqa: E731
+            elif how == "members":
+                extra = [s for s in symbols if s not in today]
+                uni = pd.concat([uni, pd.DataFrame({"symbol": extra, "industry": extra, "indexes": ""})], ignore_index=True)
+                prepare = lambda f: _members(f, spells, cfg)                      # noqa: E731
+            res = run_backtest(vcfg, universe=uni, prices=prices, write=False, prepare=prepare,
+                               start=spec.get("test_from"))
         except Exception as e:  # one broken variant shouldn't sink the whole run
             log.exception("variant %s failed", name)
             errors[name] = f"{type(e).__name__}: {e}"
             continue
         tdf = res.pop("trades_df")
         h1, h2 = _halves(tdf, res["period"])
+        done = tdf[tdf["status"].isin(["closed", "open"])] if len(tdf) else tdf
+        if len(done) and done["pct_return"].notna().all():
+            res["overall"]["account"] = slot_account(done, vcfg["sizing"]["max_open_positions"], vcfg["exits"]["cost_pct"],
+                                                     cfg["momentum"].get("cash_yield_pct", 0), *res["period"])
+            res["overall"]["open_at_end"] = int((done["status"] == "open").sum())
         breakout[name] = {"overrides": over, "period": res["period"], "overall": res["overall"],
                           "by_setup": res["by_setup"], "first_half": h1, "second_half": h2,
                           "exit_reasons": res["exit_reasons"], "retest": res.get("retest") or {}, "by_year": res["by_year"]}
@@ -85,10 +108,7 @@ def run_experiments(cfg: dict, spec: dict, universe: pd.DataFrame | None = None,
         feats, benchmarks, _ = load_market_data(cfg, symbols, period, prices,
                                                 liquidity_requirements(universe, cfg))
         if spells:
-            g, sc = cfg["gates"], (cfg["universe"].get("liquidity_overrides") or {}).get("niftysmallcap250") or {}
-            base = (g["min_median_turnover_cr"], g["min_avg_volume"])
-            member_feats = only_while_member(feats, spells["index"], spells.get("smallcap"),
-                                             (sc.get("min_median_turnover_cr", base[0]), sc.get("min_avg_volume", base[1])), base)
+            member_feats = _members(feats, spells, cfg)
             days = next(iter(benchmarks.values())).index[cfg["backtest"]["warmup_bars"]:]
             cover = coverage(feats, spells["index"], days)
             log.info("Index members with price data, %% by year: %s", cover)

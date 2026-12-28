@@ -27,6 +27,37 @@ def net_pct(entry: float, exit_: float, side: float) -> float:
     return ((exit_ / entry) * (1 - side) / (1 + side) - 1) * 100
 
 
+def slot_account(t: pd.DataFrame, slots: int, cost_pct: float, cash_yield_pct: float, start, end) -> dict:
+    """Compound an account over a trade list: each buy gets 1/slots of the account, idle cash earns interest.
+
+    t: fill_date, exit_date (blank = still open), pct_return (gross). Open trades count at their last price.
+    The account is valued only when a trade closes, so the worst drop leaves out swings inside open trades.
+    """
+    start, end = pd.Timestamp(start), pd.Timestamp(end)
+    rows = [(pd.Timestamp(r.fill_date),
+             pd.Timestamp(r.exit_date) if isinstance(r.exit_date, str) and r.exit_date else end,
+             float(r.pct_return)) for r in t.itertuples()]
+    # sales free their slot before that day's buys, except a trade bought and sold on one day
+    ev = sorted([(a, 1, 0, n) for n, (a, _, _) in enumerate(rows)]
+                + [(b, 2 if a == b else 0, 1, n) for n, (a, b, _) in enumerate(rows)])
+    cash, held, day, curve = 1.0, {}, start, [1.0]
+    for d, _, is_sale, n in ev:
+        cash *= (1 + cash_yield_pct / 100) ** (max((d - day).days, 0) / 365.25)
+        day = max(d, day)
+        if is_sale:
+            cash += held.pop(n) * (1 + (rows[n][2] - cost_pct) / 100)
+            curve.append(cash + sum(held.values()))
+        else:
+            held[n] = min((cash + sum(held.values())) / slots, cash)
+            cash -= held[n]
+    cash *= (1 + cash_yield_pct / 100) ** (max((end - day).days, 0) / 365.25)
+    value = cash + sum(held.values())
+    c = pd.Series(curve + [value])
+    years = (end - start).days / 365.25
+    return {"final_multiple": round(value, 3), "cagr_pct": round((value ** (1 / years) - 1) * 100, 1),
+            "max_drawdown_closed_pct": round(float((c / c.cummax() - 1).min()) * 100, 1)}
+
+
 def trade_stats(d: pd.DataFrame) -> dict:
     if d.empty:
         return {"trades": 0}

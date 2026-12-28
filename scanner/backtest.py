@@ -36,7 +36,8 @@ LIMITS = ["Survivorship bias: uses today's index constituents for the whole peri
 
 def run_backtest(cfg: dict, limit: int | None = None, start: str | None = None,
                  end: str | None = None, universe: pd.DataFrame | None = None,
-                 write: bool = True, prices: dict | None = None) -> dict:
+                 write: bool = True, prices: dict | None = None, prepare=None) -> dict:
+    """prepare: optional function applied to the feature tables first (research: index membership)."""
     if universe is None:
         universe = load_universe(cfg["universe"]["indexes"], cfg["output"]["data_dir"])
     if limit:
@@ -45,6 +46,8 @@ def run_backtest(cfg: dict, limit: int | None = None, start: str | None = None,
     industry = universe.set_index("symbol")["industry"].to_dict()
     feats, benchmarks, vix = load_market_data(cfg, symbols, cfg["backtest"]["period"], prices,
                                               liquidity_requirements(universe, cfg))
+    if prepare:
+        feats = prepare(feats)
     if not feats:
         raise RuntimeError("No usable price data")
     log.info("Backtest on %d symbols", len(feats))
