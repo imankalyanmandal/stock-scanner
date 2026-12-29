@@ -1,12 +1,12 @@
 {
-  "last_session": "2026-12-24",
+  "last_session": "2026-12-28",
   "rules": {
     "slots": 10,
     "cost_pct": 0.25
   },
   "summary": {
     "open": 0,
-    "to_buy": 0,
+    "to_buy": 2,
     "to_sell": 0,
     "closed": 0,
     "wins": 0,
@@ -16,5 +16,48 @@
     "avg_index_pct": null,
     "account_after_cost_pct": 0.0
   },
-  "trades": []
+  "trades": [
+    {
+      "id": 1,
+      "symbol": "MCX",
+      "company": "Multi Commodity Exchange of India Ltd.",
+      "industry": "Financial Services",
+      "status": "BUY_NEXT_OPEN",
+      "signal_date": "2026-12-28",
+      "rsi2": 2.7,
+      "entry_date": null,
+      "entry_price": null,
+      "last_date": "2026-12-28",
+      "last_close": 3827.8,
+      "current_pct": null,
+      "exit_date": null,
+      "exit_price": null,
+      "result": null,
+      "pnl_pct": null,
+      "pnl_after_cost_pct": null,
+      "index_pct": null,
+      "days_held": null
+    },
+    {
+      "id": 2,
+      "symbol": "CUPID",
+      "company": "Cupid Ltd.",
+      "industry": "Fast Moving Consumer Goods",
+      "status": "BUY_NEXT_OPEN",
+      "signal_date": "2026-12-28",
+      "rsi2": 4.5,
+      "entry_date": null,
+      "entry_price": null,
+      "last_date": "2026-12-28",
+      "last_close": 373.65,
+      "current_pct": null,
+      "exit_date": null,
+      "exit_price": null,
+      "result": null,
+      "pnl_pct": null,
+      "pnl_after_cost_pct": null,
+      "index_pct": null,
+      "days_held": null
+    }
+  ]
 }
