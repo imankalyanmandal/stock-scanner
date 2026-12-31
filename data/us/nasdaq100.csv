@@ -2,13 +2,13 @@ Symbol,Company Name,Industry
 ADBE,Adobe Inc.,Information Technology
 AMD,Advanced Micro Devices,Information Technology
 ABNB,Airbnb,Consumer Discretionary
-ALNY,Alnylam Pharmaceuticals,Health Care
 GOOGL,Alphabet Inc. (Class A),Information Technology
 GOOG,Alphabet Inc. (Class C),Information Technology
 AMZN,Amazon,Consumer Discretionary
 AEP,American Electric Power,Utilities
 AMGN,Amgen,Health Care
 ADI,Analog Devices,Information Technology
+ANT,Anthropic,Information Technology
 AAPL,Apple Inc.,Information Technology
 AMAT,Applied Materials,Information Technology
 APP,AppLovin,Information Technology
@@ -28,12 +28,10 @@ CCEP,Coca-Cola Europacific Partners,Consumer Staples
 CMCSA,Comcast,Communication Services
 CEG,Constellation Energy,Utilities
 CPRT,Copart,Consumer Discretionary
-CRWV,CoreWeave,Information Technology
 COST,Costco,Consumer Discretionary
 CRWD,CrowdStrike,Information Technology
 CSX,CSX Corporation,Industrials
 DDOG,Datadog,Information Technology
-DXCM,DexCom,Health Care
 FANG,Diamondback Energy,Energy
 DASH,DoorDash,Information Technology
 EXC,Exelon,Utilities
@@ -41,7 +39,9 @@ FAST,Fastenal,Industrials
 FER,Ferrovial,Industrials
 FTNT,Fortinet,Information Technology
 GEHC,GE HealthCare,Health Care
+GM,General Motors,Consumer Discretionary
 GILD,Gilead Sciences,Health Care
+HLT,Hilton Worldwide,Consumer Discretionary
 HONA,Honeywell Aerospace,Industrials
 HON,Honeywell Technologies,Industrials
 IDXX,Idexx Laboratories,Health Care
@@ -49,15 +49,16 @@ INTC,Intel,Information Technology
 INTU,Intuit,Information Technology
 ISRG,Intuitive Surgical,Health Care
 KDP,Keurig Dr Pepper,Consumer Staples
+KMB,Kimberly-Clark,Consumer Staples
 KLAC,KLA Corporation,Information Technology
 LRCX,Lam Research,Information Technology
 LIN,Linde plc,Materials
 LITE,Lumentum,Information Technology
 MAR,Marriott International,Consumer Discretionary
 MRVL,Marvell Technology,Information Technology
+MDLN,Medline Inc.,Health Care
 MELI,Mercado Libre,Consumer Discretionary
 META,Meta Platforms,Information Technology
-MCHP,Microchip Technology,Information Technology
 MU,Micron Technology,Information Technology
 MSFT,Microsoft,Information Technology
 MSTR,MicroStrategy,Information Technology
@@ -70,7 +71,6 @@ NFLX,"Netflix, Inc.",Consumer Discretionary
 NVDA,Nvidia,Information Technology
 NXPI,NXP Semiconductors,Information Technology
 ORLY,O'Reilly Automotive,Consumer Discretionary
-ODFL,Old Dominion Freight Line,Industrials
 PCAR,Paccar,Consumer Discretionary
 PLTR,Palantir Technologies,Information Technology
 PANW,Palo Alto Networks,Information Technology
