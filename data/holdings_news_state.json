@@ -1,7 +1,6 @@
 {
  "sent": {
   "ADANIPOWER": [
-   "b01e1abd65a5c730",
    "f5966db60a621df8",
    "74b3f196ee4f4779",
    "201989d766c01903",
@@ -30,10 +29,10 @@
    "03184026387ac5fd",
    "b9ece3dd79c83bef",
    "a77e6584f87a3e5f",
+   "14af6f3f5382f6cd",
    "f9a8cd225831fe09"
   ],
   "BSE": [
-   "f983ece7995401cd",
    "84527e3e64f100bf",
    "7b32d49a7c7b4bd7",
    "0231aa9df3d417b7",
@@ -62,7 +61,8 @@
    "bce7217dc4fb125b",
    "7edc2e7b045bec71",
    "a90256c4f4bae50c",
-   "f46f554025695d3c"
+   "f46f554025695d3c",
+   "00dc0b8d60d3099d"
   ],
   "GOKULAGRO": [
    "3198fc69eb6364a1",
@@ -97,7 +97,6 @@
    "96023887babdbd1a"
   ],
   "HBLENGINE": [
-   "a18fa448cbf632ae",
    "56145cdf0c278141",
    "18ea4642a29b374c",
    "347b733c60861cc2",
@@ -126,6 +125,7 @@
    "716634edc683da7f",
    "d14eaaf850998346",
    "14405f3ac108d3d2",
+   "97121654290c6702",
    "f1a9b98b7a00d06b"
   ],
   "HSCL": [
@@ -161,7 +161,6 @@
    "210ed20f6c16aab4"
   ],
   "M&M": [
-   "a2e57ebcb527a692",
    "253bc92f2f97a6d2",
    "83d1dac60b213784",
    "5fb68003ad9ea8ed",
@@ -190,10 +189,10 @@
    "b70c477e13de9e68",
    "da020cee61a8bbf6",
    "ee2265d09b547a76",
-   "38eed687282804a2"
+   "38eed687282804a2",
+   "4f774b3bff492e3d"
   ],
   "NH": [
-   "52b781eed725d75d",
    "eb3adcde9ed9f427",
    "b77d18510b856d48",
    "6f3ad2f270eafd77",
@@ -222,6 +221,7 @@
    "7e83110e41b5e655",
    "20166d7af4094bd8",
    "cde03b842d4a3039",
+   "797864ee49eeb333",
    "766b9fb5a33ab9e0"
   ],
   "RADICO": [
@@ -257,7 +257,6 @@
    "ce31781f8caacec2"
   ],
   "SHRIPISTON": [
-   "dd467165bd921cfe",
    "568d2803774eac62",
    "9f6b0fd663362ad9",
    "5df1a090e140ea1d",
@@ -286,10 +285,10 @@
    "a7bfedf79892f7e9",
    "75c5169100af12b7",
    "4690751f23621723",
-   "088e9964b0d8a2f3"
+   "088e9964b0d8a2f3",
+   "0f0fdaf86c184021"
   ],
   "TATAPOWER": [
-   "6a925b3c62529350",
    "44ab1604442f8a91",
    "172c95053a36d2cd",
    "71ec16dad0812035",
@@ -318,7 +317,8 @@
    "d141c226ba3ccc1d",
    "5a6f967de9d36aaa",
    "81577d390bed2b80",
-   "517e2ab337440272"
+   "517e2ab337440272",
+   "ab4906a177165ad1"
   ],
   "TI": [
    "70f996015af40f7b",
@@ -385,7 +385,6 @@
    "75f8e557595f16ed"
   ],
   "WAAREEENER": [
-   "bbe52e44e929864d",
    "170818c396642d39",
    "eabf10b28ec57809",
    "11f9f73458cc331f",
@@ -414,10 +413,10 @@
    "726c3e8e2f890768",
    "3b824fec07933742",
    "5dfcaa8fa346a87c",
-   "c2ef92eb160ad537"
+   "c2ef92eb160ad537",
+   "d48e852ba8652bc0"
   ],
   "JIOPLATFORMS": [
-   "f874850ac43c8c9c",
    "7f07fdd2f38ec85d",
    "4f52c81c207ce514",
    "62609ceaab572319",
@@ -446,10 +445,10 @@
    "fb635aff23cd032f",
    "ac250a095490926b",
    "3d5ac962009b22c6",
-   "7aac1d4096701005"
+   "7aac1d4096701005",
+   "93cf6195b4d0debf"
   ],
   "MAFANG": [
-   "2d6e62a3527c61c0",
    "d406564c23a985d5",
    "8c31d2e53a36b47a",
    "6b76471365a1f2bd",
@@ -478,10 +477,10 @@
    "8dbaf2cc7ecb0923",
    "9e9a105f7b67accd",
    "7f460003341782b6",
-   "be6fc5f7a9b2b3bd"
+   "be6fc5f7a9b2b3bd",
+   "dd2054a36681771e"
   ],
   "MON100": [
-   "eb299b75615e4eae",
    "9818ebd7f5b3dd19",
    "5bbe3ab3bedfaca0",
    "83e106e2dd70daa6",
@@ -510,10 +509,10 @@
    "aaf7a15d86a0aa8f",
    "e8d516e795a5d014",
    "a4577a4f75e9aa2f",
-   "0a2bfb34b2414feb"
+   "0a2bfb34b2414feb",
+   "e009119f350fd6f3"
   ],
   "SILVERBEES/SILVERIETF": [
-   "b0dcebbde8dd86cf",
    "f36f8bd0833e4b4e",
    "9e4eb89b0af838c1",
    "66455772791ec737",
@@ -542,17 +541,12 @@
    "3b1eef700e74b883",
    "b085be9f2d808a22",
    "24a929335ab23a4f",
-   "5d3a61be92745ede"
+   "5d3a61be92745ede",
+   "fdcd4dc75c521a51"
   ]
  },
  "seen": {
   "ADANIPOWER": [
-   "adani power, iex, tata power, adani energy, ntpc: top power stocks to buy; check fresh price targets",
-   "why stock market is down today? factors behind the fall of equity benchmarks in today’s trade",
-   "adani’s top money man: “stock crash is pure noise… our cash engine is unstoppable!”",
-   "nasdaq futures fall 0.65% after wall street tech selloff; nvidia and amd shares slide on us chip export bill",
-   "who knew before gqg sold?",
-   "sjvn share price hits 20% upper circuit on tuesday as india-nepal hydropower project moves forward with ₹5,792 crore investment",
    "adani power stock price rises as company awards ₹199.20 crore order for seven upcoming power projects",
    "adani power share price target: nuvama bets on rising power demand, sees 16% upside",
    "jindal supreme cash flow, financial statements",
@@ -626,17 +620,15 @@
    "adani group stocks today, december 31: adani power gains 1.94%, adani energy solutions rises 1.53%, ambuja cement falls 0.97%",
    "sheel biotech yearly results, financial summary",
    "indian billionaire gautam adani's two companies hit with $6.3 million in tax demands",
-   "agro tech foods target share price, agro tech foods share price forecast"
+   "agro tech foods target share price, agro tech foods share price forecast",
+   "half yearly results, half yearly earnings for arvee laboratories",
+   "shyam telecom cash flow, financial statements",
+   "chang chung ling moves sat against sebi's ₹20 lakh penalty in adani case",
+   "adani power and adani enterprises among 5 adani group stocks that surge upto 27% in 2026. do you hold any of these shares?",
+   "vinod texworld cash flow, financial statements",
+   "adani power stock: price, balance sheet, valuation and momentum"
   ],
   "BSE": [
-   "the indian wood products company share price, stock price today - nse/bse live",
-   "rentomojo ltd. share price today - rentomojo ltd. stock price live nse/bse",
-   "mmtc shares jump 14% in a falling market, what's driving the sudden rally?",
-   "large-cap segment faces pressure as bse 100 index declines amid mixed stock performances",
-   "stock market holiday: nse, bse to remain closed on december 25 tomorrow for christmas",
-   "kei industries (bse:517569) shares slid even though profit rose",
-   "carlsberg india ltd share price today nse/bse charts",
-   "nippon india nifty india defence etf stock/share price , nse/bse forecast news and live quotes",
    "nykaa pays ₹23,600 fine to nse and bse for delayed xbrl filing",
    "ujin pharma shares end over 9 pc higher in debut trade",
    "anant raj wins bse, nse approval for data center revamp",
@@ -708,7 +700,15 @@
    "multibagger stocks of 2026: shares that turned rs 1 lakh into rs 5 lakh",
    "cubex tubings limited (nse:cubextub) gets exchange in-principle approvals for 50,00,000 convertible warrants",
    "monteil share price, stock price today - nse/bse live",
-   "maharaja polyfab ltd. stock/share price , nse/bse forecast news and live quotes"
+   "maharaja polyfab ltd. stock/share price , nse/bse forecast news and live quotes",
+   "stock market holiday today: are bse and nse closed on january 1, new year's day?",
+   "shriram food industry ipo allotment status: check online on mufg intime, nse & bse for live updates",
+   "cupid share price crashes around 20% after rebound as stock faces fresh selling pressure despite over 250% gains in 2026",
+   "conceptia technologies ipo allotment status: check online on integrated, nse sme for live updates",
+   "national stock exchange of india ltd share price today nse/bse charts",
+   "paptech corp ltd share price today nse/bse charts",
+   "matangi rubber ltd share price today nse/bse charts",
+   "sobo films holding ltd share price today nse/bse charts"
   ],
   "GOKULAGRO": [
    "yashhtej industries (india) ltd share price",
@@ -757,7 +757,6 @@
    "invesco india nifty it etf stock/share price , nse/bse forecast news and live quotes"
   ],
   "HBLENGINE": [
-   "exide industries ltd valuation turns attractive amid mixed market returns",
    "bse industrials index price today, bse industrials share price, bse industrials live charts",
    "hbl engineering wins rs 54.12 crore order from west central railway for kavach project",
    "hbl power investor analysis | stockiq",
@@ -836,7 +835,8 @@
    "hbl engineering ltd sees sharp open interest surge amid mixed market signals",
    "hbl engineering ltd sees sharp open interest surge amid mixed market signals",
    "hbl engineering ltd sees significant open interest surge amid market volatility",
-   "brokerage sets buy on indusind bank, glenmark, hbl engineering stock: know target price"
+   "brokerage sets buy on indusind bank, glenmark, hbl engineering stock: know target price",
+   "hbl engineering ltd sees sharp rise in derivatives open interest amid mixed price action"
   ],
   "HSCL": [
    "dcm shriram commissions second line of calcium chloride facility at bharuch",
@@ -921,13 +921,6 @@
    "10 best multibagger stocks in india december 2026 for long-term gains"
   ],
   "M&M": [
-   "auto stocks today, december 24: olectra greentech plunges 5.50%, sharda motor falls 2.02%, m&m drops 1.16%",
-   "sensex slides 665 points as us rate-hike fears hit indian shares",
-   "titan, bse and 3 other nifty 50 stocks trading above their 50 ema",
-   "stock recommendations for 24 december from marketsmith india",
-   "panabyte technologies wins rs 8.0 crore order from mahindra & mahindra",
-   "stock markets fall in early trade dragged by it firms, us fed rate hike jitters",
-   "sensex & nifty tumble nearly 1% dragged down by selling in it and fmcg stocks",
    "top 10 automakers by market value: tesla leads, really leads…",
    "mahindra & mahindra shares decline 1.79% amid broader market weakness",
    "markets end in red on selling in it, fmcg stocks",
@@ -1000,17 +993,16 @@
    "auto stocks today, december 31: sharda motor falls 3.50%, tata motors pv drops 2.73%, sml mahindra rallies 3.07%",
    "vedanta shares rise 5% as anil agarwal's group targets ₹4.70 lakh crore revenue in 2 years: buy, sell or hold?",
    "nalco shares: down 9% in one month! navratna psu stock jumps 5% despite trump's tariff jolt; here's why",
-   "p/e at 21.7 vs industry's 24.58: what the data shows for mahindra & mahindra ltd"
+   "p/e at 21.7 vs industry's 24.58: what the data shows for mahindra & mahindra ltd",
+   "kotak mahindra bank confirms anup saha as ceo from january 1",
+   "stock market 2026 returns: sensex, nifty fall over 3% each; check top 10 gainers and losers",
+   "mahindra & mahindra shares gain over 2% to close at rs 3,480.30",
+   "sensex, nifty end 2026 on bullish note, but post first annual decline in 11 years",
+   "markets wrap up last trading session of 2026 on bullish note; sensex, nifty down over 3 pc annually",
+   "m&mfin esop trust transfers 28,038 shares under rsu plan 2023",
+   "sensex surges 703 points in 2026 finale, benchmark indices suffer first annual loss in 11 years"
   ],
   "NH": [
-   "defence stock: can faster order execution help krishna defence achieve its 30% fy27 revenue growth target?",
-   "rbi hikes repo rate by 50 bps to 6%: why did it raise rates, and how will it impact the stock market?",
-   "four stocks to buy today, december 4: uno minda, narayana hrudayalaya, aurobindo pharma and apollo hospitals",
-   "data centre cooling stock to buy now for 50% upside; recommended by jefferies",
-   "₹1 to ₹347: multibagger stock turns ₹1 lakh into ₹34 lakhs in just 5 years",
-   "moschip shares: can the vayavya labs acquisition strengthen its semiconductor business?",
-   "stock up 127% in 1 year: steel strips wheels' ₹1,400 crore expansion and ₹404 ebitda per wheel explained",
-   "vikram solar shares down 50% after 95% profit crash in q2: why is pl capital bullish now?",
    "narayana hrudayalaya limited (nh/inr) earnings date, reports and estimates",
    "narayana hrudayalaya ltd is rated hold",
    "narayana hrudayalaya limited stock price prediction: today, tomorrow, next week (nh/inr)",
@@ -1082,7 +1074,15 @@
    "narayana hrudayalaya ltd technical momentum shifts amid mixed market signals",
    "brokerages' choice: kotak neo, motilal oswal, icici direct pick 15 stocks for 2027",
    "nh - narayana hrudayalaya: capacity growth and uk recovery with leverage discipline",
-   "narayana hrudayalaya ltd surges 5.44% to day's high of rs 2007 — outperforms sector by 3.95 percentage points"
+   "narayana hrudayalaya ltd surges 5.44% to day's high of rs 2007 — outperforms sector by 3.95 percentage points",
+   "orient cement merges with ambuja cements as amalgamation scheme takes effect",
+   "kotak mahindra bank appoints anup kumar saha as new md & ceo",
+   "hudco achieves rs. 1,29,643.30 crore in loan sanctions for nine-month period ending december 2026",
+   "narayana hrudayalaya announces effective date of merger with meridian medical research and hospital",
+   "narayana hrudayalaya merger with meridian effective dec 31",
+   "narayana hrudayalaya limited scheme effective, capital ₹415 crore",
+   "tata motors passenger vehicles announces special window for re-lodgement of physical share transfer deeds",
+   "anant raj publishes sustainability report for fy2025-26"
   ],
   "RADICO": [
    "radico khaitan, united spirits, united breweries shares fall after delhi proposes 25% liquor duty hike",
@@ -1230,14 +1230,11 @@
    "motilal oswal names spr auto as top 2027 pick with 37% upside",
    "angel one and 3 other nifty 500 stocks trading above their 50 ema and 200 ema",
    "spr auto technologies reports dec. 30, 2026 ncd interest payments of ₹9,20,00,000 and ₹9,26,30,180",
-   "spr auto technologies ltd upgraded to strong buy on robust fundamentals and technicals"
+   "spr auto technologies ltd upgraded to strong buy on robust fundamentals and technicals",
+   "spr auto technologies chro poonam bharti resigns effective dec 31",
+   "spr auto technologies shripiston: chro resignation dec 2026"
   ],
   "TATAPOWER": [
-   "adani power, iex, tata power, adani energy, ntpc: top power stocks to buy; check fresh price targets",
-   "half yearly results, half yearly earnings for shaily engg plastics",
-   "how holding company discount can impact tata sons’ valuation",
-   "tata power (nse:tatapower) issues duplicate securities notices in december 2026: full details",
-   "half yearly results, half yearly earnings for sillverton industrie",
    "power grid corp. of india slides wednesday, outperforms competitors",
    "tata power tatapower trading window closure dec 2026",
    "sutlej textiles nine monthly results, nine monthly earnings for sutlej textiles",
@@ -1312,7 +1309,12 @@
    "tata power enters 2027 with over 3.8 gw data-centre opportunity pipeline",
    "tata power outlines 3.82 gw data center pipeline across india",
    "fujiyama power systems l share price",
-   "tata power files appeal in singapore court; hearing set for jan 19, 2027"
+   "tata power files appeal in singapore court; hearing set for jan 19, 2027",
+   "half yearly results, half yearly earnings for arvee laboratories",
+   "vinod texworld cash flow, financial statements",
+   "tata power company stock: price action, debt and cash readings",
+   "tata power stock in 5 years: profit, capex, targets, risks",
+   "top stocks to watch today: yes bank, bhel, adani group, irfc shares in focus on thursday, dec 31 | full list here"
   ],
   "TI": [
    "diageo topples pernod ricard as india's biggest spirits maker after imperial blue sale",
@@ -1472,12 +1474,6 @@
    "vijaya diagnostic centre vijaya trading window closure jan 2027"
   ],
   "WAAREEENER": [
-   "ireda, premier energies and other solar stocks rebound up to 11% after weeks of losses. what sparked the rally?",
-   "waaree energies shares jump over 2% as $38.35 million us tax credit windfall boosts cash flows- moneycontrol.com",
-   "waaree energies shares jump over 2% as $38.35 million us tax credit windfall boosts cash flows",
-   "waaree energies shares jump over 2% as $38.35 million us tax credit windfall boosts cash flows",
-   "waaree energies (nsei:waareeener) stock may trade at a premium as earnings face scrutiny",
-   "waaree energies q2fy27 results: net profit ₹753.6 cr, $38.35m ira credit",
    "waaree energies q2fy27 net profit falls to ₹753.6 cr; secures $38.35m ira credit",
    "waaree energies closes usd 38.35 million tax credit deal",
    "waaree gains 2.37% as $38.35 million boosts us cash flow",
@@ -1551,16 +1547,15 @@
    "waaree energies shares hit 52-week low; what does rs 3,900 crore capex rollback mean for investors?",
    "waaree energies, juniper green, fujiyama: green energy stocks gain 5% after order inflows, capex plans, other updates",
    "waaree energies (waareeener) ipo ₹1,503; now ₹1,862.90",
-   "societe generale acquires 75,000 shares of divi’s labs as morgan stanley offloads stake"
+   "societe generale acquires 75,000 shares of divi’s labs as morgan stanley offloads stake",
+   "buy, sell or hold: varun beverages, bosch, hyundai motor india, waaree energies, irfc and suzlon energy — ask profit",
+   "ahead of market: 10 things that will decide stock market action on friday",
+   "waaree energies seeks reclassification of waaree semicon to public",
+   "waaree energies completes plant relocation to chikhli facility",
+   "waaree energies completes relocation of manufacturing equipment to chikhli facility",
+   "waaree energies waareeener promoter reclassification 2026"
   ],
   "JIOPLATFORMS": [
-   "jio platforms share price",
-   "cyber attack alert! punjab & sind bank shares in focus after becoming latest lender to report cyber securi",
-   "sensex and nifty pre-opening: trading setup for the day",
-   "the great indian ipo rush: blockbuster listings, flops and the year's biggest surprises | vantage",
-   "india ipo market could raise over ₹2 trillion in 2027",
-   "buy, sell or hold: nhpc, tata steel, idfc first bank, maruti suzuki, jio platforms and ongc — ask profit",
-   "steadview capital sells 18.94 lakh bluestone shares worth rs 139 crore via block deal; franklin templeton",
    "rpel promoters sell 14.83 lakh shares worth rs 255 crore in block deal; tata aia, abu dhabi investment amo",
    "two in three ipos reward investors",
    "jio ipo live tracker – subscription & latest updates",
@@ -1633,17 +1628,16 @@
    "wealth creation in 2026: reliance, adani and 2027 outlook",
    "potential tata sons listing to coca-cola: 10 mega ipos to watch in rs 3.56 lakh crore pipeline for 2027",
    "citi leads six indian ipos worth ₹62,699 crore, including jio, nse, carlsberg and oyo; tops global ipo rankings with 54 deals in 2026",
-   "dividend alert! last day to buy irctc shares for rs 6 dividend. are you buying after stock drops 38% in 20"
+   "dividend alert! last day to buy irctc shares for rs 6 dividend. are you buying after stock drops 38% in 20",
+   "nse facilitates rs 26.8 lakh crore fund mobilisation in 2026, ipos raise rs 1.97 lakh crore",
+   "jio platforms share price - live nse: jpl stock price & chart",
+   "appl containers stock splits: check stock splits history, ratio, face value & split date",
+   "from jio platforms to nse: how the biggest ipos of 2026 are faring now",
+   "d-st rebounds on final day of 2026! sensex jumps 700 points, nifty above 25,300, but both end year in red.",
+   "ipo market 2026: 141 companies raise record ₹1.98 lakh crore; jio platforms, nse, sbi funds top the list",
+   "top 10 business stories of 2026: jio and nse ipos, tata tensions, rbi rate hikes and trade deals"
   ],
   "MAFANG": [
-   "michael burry ditched his nvidia calls and bought broadcom",
-   "amd ceo lisa su sold 40,000 shares at about $411 this month. now the stock trades near $490 and is up 129% this year",
-   "wall street’s biggest nvidia bull cuts price target and flags four risks for stock",
-   "wall st rises on nvidia despite inflation jitters",
-   "wall street rises ahead of christmas, tech stocks support index rally",
-   "wall street gets a christmas boost from megacap stocks",
-   "wall street rises as santa rally period begins, while chip stocks fall",
-   "shopify stock is 74 cents from a record at 109 times earnings. time to take profits?",
    "is netflix stock cheap right now?",
    "selling ai servers beat owning nvidia in 2026: hpe, dell and cisco crushed nvidia",
    "prediction: this stock could double by the end of 2027",
@@ -1715,17 +1709,17 @@
    "growing concerns over ai's impact on jobs and society - meta stock outlook: what should investors watch next?",
    "nvidia amd broadcom shares fall as chip index drops 1.5%",
    "dow jones industrial average drops nearly 500 points as tech weakness drags wall street to a third losing day",
-   "us markets today: anthropic, nvidia, amd shares under pressure? what's dragging ai stocks lower as nasdaq slides"
+   "us markets today: anthropic, nvidia, amd shares under pressure? what's dragging ai stocks lower as nasdaq slides",
+   "nvidia's 2027 outlook splits wall street: $360 bull case vs. $135 bear case as probes linger",
+   "broadcom’s reported $15.7b oracle deal locks out nvidia—buy the custom silicon breakout",
+   "tom lee has a new favorite magnificent 7 stock for 2027 and it’s not tesla",
+   "broadcom’s reported $15.7b oracle deal locks out nvidia—buy the custom silicon breakout",
+   "if you bought $1,000 of facebook stock in 2016 and never sold, here's what you'd have today",
+   "the fed now lists an ai spending pullback as a risk to the economy, and nvidia stock is down 27%",
+   "2 things nvidia has to do in 2027 to hit wall street's $217 price target",
+   "us stocks fall in final 2026 session as ai worries and rate hike fears weigh"
   ],
   "MON100": [
-   "best tech and ai stocks to buy in 2027: jbl for value and ai growth",
-   "arista networks vs. ibm: which stock is a better buy for 2027?",
-   "us stock market today: wall street indexes s&p 500, dow jones, nasdaq to enjoy early 'santa claus rally' o",
-   "stock market extends year-end gains; anthropic, nvidia lead tech rally as nasdaq retakes 50-day line",
-   "nasdaq falls as us inflation and chip restrictions pressure tech stocks",
-   "stocks climb on tech strength and easing us-china trade tensions",
-   "nasdaq composite advances 0.67% as tech shares lead",
-   "nasdaq 100 and s&p500: tech stocks rise as china trade truce eases fears",
    "us stock market today: nasdaq up 0.6%, dow jumps 160 points at open as investors bet on santa rally",
    "nasdaq composite today: trade truce spurs tech before the opening bell",
    "nasdaq composite today: trade truce spurs tech before the opening bell",
@@ -1797,16 +1791,17 @@
    "us stocks fall for third day as ai fears hit tech shares; dow slips below 50,000",
    "s&p 500, nasdaq drop for third session amid broader tech weakness, while fed minutes reveal lingering inflation — ant, uber, intc, nvda, spcx in focus",
    "zhibao technology receives nasdaq noncompliance notice over publicly held shares",
-   "zhibao technology announces receipt of nasdaq deficiency letter regarding publicly held shares"
+   "zhibao technology announces receipt of nasdaq deficiency letter regarding publicly held shares",
+   "accenture vs. adobe: which tech stock is a better buy for 2027?",
+   "arista networks vs. servicenow: which technology stock is a better buy for 2027?",
+   "investing in the stock market in 2027? make this move first.",
+   "bigbear.ai vs. innodata: here's the artificial intelligence stock to buy for 2027",
+   "three reasons why us stock market is crashing: nasdaq plunges 1.5%, dow down 600 points",
+   "figma vs. palantir technologies: which tech stock is a better buy for 2027?",
+   "honeywell technologies vs. vertiv: which industrial tech stock is a better buy for 2027?",
+   "stock market today: dow, s&p 500, and nasdaq in focus this morning"
   ],
   "SILVERBEES/SILVERIETF": [
-   "silver rate today in north east delhi 24th december, 2026 : 1 kg, todays silver price in north east delhi",
-   "silver rate today in chittorgarh 24th december, 2026 : 1 kg, todays silver price in chittorgarh",
-   "silver rate today in gulbarga 24th december, 2026 : 1 kg, todays silver price in gulbarga",
-   "gold, silver prices | ai bubble burst: where are mcx gold, silver rates in india headed in 2027? experts' views, targets",
-   "silver and gold prices in india under pressure as markets brace for more fed rate hikes",
-   "silver rate today in gulbarga 25th december, 2026 : 1 kg, todays silver price in gulbarga",
-   "silver rate today in purba bardhaman (25 dec 2026)",
    "gold rate today, december 25, 2026: 24k gold at ₹1.25 lakh, silver near ₹1.50 lakh per kg",
    "silver rate today in kurukshetra 25th december, 2026 : 1 kg, todays silver price in kurukshetra",
    "silver rate today in bundi 25th december, 2026 : 1 kg, todays silver price in bundi",
@@ -1879,11 +1874,17 @@
    "silver rate today in pratapgarh 31st december, 2026 : 1 kg, todays silver price in pratapgarh",
    "silver rate today in chickmagaluru 31st december, 2026 : 1 kg, todays silver price in chickmagaluru",
    "gold rate today, december 31, 2026 in delhi, hyderabad, chennai, bengaluru at ibja, tanishq, joyalukkas, m",
-   "gold prices surge to ₹1.63 lakh per 10 grams: experts predict a rally to ₹1.70 lakh per 10 grams by december"
+   "gold prices surge to ₹1.63 lakh per 10 grams: experts predict a rally to ₹1.70 lakh per 10 grams by december",
+   "silver rate today in purba bardhaman (31 dec 2026)",
+   "gold, silver rates today, december 31: check 24k, 22k gold prices in delhi, mumbai, bengaluru; silver rates per kg",
+   "silver rate today in muzaffarpur (31 dec 2026)",
+   "silver rate today in karnal 31st december, 2026 : 1 kg, todays silver price in karnal",
+   "gold and silver seen range-bound as traders watch key mcx levels",
+   "silver rate today in pratapgarh (31 dec 2026)",
+   "silver rate today in dhanbad (31 dec 2026)"
   ]
  },
  "slots": {
-  "2026-12-18-mid": "2026-12-18T13:22:49+05:30",
   "2026-12-18-pm": "2026-12-18T23:21:14+05:30",
   "2026-12-19-mid": "2026-12-19T13:05:30+05:30",
   "2026-12-21-mid": "2026-12-21T14:04:26+05:30",
@@ -1903,6 +1904,7 @@
   "2026-12-30-am": "2026-12-30T01:54:24+05:30",
   "2026-12-30-mid": "2026-12-30T14:35:06+05:30",
   "2026-12-31-am": "2026-12-31T01:21:56+05:30",
-  "2026-12-31-mid": "2026-12-31T14:33:12+05:30"
+  "2026-12-31-mid": "2026-12-31T14:33:12+05:30",
+  "2027-01-01-am": "2027-01-01T01:39:10+05:30"
  }
 }
