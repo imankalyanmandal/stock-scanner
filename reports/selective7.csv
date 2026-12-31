@@ -1,4 +1,8 @@
 id,symbol,company,industry,status,signal_date,rsi2,entry_date,entry_price,last_date,last_close,current_pct,exit_date,exit_price,result,pnl_pct,pnl_after_cost_pct,index_pct,days_held
-1,MCX,Multi Commodity Exchange of India Ltd.,Financial Services,OPEN,2026-12-28,2.7,2026-12-29,3840.0,2026-12-29,3869.0,0.76,,,,,,,0.0
-2,CUPID,Cupid Ltd.,Fast Moving Consumer Goods,OPEN,2026-12-28,4.5,2026-12-29,377.0,2026-12-29,379.3,0.61,,,,,,,0.0
-3,AZAD,Azad Engineering Ltd.,Capital Goods,BUY_NEXT_OPEN,2026-12-29,3.6,,,2026-12-29,2599.7,,,,,,,,
+1,MCX,Multi Commodity Exchange of India Ltd.,Financial Services,OPEN,2026-12-28,2.7,2026-12-29,3840.0,2026-12-30,3809.8,-0.79,,,,,,,1.0
+2,CUPID,Cupid Ltd.,Fast Moving Consumer Goods,OPEN,2026-12-28,4.5,2026-12-29,377.0,2026-12-30,292.05,-22.53,,,,,,,1.0
+3,AZAD,Azad Engineering Ltd.,Capital Goods,OPEN,2026-12-29,3.6,2026-12-30,2599.7,2026-12-30,2538.5,-2.35,,,,,,,0.0
+4,ATHERENERG,Ather Energy Ltd.,Automobile and Auto Components,BUY_NEXT_OPEN,2026-12-30,1.4,,,2026-12-30,2100.0,,,,,,,,
+5,PPLPHARMA,Piramal Pharma Ltd.,Healthcare,BUY_NEXT_OPEN,2026-12-30,2.0,,,2026-12-30,260.4,,,,,,,,
+6,ACUTAAS,Acutaas Chemicals Ltd.,Healthcare,BUY_NEXT_OPEN,2026-12-30,3.9,,,2026-12-30,4200.0,,,,,,,,
+7,MTARTECH,MTAR Technologies Ltd.,Capital Goods,BUY_NEXT_OPEN,2026-12-30,4.4,,,2026-12-30,7048.5,,,,,,,,
