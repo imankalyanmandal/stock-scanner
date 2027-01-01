@@ -41,13 +41,13 @@ def send_exit_alerts(cfg: dict) -> str:
 
 
 def delete_daily_reports(out_dir: str, keep: str | None = None) -> list[Path]:
-    """Remove the per-day scan_<date>.{html,csv,json} files once they have gone out on Telegram.
+    """Remove the per-day scan_<date>.{html,csv,json} and screen_<date>.csv files once they have gone out on Telegram.
 
     keep: a session date whose files stay (used when this run's Telegram send failed).
     """
     removed = []
-    for p in Path(out_dir).glob("scan_*"):
-        if p.suffix in (".html", ".csv", ".json") and not (keep and p.stem == f"scan_{keep}"):
+    for p in [*Path(out_dir).glob("scan_*"), *Path(out_dir).glob("screen_*")]:
+        if p.suffix in (".html", ".csv", ".json") and not (keep and p.stem in (f"scan_{keep}", f"screen_{keep}")):
             p.unlink()
             removed.append(p)
     return removed

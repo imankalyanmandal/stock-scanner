@@ -12,6 +12,7 @@ from . import tracker as T
 from .data import download_prices, fetch_delivery
 from .enrich import upcoming_events
 from .news import bse_code_map, check_stock
+from .screen import run_screen
 from .ownership import annotate
 from .results import NSEClient, get_snapshot, results_calendar, summary_line
 from . import double7 as D7
@@ -423,6 +424,18 @@ def run(cfg: dict, with_news: bool = True, limit: int | None = None, force: bool
     if duplicate:
         notes.append("Same session as the previous run; picks were not added to the journal again.")
 
+    # breakout quality screen (information only; never changes the selection)
+    screen = None
+    if cfg.get("screen", {}).get("enabled"):
+        try:
+            screen = run_screen(current, info, cfg, excluded, fetch=with_news)
+            log.info("Screen: %d breakouts, %d above 200 DMA, %d passed, %d ROE unknown",
+                     screen["breakouts"], screen["above_200dma"], len(screen["passed"]),
+                     len(screen["roe_unknown"]))
+        except Exception as e:  # never let the screen break the scan
+            log.exception("screen failed")
+            screen = {"error": f"{type(e).__name__}: {e}"}
+
     result = {"session": session, "regime": regime, "picks": picks, "watchlist": watchlist,
               "nse_mcp": nse_stats,
               "rejected": rejected, "universe_size": len(symbols), "evaluated": len(current),
@@ -430,6 +443,7 @@ def run(cfg: dict, with_news: bool = True, limit: int | None = None, force: bool
               "currency": cfg["market"].get("currency", "₹"),
               "vix_label": cfg["market"].get("vix_label", "India VIX"),
               "double7": dip, "duplicate": duplicate, "note": " ".join(notes), "macro": gm,
+              "screen": screen,
               "stale": {"session": session, "expected": expected.isoformat()} if stale else None,
               "news_vetoed": [{"symbol": p["symbol"], "company": p["company"],
                                "reason": p["news"].get("reason"),

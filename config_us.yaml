@@ -97,6 +97,7 @@ macro:
     nikkei: "^N225"
     hangseng: "^HSI"
 
+screen: {enabled: false}            # looks up ROE for NSE tickers
 results: {enabled: false}           # NSE filings; US earnings dates come from Yahoo
 ownership: {enabled: false}         # NSE filings
 deals: {enabled: false}             # NSE bulk/block deals
