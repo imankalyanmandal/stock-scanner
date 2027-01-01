@@ -5,6 +5,8 @@ and sends the top 3–5 swing setups (stage-2 uptrend leaders only) with a buy-s
 first target, position size and exit plan. Every pick is logged to a journal and replayed against
 real prices, and `backtest.py` runs the exact same rules over 5 years of history.
 
+How the filters work and how a stock becomes a pick: [SCANNER_LOGIC.md](SCANNER_LOGIC.md).
+
 ## Quick start
 
 ```bash
