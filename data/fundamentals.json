@@ -1,0 +1,12 @@
+{
+ "ICICIGI": {
+  "roe_pct": 13.63,
+  "source": "yahoo_info",
+  "fetched": "2027-01-01"
+ },
+ "TBOTEK": {
+  "roe_pct": 17.49,
+  "source": "yahoo_info",
+  "fetched": "2027-01-01"
+ }
+}
