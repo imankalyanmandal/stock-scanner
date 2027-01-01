@@ -681,6 +681,7 @@ def test_premarket_recheck(monkeypatch, tmp_path):
                        for s in ("GOOD", "BAD")], "2026-10-23", {"regime": "strong", "size_mult": 1})
     J.save(jdf, cfg["journal"]["path"])
     monkeypatch.setattr(premarket, "bse_code_map", lambda *a: {})
+    monkeypatch.setattr("scanner.universe._fetch_csv", lambda fname: None)     # offline: use the cached lists
 
     def fake_check(symbol, company, isin, cfg, codes, max_age_hours=None):
         assert max_age_hours == cfg["news"]["premarket_lookback_hours"]
