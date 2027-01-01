@@ -1,8 +1,7 @@
 {
   "session": "2027-01-01",
-  "at": "2027-01-01T16:57:12",
-  "sendMessage": "ok",
-  "sendDocument": "ok",
+  "at": "2027-01-01T17:24:32",
+  "sendMessage": "skipped: session already alerted (run with --force to resend)",
   "exit_alerts": "0/0 sent",
   "deleted_daily_files": 4
 }
