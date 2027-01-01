@@ -103,6 +103,11 @@ def last_complete_session(cfg: dict, prices: dict, symbols: list[str], cutoff):
 def latest_prices(cfg: dict, symbols: list[str], expected):
     """Prices for a live run: Yahoo plus NSE's official latest session. Returns (prices, cutoff, budget, stats)."""
     prices = download_prices(symbols + market_symbols(cfg), period=cfg["data"]["period"], **price_args(cfg))
+    # During market hours Yahoo already has today's half-finished bar, which would hide a missing `expected` bar
+    end = pd.Timestamp(expected)
+    for s in symbols:
+        if s in prices:
+            prices[s] = prices[s][prices[s].index <= end]
     budget, stats = apply_nse_official(cfg, prices, symbols, expected)
     return prices, last_complete_session(cfg, prices, symbols, expected), budget, stats
 
@@ -215,7 +220,9 @@ def run(cfg: dict, with_news: bool = True, limit: int | None = None, force: bool
 
     # journal: replay open trades with the new prices before adding today's picks
     jdf = J.update(J.load(jcfg["path"]), feats, cfg)
-    duplicate = (not force) and J.last_session(jcfg["state_path"]) == session
+    # an older session counts as done too: incomplete prices can make a later run fall back to the day before
+    scanned = J.last_session(jcfg["state_path"]) or ""
+    duplicate = (not force) and scanned >= session
 
     # trade tracker: move every tracked BUY forward with the new prices (target / stoploss)
     tcfg = T.settings(cfg)
@@ -233,7 +240,7 @@ def run(cfg: dict, with_news: bool = True, limit: int | None = None, force: bool
     if trades:
         T.update(trades, tracker_prices(trades, feats, cfg), cfg, cutoff=cutoff, can_buy=can_buy)
     dip = D7.run_all(cfg, feats, benchmarks, universe) if cfg.get("double7") else None      # US only
-    stale = pd.Timestamp(session).date() < expected
+    stale = session < expected.isoformat() and scanned < expected.isoformat()
 
     regime = regime_at(_bench_at(benchmarks, last_ts),
                        breadth.get(last_ts, math.nan), _vix_at(vix, last_ts), cfg)
@@ -416,7 +423,7 @@ def run(cfg: dict, with_news: bool = True, limit: int | None = None, force: bool
         if not duplicate:
             wide = T.add_picks(wide, picks, session, T.settings(wide_cfg)["strategies"])
         T.save(wide, wide_cfg)
-    J.mark_session(jcfg["state_path"], session)
+    J.mark_session(jcfg["state_path"], max(session, scanned))
 
     if stale:
         notes.append(f"Price data is behind: latest session in the data is {session}, "
