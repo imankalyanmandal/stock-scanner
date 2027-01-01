@@ -99,6 +99,7 @@ macro:
 
 screen: {enabled: false}            # looks up ROE for NSE tickers
 results: {enabled: false}           # NSE filings; US earnings dates come from Yahoo
+quality: {enabled: false}              # NSE filings
 ownership: {enabled: false}         # NSE filings
 deals: {enabled: false}             # NSE bulk/block deals
 holdings_news: {enabled: false}
