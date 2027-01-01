@@ -1,0 +1,35 @@
+name: tmp quality live
+on:
+  push:
+    branches: [feature/quality-checks]
+permissions:
+  contents: read
+jobs:
+  v:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -q -r requirements.txt
+      - run: |
+          python - <<'P'
+          import csv, json
+          from scanner import quality as Q, notify
+          from scanner.config import load_config
+          from scanner.results import NSEClient, get_snapshot
+          cfg = load_config("config.yaml"); cfg["results"]["cache_dir"] = "/tmp/rc"
+          uni = {}
+          import glob
+          for f in glob.glob("data/ind_*.csv"):
+              for r in csv.DictReader(open(f)): uni[r["Symbol"]] = {"symbol": r["Symbol"], "company": r["Company Name"], "industry": r["Industry"]}
+          names = [s for s in "EICHERMOT CPPLUS AFFLE MEESHO SONACOMS SUNPHARMA SANSERA TCS RELIANCE HAL BAJFINANCE HDFCBANK".split() if s in uni]
+          c = NSEClient(delay=1.0)
+          rows = Q.run([], [uni[s] for s in names], cfg, lambda s: get_snapshot(c, s, cfg))
+          for r in rows: print("VERIFY", json.dumps({k: r[k] for k in Q.COLUMNS if k not in ("session", "company", "found_by")}))
+          for s in names:
+              try: d = json.load(open(f"/tmp/rc/{s}.json")); print("RAW", s, d["basis"], d["period_end"], d["revenue_cr"], d["net_profit_cr"])
+              except OSError: print("RAW", s, "none")
+          for l in notify.quality_lines(rows): print("TG", l)
+          P
