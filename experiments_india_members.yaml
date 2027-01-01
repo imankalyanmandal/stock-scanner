@@ -1,0 +1,26 @@
+# India: does momentum still work when a stock can be traded only while it was really in the Nifty 500?
+# "today" variants use today's list for the whole period; "members" variants use the list of each date,
+# including stocks later dropped. Fixed before any result was seen. Costs are round trip.
+name: india_members
+period: 10y
+membership:
+  index: data/research/nifty_members/NIFTY500.csv
+  smallcap: data/research/nifty_members/NIFTYSMALLCAP250.csv
+
+momentum_variants:
+  M1_today:
+    momentum: {regime_filter: false}
+  EW_today:
+    momentum: {top_n: 1000, exit_rank: 1000, regime_filter: false}
+  M1_members:
+    momentum: {regime_filter: false, members_only: true}
+  EW_members:
+    momentum: {top_n: 1000, exit_rank: 1000, regime_filter: false, members_only: true}
+  M2_members_200dma_filter:
+    momentum: {members_only: true}
+  M1_members_cost_1.0:
+    momentum: {regime_filter: false, members_only: true, cost_pct: 1.0}
+
+dip_variants:
+  D7_today_cost_0.25:   {rule: double7, cost_pct: 0.25}
+  D7_members_cost_0.25: {rule: double7, cost_pct: 0.25, members_only: true}

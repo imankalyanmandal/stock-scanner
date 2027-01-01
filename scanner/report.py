@@ -66,7 +66,7 @@ def _setup_line(p):
     return ""
 
 
-def _card(p, watch=False):
+def _card(p, watch=False, cur="₹"):
     flags = " ".join(f"<span class='flag{' good' if f in GOOD_FLAGS else ''}'>{html.escape(f)}</span>"
                      for f in p["flags"])
     own, dl = p.get("ownership") or {}, p.get("deals") or {}
@@ -92,7 +92,7 @@ def _card(p, watch=False):
     size = "" if watch else (
         f"<td>{p.get('qty', 0)}</td><td>{_fmt(p.get('position_value'), 0)}</td>"
         f"<td>{_fmt(p.get('risk_amount'), 0)}</td>")
-    size_h = "" if watch else "<th>Qty</th><th>Value ₹</th><th>Risk ₹</th>"
+    size_h = "" if watch else f"<th>Qty</th><th>Value {cur}</th><th>Risk {cur}</th>"
     return f"""
 <div class=card>
   <div class=hd><b>{html.escape(p['symbol'])}</b> <span class=m>{html.escape(str(p['company']))} ·
@@ -176,7 +176,7 @@ def _html(r: dict) -> str:
     rej = Counter(reason.split(":")[0] if reason.startswith("excluded") else reason
                   for x in r.get("rejected", []) for reason in x["reasons"])
     rej_html = "".join(f"<li>{html.escape(k)}: {v}</li>" for k, v in rej.most_common(20))
-    cards = "".join(_card(p) for p in r["picks"])
+    cards = "".join(_card(p, cur=r.get("currency", "₹")) for p in r["picks"])
     watch = "".join(_card(p, watch=True) for p in r.get("watchlist", []))
     note = f"<p class=warn>{html.escape(r['note'])}</p>" if r.get("note") else ""
     return f"""<!doctype html><html><head><meta charset=utf-8>
@@ -197,7 +197,7 @@ table{{border-collapse:collapse;margin:8px 0;font-size:12px}} th,td{{padding:3px
 <h1>Stock scan · session {r['session']}</h1>
 {note}
 <p><b>Market:</b> {reg['regime'].upper()} · breadth {reg['breadth_pct']}% above 50 DMA ·
-India VIX {_fmt(reg.get('vix'), 1)} · position size ×{reg['size_mult']}
+{r.get("vix_label", "India VIX")} {_fmt(reg.get('vix'), 1)} · position size ×{reg['size_mult']}
 · {len(r['picks'])} picks · {r.get('passed_gates', '–')} passed all gates of {r.get('evaluated', '–')} evaluated</p>
 <ul>{bench}</ul>
 {_macro(r.get('macro'))}

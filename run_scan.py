@@ -6,10 +6,11 @@ from datetime import datetime
 import traceback
 from pathlib import Path
 
-import yaml
-
 from scanner import journal as J
 from scanner import notify
+from scanner import double7 as D7
+from scanner import tracker as T
+from scanner.config import load_config
 from scanner.pipeline import run
 
 
@@ -22,8 +23,40 @@ def setup_logging(log_dir: str) -> None:
     )
 
 
+def send_exit_alerts(cfg: dict) -> str:
+    """One Telegram message per tracked trade that hit its target or stoploss."""
+    tcfg = T.settings(cfg)
+    if not tcfg["enabled"]:
+        return "skipped: tracker disabled"
+    rows = T.load(tcfg["path"])
+    todo = [r for r in rows if r["status"] in T.CLOSED and not r["alerted"]]
+    sent = 0
+    for r in todo:
+        if notify._call("sendMessage", {"parse_mode": "HTML", "text": T.exit_message(r, rows)}):
+            r["alerted"] = True
+            sent += 1
+    if todo:
+        T.save(rows, cfg)
+    return f"{sent}/{len(todo)} sent"
+
+
+def delete_daily_reports(out_dir: str, keep: str | None = None) -> list[Path]:
+    """Remove the per-day scan_<date>.{html,csv,json} files once they have gone out on Telegram.
+
+    keep: a session date whose files stay (used when this run's Telegram send failed).
+    """
+    removed = []
+    for p in Path(out_dir).glob("scan_*"):
+        if p.suffix in (".html", ".csv", ".json") and not (keep and p.stem == f"scan_{keep}"):
+            p.unlink()
+            removed.append(p)
+    return removed
+
+
 def scan_and_notify(cfg: dict, with_news: bool = True, limit: int | None = None,
                     send: bool = True, force: bool = False) -> dict:
+    # a market with Telegram switched off (config_us.yaml) never sends anything, not even exit alerts
+    send = send and cfg.get("notify", {}).get("telegram", {}).get("enabled", True)
     try:
         res = run(cfg, with_news=with_news, limit=limit, force=force)
     except Exception as e:
@@ -35,7 +68,7 @@ def scan_and_notify(cfg: dict, with_news: bool = True, limit: int | None = None,
     if st and res.get("duplicate"):
         # nothing new to scan: the data source hasn't published the expected session yet
         if not send:
-            status = {"sendMessage": "skipped: --no-notify"}
+            status = {"sendMessage": "skipped: notifications off"}
         elif J.read_state(state_path).get("stale_warned_for") == st["expected"]:
             status = {"sendMessage": f"skipped: data still behind ({st['session']} < "
                                      f"{st['expected']}), already warned"}
@@ -52,10 +85,17 @@ def scan_and_notify(cfg: dict, with_news: bool = True, limit: int | None = None,
                                            "(use --force to resend)", res["session"])
         status = {"sendMessage": "skipped: session already alerted (run with --force to resend)"}
     elif not send:
-        status = {"sendMessage": "skipped: --no-notify"}
+        status = {"sendMessage": "skipped: notifications off"}
     else:
         html_path = Path(cfg["output"]["dir"]) / f"scan_{res['session']}.html"
         status = notify.send_scan(res, cfg, html_path)
+    if send:
+        status["exit_alerts"] = send_exit_alerts(cfg)
+        if cfg["output"].get("delete_daily_reports", True):
+            failed = str(status.get("sendMessage", "")).startswith("error")
+            removed = delete_daily_reports(cfg["output"]["dir"],
+                                           keep=res["session"] if failed else None)
+            status["deleted_daily_files"] = len(removed)
     res["notify"] = status
     out = Path(cfg["output"]["dir"]) / "last_notify.json"
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -73,7 +113,7 @@ def main() -> None:
     ap.add_argument("--force", action="store_true",
                     help="alert even if this session was already scanned")
     args = ap.parse_args()
-    cfg = yaml.safe_load(open(args.config))
+    cfg = load_config(args.config)
     setup_logging(cfg["output"]["log_dir"])
     res = scan_and_notify(cfg, with_news=not args.no_news, limit=args.limit,
                           send=not args.no_notify, force=args.force)
@@ -87,7 +127,14 @@ def main() -> None:
     if o.get("trades"):
         print(f"Journal: {o['trades']} closed, win {o['win_rate_pct']}%, "
               f"expectancy {o['expectancy_r']}R")
-    print(f"Reports in {cfg['output']['dir']}/scan_{res['session']}.*")
+    tr = res.get("tracker")
+    if tr:
+        t = tr["summary"]
+        print(f"Tracker: {t['open']} open, {t['waiting']} waiting, {t['closed']} closed, "
+              f"total {t['total_pnl_pct']:+.2f}%  ->  {T.settings(cfg)['path']}.{{csv,json,html}}")
+
+    if res.get("double7"):
+        print(D7.describe(res["double7"]))
 
 
 if __name__ == "__main__":

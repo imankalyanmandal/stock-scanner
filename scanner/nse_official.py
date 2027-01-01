@@ -140,15 +140,21 @@ def official_bars(b: Budget, symbols: list[str], chunk: int = 50) -> dict[str, d
 
 
 def patch_last_bar(prices: dict[str, pd.DataFrame], bars: dict[str, dict],
-                   session: date | None = None, tol_pct: float = 0.5) -> dict:
+                   session: date | None = None, tol_pct: float = 0.5,
+                   verify=None, verify_gap_pct: float = 8.0) -> dict:
     """Puts NSE's official bar for the latest session into each yfinance frame.
 
     Same date and yfinance off by more than tol_pct -> replace the bar ("corrected").
     yfinance one session behind and NSE has the expected session -> append it ("appended").
     Only the latest bar is touched; earlier bars keep yfinance's adjustment, so if the latest
     session is an ex-date the jump is real and appears in both sources.
+
+    NSE prices are unadjusted, so on a split or bonus day an appended bar would look like a crash against
+    Yahoo's not-yet-adjusted history. verify(symbol, day) is asked about every gap over verify_gap_pct:
+    True (a price reset) or None (could not tell) leaves the stock to Yahoo ("held_back").
     """
-    stats = {"checked": 0, "matched": 0, "corrected": [], "appended": [], "nse_missing": 0}
+    stats = {"checked": 0, "matched": 0, "corrected": [], "appended": [], "nse_missing": 0,
+             "held_back": []}
     want = pd.Timestamp(session) if session else None
     for s, df in list(prices.items()):
         if s in INDEX_NAMES or s.startswith("^"):
@@ -173,9 +179,26 @@ def patch_last_bar(prices: dict[str, pd.DataFrame], bars: dict[str, dict],
             else:
                 stats["matched"] += 1
         elif last < d and (want is None or d == want):
+            gap = abs(bar["Close"] / float(df["Close"].iloc[-1]) - 1) * 100
+            if verify and gap > verify_gap_pct and verify(s, d.date()) is not False:
+                stats["held_back"].append(s)
+                continue
             prices[s] = pd.concat([df[row.columns], row])
             stats["appended"].append(s)
     return stats
+
+
+def is_price_reset(b: Budget, symbol: str, day: date) -> bool | None:
+    """Did a split, bonus or similar action reset the price on `day`? None if NSE could not say."""
+    try:
+        r = b.call("get_corporate_actions", symbol=symbol, fromDate=day.isoformat(), toDate=day.isoformat())
+    except MCPError as e:
+        log.warning("NSE corporate actions for %s unavailable: %s", symbol, e)
+        return None
+    if not isinstance(r, (dict, list)):
+        return None
+    return any(str(pick(a, "exDate", default=""))[:10] == day.isoformat()
+               and str(pick(a, "actionType", default="")).upper() != "DIVIDEND" for a in rows(r, "actions"))
 
 
 def ex_dividends(b: Budget, symbol: str, today: date, lookahead_days: int) -> list[dict]:

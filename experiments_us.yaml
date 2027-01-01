@@ -1,0 +1,21 @@
+# US market: which exit suits the breakout signals, and does momentum rotation do better?
+# The list was fixed before any of it was run; don't add variants to chase a better number.
+#   python experiments.py --config config_us.yaml --spec experiments_us.yaml
+name: exits
+period: 10y
+
+breakout_variants:
+  A_breakout_30_10: {}                # the live US paper-trade rule
+  B_breakout_15_5:                    # India's paper-trade exits
+    exits: {target_pct: 15, stoploss_pct: 5}
+  C_breakout_rule_exits:              # half at +2R, trail the rest, time stop
+    exits: {mode: rules}
+  D_retest_30_10:                     # the other strategy being paper-traded
+    entry: {mode: retest}
+
+momentum_variants:
+  M1_momentum_always_invested:
+    momentum: {regime_filter: false}
+  M2_momentum_200dma_filter: {}
+  EW_all_stocks_equal_weight:         # the fair yardstick: the same stocks, no selection, so it
+    momentum: {top_n: 1000, exit_rank: 1000, regime_filter: false}   # carries the same hindsight bias

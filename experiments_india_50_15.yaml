@@ -1,0 +1,44 @@
+# India: every paper strategy, 10 years, sold ONLY at +50% / -15%, next to its current exits.
+# Buying rules unchanged. Fixed before any result was seen.
+#   Breakout / Retest: 5 slots of 20%.  Double 7s: 10 slots of 10%.  Momentum: 30 stocks, topped up monthly.
+#   Momentum_only_50_15 ignores rank and the cash rule for selling; a stock that leaves the index is still sold.
+name: india_50_15
+period: 12y
+test_from: "2016-12-28"
+membership:
+  index: data/research/nifty_members/NIFTY500.csv
+  smallcap: data/research/nifty_members/NIFTYSMALLCAP250.csv
+
+breakout_variants:
+  Breakout_50_15:
+    backtest: {stocks: members}
+    entry: {mode: breakout}
+    exits: {mode: fixed, target_pct: 50, stoploss_pct: 15}
+  Breakout_current:
+    backtest: {stocks: members}
+    entry: {mode: breakout}
+    exits: {mode: fixed, target_pct: 15, stoploss_pct: 5}
+  Retest_50_15:
+    backtest: {stocks: members}
+    entry: {mode: retest}
+    exits: {mode: fixed, target_pct: 50, stoploss_pct: 15}
+  Retest_current:
+    backtest: {stocks: members}
+    entry: {mode: retest}
+    exits: {mode: fixed, target_pct: 15, stoploss_pct: 5}
+
+momentum_variants:
+  Momentum_current:
+    momentum: {members_only: true}
+  Momentum_current_plus_50_15:
+    momentum: {members_only: true, target_pct: 50, stoploss_pct: 15}
+  Momentum_only_50_15:
+    momentum: {members_only: true, target_pct: 50, stoploss_pct: 15, exit_rank: 1000000, regime_filter: false}
+  All_stocks_equal_weight:
+    momentum: {members_only: true, top_n: 1000, exit_rank: 1000, regime_filter: false}
+
+dip_variants:
+  Selective7_current: {rule: double7, top_momentum: 50, max_rsi2: 5, market_filter: true, members_only: true}
+  Selective7_only_50_15: {rule: double7, top_momentum: 50, max_rsi2: 5, market_filter: true, members_only: true, target_pct: 50, stoploss_pct: 15, signal_exit: false}
+  Double7_current: {rule: double7, members_only: true}
+  Double7_only_50_15: {rule: double7, members_only: true, target_pct: 50, stoploss_pct: 15, signal_exit: false}

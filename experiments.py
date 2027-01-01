@@ -4,6 +4,7 @@ import logging
 
 import yaml
 
+from scanner.config import load_config
 from scanner.experiments import run_experiments
 
 
@@ -14,7 +15,7 @@ def main() -> None:
     ap.add_argument("--limit", type=int, help="first N stocks only (quick check)")
     args = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
-    res = run_experiments(yaml.safe_load(open(args.config)), yaml.safe_load(open(args.spec)),
+    res = run_experiments(load_config(args.config), yaml.safe_load(open(args.spec)),
                           limit=args.limit)
     print(res["markdown"])
     print(f"Report: {res['files']['md']}")

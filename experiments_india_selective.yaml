@@ -1,0 +1,18 @@
+# India: fewer trades, higher win rate? Double 7s dips, only in the strongest stocks and a healthy market.
+# Fixed before any result was seen. To pass: at least 65% wins in BOTH halves, and a better average trade than A.
+#   B main index above its 200 DMA   C stock in the top 50 by momentum   D both   E D and RSI(2) under 5
+name: india_selective
+period: 12y
+test_from: 2016-12-24
+membership:
+  index: data/research/nifty_members/NIFTY500.csv
+  smallcap: data/research/nifty_members/NIFTYSMALLCAP250.csv
+
+dip_variants:
+  A_all_dips: {rule: double7, cost_pct: 0.25, members_only: true}
+  B_market_filter: {rule: double7, cost_pct: 0.25, members_only: true, market_filter: true}
+  C_top50_momentum: {rule: double7, cost_pct: 0.25, members_only: true, top_momentum: 50}
+  D_top50_and_market: {rule: double7, cost_pct: 0.25, members_only: true, top_momentum: 50, market_filter: true}
+  E_D_plus_deep_dip: {rule: double7, cost_pct: 0.25, members_only: true, top_momentum: 50, market_filter: true, max_rsi2: 5}
+  D_top50_and_market_cost_0.5: {rule: double7, cost_pct: 0.5, members_only: true, top_momentum: 50, market_filter: true}
+  E_D_plus_deep_dip_cost_0.5: {rule: double7, cost_pct: 0.5, members_only: true, top_momentum: 50, market_filter: true, max_rsi2: 5}

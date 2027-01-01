@@ -96,6 +96,7 @@ def format_summary(result: dict, max_picks: int = 5, report_url: str | None = No
             " Watchlist: " + ", ".join(e(w["symbol"]) for w in watch) if watch else ""))
     for v in result.get("news_vetoed") or []:
         lines.append(f"🚫 <b>{e(v['symbol'])}</b> rejected on news: <i>{e((v.get('headline') or v.get('reason') or '')[:110])}</i>")
+    lines += (result.get("tracker") or {}).get("lines") or []
     o = (result.get("journal") or {}).get("overall", {})
     if o.get("trades"):
         lines.append(f"\n📒 Journal: {o['trades']} closed · win {o['win_rate_pct']}% · "

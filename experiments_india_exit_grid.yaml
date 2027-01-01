@@ -1,0 +1,211 @@
+# India breakouts and retests: is +50 / -15 a lucky point or part of a broad good area? Nine neighbours plus the
+# current 15/5, each with the real 5-position limit and again on every signal (bigger sample, no account figure).
+# Judge the whole area, not the best cell: picking the top number out of nine is fitting the past.
+name: india_exit_grid
+period: 12y
+test_from: "2016-12-28"
+membership:
+  index: data/research/nifty_members/NIFTY500.csv
+  smallcap: data/research/nifty_members/NIFTYSMALLCAP250.csv
+
+breakout_variants:
+  Breakout_5pos_15_5:
+    backtest: {stocks: members}
+    entry: {mode: breakout}
+    exits: {mode: fixed, target_pct: 15, stoploss_pct: 5}
+    sizing: {max_open_positions: 5}
+  Breakout_5pos_40_10:
+    backtest: {stocks: members}
+    entry: {mode: breakout}
+    exits: {mode: fixed, target_pct: 40, stoploss_pct: 10}
+    sizing: {max_open_positions: 5}
+  Breakout_5pos_40_15:
+    backtest: {stocks: members}
+    entry: {mode: breakout}
+    exits: {mode: fixed, target_pct: 40, stoploss_pct: 15}
+    sizing: {max_open_positions: 5}
+  Breakout_5pos_40_20:
+    backtest: {stocks: members}
+    entry: {mode: breakout}
+    exits: {mode: fixed, target_pct: 40, stoploss_pct: 20}
+    sizing: {max_open_positions: 5}
+  Breakout_5pos_50_10:
+    backtest: {stocks: members}
+    entry: {mode: breakout}
+    exits: {mode: fixed, target_pct: 50, stoploss_pct: 10}
+    sizing: {max_open_positions: 5}
+  Breakout_5pos_50_15:
+    backtest: {stocks: members}
+    entry: {mode: breakout}
+    exits: {mode: fixed, target_pct: 50, stoploss_pct: 15}
+    sizing: {max_open_positions: 5}
+  Breakout_5pos_50_20:
+    backtest: {stocks: members}
+    entry: {mode: breakout}
+    exits: {mode: fixed, target_pct: 50, stoploss_pct: 20}
+    sizing: {max_open_positions: 5}
+  Breakout_5pos_60_10:
+    backtest: {stocks: members}
+    entry: {mode: breakout}
+    exits: {mode: fixed, target_pct: 60, stoploss_pct: 10}
+    sizing: {max_open_positions: 5}
+  Breakout_5pos_60_15:
+    backtest: {stocks: members}
+    entry: {mode: breakout}
+    exits: {mode: fixed, target_pct: 60, stoploss_pct: 15}
+    sizing: {max_open_positions: 5}
+  Breakout_5pos_60_20:
+    backtest: {stocks: members}
+    entry: {mode: breakout}
+    exits: {mode: fixed, target_pct: 60, stoploss_pct: 20}
+    sizing: {max_open_positions: 5}
+  Breakout_every_signal_15_5:
+    backtest: {stocks: members}
+    entry: {mode: breakout}
+    exits: {mode: fixed, target_pct: 15, stoploss_pct: 5}
+    sizing: {max_open_positions: 1000}
+  Breakout_every_signal_40_10:
+    backtest: {stocks: members}
+    entry: {mode: breakout}
+    exits: {mode: fixed, target_pct: 40, stoploss_pct: 10}
+    sizing: {max_open_positions: 1000}
+  Breakout_every_signal_40_15:
+    backtest: {stocks: members}
+    entry: {mode: breakout}
+    exits: {mode: fixed, target_pct: 40, stoploss_pct: 15}
+    sizing: {max_open_positions: 1000}
+  Breakout_every_signal_40_20:
+    backtest: {stocks: members}
+    entry: {mode: breakout}
+    exits: {mode: fixed, target_pct: 40, stoploss_pct: 20}
+    sizing: {max_open_positions: 1000}
+  Breakout_every_signal_50_10:
+    backtest: {stocks: members}
+    entry: {mode: breakout}
+    exits: {mode: fixed, target_pct: 50, stoploss_pct: 10}
+    sizing: {max_open_positions: 1000}
+  Breakout_every_signal_50_15:
+    backtest: {stocks: members}
+    entry: {mode: breakout}
+    exits: {mode: fixed, target_pct: 50, stoploss_pct: 15}
+    sizing: {max_open_positions: 1000}
+  Breakout_every_signal_50_20:
+    backtest: {stocks: members}
+    entry: {mode: breakout}
+    exits: {mode: fixed, target_pct: 50, stoploss_pct: 20}
+    sizing: {max_open_positions: 1000}
+  Breakout_every_signal_60_10:
+    backtest: {stocks: members}
+    entry: {mode: breakout}
+    exits: {mode: fixed, target_pct: 60, stoploss_pct: 10}
+    sizing: {max_open_positions: 1000}
+  Breakout_every_signal_60_15:
+    backtest: {stocks: members}
+    entry: {mode: breakout}
+    exits: {mode: fixed, target_pct: 60, stoploss_pct: 15}
+    sizing: {max_open_positions: 1000}
+  Breakout_every_signal_60_20:
+    backtest: {stocks: members}
+    entry: {mode: breakout}
+    exits: {mode: fixed, target_pct: 60, stoploss_pct: 20}
+    sizing: {max_open_positions: 1000}
+  Retest_5pos_15_5:
+    backtest: {stocks: members}
+    entry: {mode: retest}
+    exits: {mode: fixed, target_pct: 15, stoploss_pct: 5}
+    sizing: {max_open_positions: 5}
+  Retest_5pos_40_10:
+    backtest: {stocks: members}
+    entry: {mode: retest}
+    exits: {mode: fixed, target_pct: 40, stoploss_pct: 10}
+    sizing: {max_open_positions: 5}
+  Retest_5pos_40_15:
+    backtest: {stocks: members}
+    entry: {mode: retest}
+    exits: {mode: fixed, target_pct: 40, stoploss_pct: 15}
+    sizing: {max_open_positions: 5}
+  Retest_5pos_40_20:
+    backtest: {stocks: members}
+    entry: {mode: retest}
+    exits: {mode: fixed, target_pct: 40, stoploss_pct: 20}
+    sizing: {max_open_positions: 5}
+  Retest_5pos_50_10:
+    backtest: {stocks: members}
+    entry: {mode: retest}
+    exits: {mode: fixed, target_pct: 50, stoploss_pct: 10}
+    sizing: {max_open_positions: 5}
+  Retest_5pos_50_15:
+    backtest: {stocks: members}
+    entry: {mode: retest}
+    exits: {mode: fixed, target_pct: 50, stoploss_pct: 15}
+    sizing: {max_open_positions: 5}
+  Retest_5pos_50_20:
+    backtest: {stocks: members}
+    entry: {mode: retest}
+    exits: {mode: fixed, target_pct: 50, stoploss_pct: 20}
+    sizing: {max_open_positions: 5}
+  Retest_5pos_60_10:
+    backtest: {stocks: members}
+    entry: {mode: retest}
+    exits: {mode: fixed, target_pct: 60, stoploss_pct: 10}
+    sizing: {max_open_positions: 5}
+  Retest_5pos_60_15:
+    backtest: {stocks: members}
+    entry: {mode: retest}
+    exits: {mode: fixed, target_pct: 60, stoploss_pct: 15}
+    sizing: {max_open_positions: 5}
+  Retest_5pos_60_20:
+    backtest: {stocks: members}
+    entry: {mode: retest}
+    exits: {mode: fixed, target_pct: 60, stoploss_pct: 20}
+    sizing: {max_open_positions: 5}
+  Retest_every_signal_15_5:
+    backtest: {stocks: members}
+    entry: {mode: retest}
+    exits: {mode: fixed, target_pct: 15, stoploss_pct: 5}
+    sizing: {max_open_positions: 1000}
+  Retest_every_signal_40_10:
+    backtest: {stocks: members}
+    entry: {mode: retest}
+    exits: {mode: fixed, target_pct: 40, stoploss_pct: 10}
+    sizing: {max_open_positions: 1000}
+  Retest_every_signal_40_15:
+    backtest: {stocks: members}
+    entry: {mode: retest}
+    exits: {mode: fixed, target_pct: 40, stoploss_pct: 15}
+    sizing: {max_open_positions: 1000}
+  Retest_every_signal_40_20:
+    backtest: {stocks: members}
+    entry: {mode: retest}
+    exits: {mode: fixed, target_pct: 40, stoploss_pct: 20}
+    sizing: {max_open_positions: 1000}
+  Retest_every_signal_50_10:
+    backtest: {stocks: members}
+    entry: {mode: retest}
+    exits: {mode: fixed, target_pct: 50, stoploss_pct: 10}
+    sizing: {max_open_positions: 1000}
+  Retest_every_signal_50_15:
+    backtest: {stocks: members}
+    entry: {mode: retest}
+    exits: {mode: fixed, target_pct: 50, stoploss_pct: 15}
+    sizing: {max_open_positions: 1000}
+  Retest_every_signal_50_20:
+    backtest: {stocks: members}
+    entry: {mode: retest}
+    exits: {mode: fixed, target_pct: 50, stoploss_pct: 20}
+    sizing: {max_open_positions: 1000}
+  Retest_every_signal_60_10:
+    backtest: {stocks: members}
+    entry: {mode: retest}
+    exits: {mode: fixed, target_pct: 60, stoploss_pct: 10}
+    sizing: {max_open_positions: 1000}
+  Retest_every_signal_60_15:
+    backtest: {stocks: members}
+    entry: {mode: retest}
+    exits: {mode: fixed, target_pct: 60, stoploss_pct: 15}
+    sizing: {max_open_positions: 1000}
+  Retest_every_signal_60_20:
+    backtest: {stocks: members}
+    entry: {mode: retest}
+    exits: {mode: fixed, target_pct: 60, stoploss_pct: 20}
+    sizing: {max_open_positions: 1000}

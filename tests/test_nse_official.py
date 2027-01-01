@@ -160,13 +160,13 @@ def test_upcoming_events_nse_dividends_and_fallback(monkeypatch):
     monkeypatch.setattr(E, "_yf_events", lambda *a: [{"type": "earnings", "date": "2026-11-15"},
                                                      {"type": "ex_dividend", "date": "2026-11-12"}])
     b = FakeBudget({"get_corporate_actions": acts})
-    ev = E.upcoming_events("ABC", date(2026, 11, 10), 21, b, True)
+    ev = E.upcoming_events("ABC", date(2026, 11, 10), 21, nse=b, need_earnings=True)
     assert {"type": "ex_dividend", "date": "2026-11-20", "source": "nse"} in ev
     assert {"type": "earnings", "date": "2026-11-15"} in ev
     assert not any(e["date"] == "2026-11-12" for e in ev)   # Yahoo dividends not mixed in
-    assert all(e["type"] == "ex_dividend" for e in E.upcoming_events("ABC", date(2026, 11, 10), 21, b, False))
+    assert all(e["type"] == "ex_dividend" for e in E.upcoming_events("ABC", date(2026, 11, 10), 21, nse=b, need_earnings=False))
     broken = FakeBudget({}, fail_on={"get_corporate_actions": "HTTP 403"})
-    assert len(E.upcoming_events("ABC", date(2026, 11, 10), 21, broken, False)) == 2
+    assert len(E.upcoming_events("ABC", date(2026, 11, 10), 21, nse=broken, need_earnings=False)) == 2
     assert len(E.upcoming_events("ABC", date(2026, 11, 10), 21)) == 2       # no NSE: Yahoo
 
 
@@ -196,3 +196,40 @@ def test_mcp_client_parses_sse_and_structured(monkeypatch):
     assert c.call("get_ltp_by_date", symbol="TCS", date="2026-11-09") == 1324.4
     with pytest.raises(M.MCPError):
         c.call("get_bulk_quote", symbols=["X"])
+
+
+def test_big_gap_is_checked_before_appending():
+    """NSE prices are unadjusted: a split must not be appended as a crash, a real crash must be."""
+    day = date(2026, 11, 9)
+    acts = {"SPLIT": {"actions": [{"exDate": "2026-11-09", "actionType": "SPLIT"}]}, "CRASH": {"actions": []},
+            "DIV": {"actions": [{"exDate": "2026-11-09", "actionType": "DIVIDEND"}]}}
+
+    def actions(symbol, fromDate, toDate):
+        if symbol == "UNKNOWN":
+            raise M.MCPError("timeout")
+        return acts[symbol]
+    b = FakeBudget({"get_corporate_actions": actions})
+    prices = {s: frame([100.0] * 5) for s in ("SPLIT", "CRASH", "DIV", "UNKNOWN", "CALM")}
+    bars = {s: bar(50.0) for s in prices} | {"CALM": bar(97.0)}
+    st = NO.patch_last_bar(prices, bars, day, verify=lambda s, d: NO.is_price_reset(b, s, d))
+    assert st["appended"] == ["CRASH", "DIV", "CALM"] and st["held_back"] == ["SPLIT", "UNKNOWN"]
+    assert len(prices["SPLIT"]) == 5 and b.calls == 4          # the calm stock costs no call
+
+
+def test_half_published_session_is_not_used():
+    new, old = frame([1.0] * 6, end="2026-11-09"), frame([1.0] * 5)
+    syms = [f"S{i}" for i in range(10)]
+    day = date(2026, 11, 9)
+
+    def cutoff(n_new, index=new):
+        return pipeline.last_complete_session(
+            CFG, {"^NSEI": index, **{s: new if i < n_new else old for i, s in enumerate(syms)}}, syms, day)
+    assert cutoff(6) == date(2026, 11, 6)
+    assert cutoff(8) == day and cutoff(10) == day
+    assert cutoff(10, index=old) == date(2026, 11, 6)           # no Nifty close yet: the market check would be stale
+    assert cutoff(0) == date(2026, 11, 6)
+
+
+def test_us_scan_never_calls_nse():
+    from scanner.config import load_config
+    assert pipeline.apply_nse_official(load_config("config_us.yaml"), {}, [], None) == (None, {"enabled": False})

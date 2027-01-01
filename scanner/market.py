@@ -48,8 +48,8 @@ def regime_at(benches: dict[str, dict], breadth: float, vix: float | None, cfg: 
                         "sma50": float(b["sma50"]), "above_20": bool(b["close"] > b["sma20"]),
                         "above_50": bool(b["close"] > b["sma50"])}
     breadth = 0.0 if breadth is None or math.isnan(breadth) else float(breadth)
-    nifty_below_50 = not trends.get("nifty50", {}).get("above_50", True)
-    if nifty_below_50 or breadth < mc["breadth_weak_pct"]:
+    index_below_50 = not trends.get(mc.get("primary_benchmark", "nifty50"), {}).get("above_50", True)
+    if index_below_50 or breadth < mc["breadth_weak_pct"]:
         regime = "weak"
     elif trends and all(t["above_20"] and t["above_50"] for t in trends.values()) \
             and breadth >= mc["breadth_strong_pct"]:
@@ -70,7 +70,7 @@ def regime_at(benches: dict[str, dict], breadth: float, vix: float | None, cfg: 
     if vix is not None:
         if vix >= mc["vix_extreme"]:
             allow = False
-            why.append(f"India VIX {vix:.1f} >= {mc['vix_extreme']}")
+            why.append(f"{mc.get('vix_label', 'India VIX')} {vix:.1f} >= {mc['vix_extreme']}")
         elif vix >= mc["vix_high"]:
             size *= mc["vix_high_size"]
     return {"regime": regime, "breadth_pct": round(breadth, 1), "vix": vix,

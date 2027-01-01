@@ -42,6 +42,81 @@ The default runs **Tue–Sat**, so each run scans the previous Mon–Fri session
 `schedule.day_of_week: "*"` in `config.yaml` to run literally every day. The Sunday and
 Monday runs would just re-scan Friday's session.
 
+## Paper trades (target +15% / stoploss −5%)
+
+Every stock sent on Telegram is paper-traded in one file set: `reports/trades.csv`,
+`reports/trades.json` and `reports/trades.html` (the readable view). Each pick is followed once per
+strategy in `tracker.strategies`, and the report compares them side by side:
+
+- **breakout:** buys on the first session that trades above the scan's buy-stop (skipped if it opens
+  above the "skip above" price; cancelled if not bought within `tracker.wait_sessions` sessions).
+- **retest:** buys nothing on the breakout. It waits up to `entry.retest.wait_sessions` sessions for a
+  low near the breakout level on below-average volume, then a green candle closing above the level in
+  the top 40% of its range, and buys above that candle's high in the next session. A close well below the level first
+  cancels it as a failed breakout. Rules: `scanner/retest.py`, thresholds under `entry.retest`.
+
+For both:
+
+- **Exit:** target = entry +15%, stoploss = entry −5%, checked from the entry day on. A gap through
+  either level exits at the open; if one day touches both, the stoploss counts.
+- **Alert:** a separate Telegram message when a trade hits either level, with that strategy's running
+  total. The daily scan message lists open trades and stocks waiting for a retest.
+- A stock already active under a strategy isn't added to it again.
+
+The per-day `reports/scan_<date>.*` files are deleted once that day's scan has gone out on
+Telegram (kept only if the send failed). Turn this off with `output.delete_daily_reports: false`.
+Percentages and rules live under `tracker:` in `config.yaml`.
+
+## India momentum paper portfolio
+
+A second India strategy, separate from the daily scan. Once a month it holds the 30 strongest Nifty 500 stocks
+(6- and 12-month momentum) in equal parts, or cash when the Nifty 50 closes below its 200 DMA.
+
+- **Track it here:** `reports/momentum.html`, or `reports/momentum.csv` (holdings and sales) and
+  `reports/momentum_value.csv` (daily value next to the Nifty and an equal-weight portfolio of all the stocks).
+- **When:** the **India paper portfolios** workflow updates it on weekdays after the close. It trades only on
+  the first session of a month. By hand: `python run_momentum.py`.
+- **Rules:** `momentum` and `rotation` in `config.yaml`. The code picks the same trades as the backtest.
+- **Research behind it:** `experiments_india_members.yaml` tests it with the real past Nifty 500 lists.
+
+## India breakouts with wide exits (paper trades)
+
+`reports/trades_50_15.csv` / `.html` tracks the daily scan's breakout picks a second time, sold only at +50% or
+-15%, next to the usual +15% / -5% in `reports/trades.csv`. No Telegram alerts. Settings: `tracker_wide` in
+`config.yaml`. Backtests: `experiments_india_50_15.yaml` and `experiments_india_exit_grid.yaml`.
+
+## Selective Double 7s (paper trades, India and US)
+
+Double 7s with three extra conditions, for fewer and stronger trades: the stock is in the top 50 by momentum, the
+dip is sharp (RSI(2) under 5), and the main index is above its 200 DMA. Sold at a 7-day closing high, no stoploss.
+
+- **India:** `reports/selective7.csv` / `.html`, updated by the **India paper portfolios** workflow after the close.
+- **US:** `reports/us/selective7.csv` / `.html`, updated by the **US stock scan** workflow, next to plain Double 7s.
+- **Settings:** `selective7` in `config.yaml` and `config_us.yaml`. Backtests: `experiments_*_selective.yaml`.
+
+## US market (S&P 500 + Nasdaq 100, paper trades)
+
+The same breakout and retest rules run on US stocks through `config_us.yaml`, which lists only what
+differs from `config.yaml`. The two markets keep separate files, so neither affects the other.
+
+- **Track it here:** `reports/us/trades.csv` for breakouts and retests, `reports/us/double7.csv` for Double 7s.
+  Each has an `.html` readable view.
+- **Breakout and retest exits:** target +30%, stoploss −10% (`tracker` and `exits` in `config_us.yaml`; change both together).
+- **Double 7s:** buy a stock above its 200 DMA that closes at a 7-day low, sell when it closes at a 7-day high.
+  Both happen at the next open. No stoploss and no market filter, as published and as backtested; at most
+  10 trades at once, lowest RSI(2) first. If a day is missed, the next run replays it.
+- **When:** the **US stock scan** workflow runs once per US session, planned for 3:50 AM IST Tue–Sat with backups
+  at 6:50 and 9:50 AM. GitHub often starts jobs hours late; anything before the US open (evening in India) is fine.
+- **By hand:** `python run_scan.py --config config_us.yaml`, or double-click `run_us_scan.bat` on Windows.
+- **Backtest:** `python backtest.py --config config_us.yaml`, or the Backtest workflow with market `us`.
+- **Experiments:** `python experiments.py --config config_us.yaml --spec experiments_us.yaml`, or the
+  Experiments workflow with `experiments_us.yaml`. Reports go to `reports/us/`.
+- **No Telegram** until `notify.telegram.enabled` is true in `config_us.yaml`.
+- **Not used for the US:** delivery %, shareholding, bulk/block deals and quarterly results (NSE-only).
+  Earnings dates come from Yahoo. News and global-risk checks run with US prompts.
+- **Stock splits:** open trades are rescaled when a stock splits (`tracker.adjust_splits`).
+- Paper P&L is before brokerage, currency conversion and tax.
+
 ## Telegram notifications
 
 After each scan you get a summary message (regime, size multiplier, picks with buy-stop, stop, T1
@@ -204,6 +279,11 @@ the keys). Model names are in `config.yaml` under `news.llm`.
   Nifty 50 is under its 200 DMA, costs and liquid-fund yield on cash included, compared with
   Nifty 50 / Nifty 500 buy-and-hold.
 
+`experiments_retest.yaml` (pick it in the workflow's "Variant file" box) compares buying the breakout,
+waiting for a retest (`entry.mode: retest`) and half each (`split`), under the rule-based exits and the
+fixed +15% / −5% exits (`exits.mode: fixed`). Its report also shows how many breakouts never gave a
+retest and what skipping them cost or saved.
+
 Pullbacks are switched off (`setups.pullback.enabled: false`) after losing money in the backtest.
 
 ## Rules
@@ -264,6 +344,8 @@ global gate.
   - The latest session's OHLCV for every stock comes from NSE's bulk quotes. If Yahoo's last
     close differs by more than 0.5% it is replaced; if Yahoo hasn't published the session yet,
     NSE's bar is appended, so a late Yahoo feed no longer makes the scan stale.
+    A move over `verify_gap_pct` is first checked for a split or bonus; if NSE can't rule one out, the stock waits for Yahoo.
+  - The same prices feed the India paper portfolios. A session is used only once 80% of stocks and the Nifty have it.
   - Ex-dividend dates for the stocks that pass the gates come from NSE's corporate actions.
 
   Bulk history is deliberately *not* taken from NSE: its firewall returns HTTP 403 after a few
