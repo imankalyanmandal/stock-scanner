@@ -34,6 +34,7 @@ TAGS = {
     "finance_costs": ["FinanceCosts"],
     "depreciation": ["DepreciationDepletionAndAmortisationExpense", "DepreciationAndAmortisationExpense"],
     "other_income": ["OtherIncome"],
+    "expenses": ["Expenses", "TotalExpenses"],
     "eps": ["BasicEarningsLossPerShareFromContinuingAndDiscontinuedOperations",
             "BasicEarningsLossPerShareFromContinuingOperations", "BasicEarningsPerShareAfterExtraordinaryItems",
             "BasicEarningsPerShareBeforeExtraordinaryItems"],
@@ -228,6 +229,14 @@ def _margin(m: dict) -> float | None:
     return round(op / rev * 100, 1)
 
 
+def _sales_to_expenses(m: dict) -> float | None:
+    """Sales / total expenses, interest and depreciation included."""
+    rev, exp = m.get("revenue"), m.get("expenses")
+    if exp is None and None not in (m.get("total_income"), m.get("pbt")):
+        exp = m["total_income"] - m["pbt"]
+    return round(rev / exp, 3) if rev and exp and exp > 0 else None
+
+
 def _cr(v):
     return round(v / 1e7, 1) if v is not None else None
 
@@ -243,7 +252,7 @@ def snapshot(client: NSEClient, symbol: str, cache_dir: str = "data/results") ->
     try:
         cached = json.loads(path.read_text())
         if cached.get("seq") == latest["seq"] and cached.get("xbrl") == latest["xbrl"] \
-                and cached.get("version") == 3:
+                and cached.get("version") == 4:
             return cached
     except (OSError, ValueError):
         pass
@@ -255,7 +264,7 @@ def snapshot(client: NSEClient, symbol: str, cache_dir: str = "data/results") ->
     L, P, Y = parsed.get("latest", {}), parsed.get("prev", {}), parsed.get("year_ago", {})
     bank = L.get("_revenue_tag") == "InterestEarned"   # operating margin isn't meaningful for banks
     out = {
-        "version": 3, "source": "nse", "bank": bank, "symbol": symbol, "seq": latest["seq"], "xbrl": latest["xbrl"],
+        "version": 4, "source": "nse", "bank": bank, "symbol": symbol, "seq": latest["seq"], "xbrl": latest["xbrl"],
         "basis": sel["basis"],
         "quarter": quarter_label(latest["to"]), "period_end": latest["to"].isoformat(),
         "filed": latest["filed"].isoformat() if latest["filed"] else None,
@@ -268,6 +277,8 @@ def snapshot(client: NSEClient, symbol: str, cache_dir: str = "data/results") ->
         "profit_qoq_pct": _pct(L.get("net_profit"), P.get("net_profit")),
         "op_margin_pct": None if bank else _margin(L),
         "op_margin_year_ago_pct": None if bank else _margin(Y),
+        "sales_to_expenses": None if bank else _sales_to_expenses(L),
+        "sales_to_expenses_year_ago": None if bank else _sales_to_expenses(Y),
         "loss": (L.get("net_profit") or 0) < 0,
         "missing": [k for k in ("revenue", "net_profit") if L.get(k) is None],
         "tags_seen": L.get("_tags", [])[:80] if L.get("revenue") is None or L.get("net_profit") is None else [],

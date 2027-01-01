@@ -99,6 +99,7 @@ def format_summary(result: dict, max_picks: int = 5, report_url: str | None = No
         lines.append(f"🚫 <b>{e(v['symbol'])}</b> rejected on news: <i>{e((v.get('headline') or v.get('reason') or '')[:110])}</i>")
     lines += (result.get("tracker") or {}).get("lines") or []
     lines += screen_lines(result.get("screen"), telegram_max)
+    lines += quality_lines(result.get("quality"))
     o = (result.get("journal") or {}).get("overall", {})
     if o.get("trades"):
         lines.append(f"\n📒 Journal: {o['trades']} closed · win {o['win_rate_pct']}% · "
@@ -109,6 +110,24 @@ def format_summary(result: dict, max_picks: int = 5, report_url: str | None = No
 
     text = "\n".join(lines)
     return text if len(text) <= MAX_LEN else text[:MAX_LEN - 20] + "\n…(truncated)"
+
+
+def quality_lines(rows: list[dict] | None, limit: int = 10) -> list[str]:
+    """Company checks block, best first. Only there when the scan found several stocks."""
+    if not rows:
+        return []
+    e = html.escape
+    icon = {"yes": "✅", "no": "❌"}
+    out = ["\n🧾 <b>Quality checks</b> (info only, latest quarter vs a year ago)"]
+    for r in rows[:limit]:
+        line = f"   <b>{e(r['symbol'])}</b> {e(r['score'])}"
+        if r["checked"]:
+            line += (f" · margin {icon.get(r['margin_ok'], '–')} · sales/expenses {icon.get(r['expenses_ok'], '–')}"
+                     f" · sales {icon.get(r['sales_ok'], '–')}")
+        elif r["score"] == "n/a":
+            line += " (financial company)"
+        out.append(line)
+    return out
 
 
 def screen_lines(sc: dict | None, limit: int = 10) -> list[str]:

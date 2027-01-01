@@ -254,6 +254,12 @@ results:                      # quarterly results (NSE filings; information + ea
   request_delay_sec: 1.0      # pause between NSE requests
   yahoo_fallback: true
 
+quality:                      # extra company checks, information only (see scanner/quality.py)
+  enabled: true
+  min_stocks: 2               # skipped when a scan finds fewer stocks (trade picks + breakout screen)
+  margin_tolerance_pp: 0.5    # operating margin may slip this many points and still count as "same"
+  path: reports/quality_checks.csv
+
 journal:
   path: data/journal.csv
   state_path: data/state.json # remembers the last scanned session to avoid duplicate alerts

@@ -8,6 +8,7 @@ import pandas as pd
 from . import journal as J
 from . import report
 from . import retest as RT
+from . import quality as Q
 from . import tracker as T
 from .data import download_prices, fetch_delivery
 from .enrich import upcoming_events
@@ -443,6 +444,18 @@ def run(cfg: dict, with_news: bool = True, limit: int | None = None, force: bool
             log.exception("screen failed")
             screen = {"error": f"{type(e).__name__}: {e}"}
 
+    # extra company checks when several stocks were found (information only; never changes the selection)
+    quality = []
+    if cfg.get("quality", {}).get("enabled") and with_news and not duplicate:
+        try:
+            qc = nse or NSEClient(delay=rcfg.get("request_delay_sec", 1.0))
+            quality = Q.run(picks, (screen or {}).get("passed") or [], cfg, lambda s: get_snapshot(qc, s, cfg))
+            if quality:
+                Q.save(quality, session, cfg["quality"]["path"])
+                log.info("Quality checks: %s", ", ".join(f"{r['symbol']} {r['score']}" for r in quality))
+        except Exception:  # noqa: BLE001 - extra information must never break the scan
+            log.exception("quality checks failed")
+
     result = {"session": session, "regime": regime, "picks": picks, "watchlist": watchlist,
               "nse_mcp": nse_stats,
               "rejected": rejected, "universe_size": len(symbols), "evaluated": len(current),
@@ -450,7 +463,7 @@ def run(cfg: dict, with_news: bool = True, limit: int | None = None, force: bool
               "currency": cfg["market"].get("currency", "₹"),
               "vix_label": cfg["market"].get("vix_label", "India VIX"),
               "double7": dip, "duplicate": duplicate, "note": " ".join(notes), "macro": gm,
-              "screen": screen,
+              "screen": screen, "quality": quality,
               "stale": {"session": session, "expected": expected.isoformat()} if stale else None,
               "news_vetoed": [{"symbol": p["symbol"], "company": p["company"],
                                "reason": p["news"].get("reason"),

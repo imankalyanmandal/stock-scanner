@@ -305,6 +305,7 @@ def _cfg(tmp_path):
     cfg["tracker"]["path"] = str(tmp_path / "reports" / "trades")
     cfg["tracker_wide"]["path"] = str(tmp_path / "reports" / "trades_wide")
     cfg["screen"].update(roe_cache=str(tmp_path / "fundamentals.json"), request_delay_sec=0)
+    cfg["quality"].update(path=str(tmp_path / "quality.csv"), enabled=False)
     return cfg
 
 
