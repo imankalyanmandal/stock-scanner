@@ -1,0 +1,21 @@
+name: tmp verify live
+on:
+  push:
+    branches: [tmp/verify-live]
+permissions:
+  contents: read
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        cfg: [config.yaml, config_us.yaml]
+        part: [rotation, breakout]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -q -r requirements.txt
+      - run: python research_roadmap.py ${{ matrix.cfg }} ${{ matrix.part }} out.json
