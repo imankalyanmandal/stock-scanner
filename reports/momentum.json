@@ -1,4112 +1,3775 @@
 {
- "last_session": "2026-12-31",
+ "last_session": "2027-01-01",
  "planned_from": "2026-12-31",
  "main": {
   "cash": 0.0,
   "held": {
    "LAURUSLABS": {
-    "shares": 11.496910948972882,
-    "avg_price": 2900.0,
-    "bought": "2026-12-28",
-    "rank": 1,
-    "last_price": 2687.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 2631.300048828125,
-    "anchor_date": "2026-12-30"
-   },
-   "CUPID": {
-    "shares": 82.93791480602329,
-    "avg_price": 402.0,
+    "shares": 12.275477828971256,
+    "avg_price": 2884.7146790785796,
     "bought": "2026-12-28",
     "rank": 2,
-    "last_price": 198.14999389648438,
-    "last_date": "2026-12-31",
-    "anchor_price": 292.04998779296875,
-    "anchor_date": "2026-12-30"
+    "last_price": 2701.9,
+    "last_date": "2027-01-01",
+    "anchor_price": 2687.0,
+    "anchor_date": "2026-12-31"
    },
    "DIVISLAB": {
-    "shares": 2.578779623483747,
+    "shares": 2.510807349787275,
     "avg_price": 12928.999999999998,
     "bought": "2026-12-28",
-    "rank": 3,
-    "last_price": 12575.47,
-    "last_date": "2026-12-31",
-    "anchor_price": 13290.0,
-    "anchor_date": "2026-12-30"
+    "rank": 1,
+    "last_price": 13097.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 13080.0,
+    "anchor_date": "2026-12-31"
    },
    "ATHERENERG": {
-    "shares": 15.431380285592256,
-    "avg_price": 2160.60009765625,
+    "shares": 15.617461984322762,
+    "avg_price": 2159.7588991237612,
     "bought": "2026-12-28",
-    "rank": 4,
-    "last_price": 2097.699951171875,
-    "last_date": "2026-12-31",
-    "anchor_price": 2100.0,
-    "anchor_date": "2026-12-30"
+    "rank": 3,
+    "last_price": 2104.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 2097.699951171875,
+    "anchor_date": "2026-12-31"
    },
    "SAILIFE": {
-    "shares": 14.81824077867616,
-    "avg_price": 2250.0,
+    "shares": 14.991271550651986,
+    "avg_price": 2249.160889249445,
     "bought": "2026-12-28",
-    "rank": 5,
-    "last_price": 2186.300048828125,
-    "last_date": "2026-12-31",
-    "anchor_price": 2230.0,
-    "anchor_date": "2026-12-30"
+    "rank": 4,
+    "last_price": 2116.8,
+    "last_date": "2027-01-01",
+    "anchor_price": 2186.300048828125,
+    "anchor_date": "2026-12-31"
    },
    "SONACOMS": {
-    "shares": 34.232805928579936,
+    "shares": 31.81024807254125,
     "avg_price": 973.9500122070312,
     "bought": "2026-12-28",
-    "rank": 6,
-    "last_price": 1034.0,
-    "last_date": "2026-12-31",
+    "rank": 5,
+    "last_price": 1025.3,
+    "last_date": "2027-01-01",
     "anchor_price": 1034.0,
-    "anchor_date": "2026-12-30"
+    "anchor_date": "2026-12-31"
    },
    "WELCORP": {
-    "shares": 14.713610658438375,
+    "shares": 13.945353989248302,
     "avg_price": 2266.0,
     "bought": "2026-12-28",
-    "rank": 7,
-    "last_price": 2345.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 2379.800048828125,
-    "anchor_date": "2026-12-30"
+    "rank": 6,
+    "last_price": 2320.4,
+    "last_date": "2027-01-01",
+    "anchor_price": 2345.0,
+    "anchor_date": "2026-12-31"
    },
    "ANANDRATHI": {
-    "shares": 13.41152121963852,
+    "shares": 13.20461812663723,
     "avg_price": 2486.0,
     "bought": "2026-12-28",
-    "rank": 8,
-    "last_price": 2490.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 2465.0,
-    "anchor_date": "2026-12-30"
+    "rank": 7,
+    "last_price": 2475.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 2490.0,
+    "anchor_date": "2026-12-31"
    },
    "AETHER": {
-    "shares": 15.992440987692081,
+    "shares": 15.52830425653405,
     "avg_price": 2084.800048828125,
     "bought": "2026-12-28",
-    "rank": 9,
-    "last_price": 2109.7,
-    "last_date": "2026-12-31",
-    "anchor_price": 2150.0,
-    "anchor_date": "2026-12-30"
+    "rank": 8,
+    "last_price": 2150.5,
+    "last_date": "2027-01-01",
+    "anchor_price": 2109.699951171875,
+    "anchor_date": "2026-12-31"
    },
    "HONASA": {
-    "shares": 57.813492363950495,
+    "shares": 55.98712786832688,
     "avg_price": 576.7000122070312,
     "bought": "2026-12-28",
-    "rank": 10,
-    "last_price": 582.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 572.9500122070312,
-    "anchor_date": "2026-12-30"
+    "rank": 11,
+    "last_price": 604.8,
+    "last_date": "2027-01-01",
+    "anchor_price": 582.0,
+    "anchor_date": "2026-12-31"
    },
    "ACUTAAS": {
-    "shares": 7.3430330915144495,
-    "avg_price": 4540.5,
-    "bought": "2026-12-28",
-    "rank": 11,
-    "last_price": 4255.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 4200.0,
-    "anchor_date": "2026-12-30"
-   },
-   "GLENMARK": {
-    "shares": 10.125437699713078,
-    "avg_price": 3292.8000488281245,
-    "bought": "2026-12-28",
-    "rank": 12,
-    "last_price": 3361.300048828125,
-    "last_date": "2026-12-31",
-    "anchor_price": 3412.5,
-    "anchor_date": "2026-12-30"
-   },
-   "PVRINOX": {
-    "shares": 20.715154863014202,
-    "avg_price": 1609.5,
-    "bought": "2026-12-28",
-    "rank": 13,
-    "last_price": 1607.5,
-    "last_date": "2026-12-31",
-    "anchor_price": 1616.300048828125,
-    "anchor_date": "2026-12-30"
-   },
-   "WELSPUNLIV": {
-    "shares": 126.05308790934352,
-    "avg_price": 264.5,
-    "bought": "2026-12-28",
-    "rank": 14,
-    "last_price": 271.6499938964844,
-    "last_date": "2026-12-31",
-    "anchor_price": 269.6000061035156,
-    "anchor_date": "2026-12-30"
-   },
-   "PPLPHARMA": {
-    "shares": 123.48533982230133,
-    "avg_price": 270.0,
-    "bought": "2026-12-28",
-    "rank": 15,
-    "last_price": 270.4200134277344,
-    "last_date": "2026-12-31",
-    "anchor_price": 260.3999938964844,
-    "anchor_date": "2026-12-30"
-   },
-   "INOXINDIA": {
-    "shares": 12.409200962521714,
-    "avg_price": 2686.800048828125,
+    "shares": 7.680839501890665,
+    "avg_price": 4527.706101005723,
     "bought": "2026-12-28",
     "rank": 16,
-    "last_price": 2658.800048828125,
-    "last_date": "2026-12-31",
-    "anchor_price": 2613.199951171875,
-    "anchor_date": "2026-12-30"
+    "last_price": 4312.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 4255.0,
+    "anchor_date": "2026-12-31"
    },
-   "LENSKART": {
-    "shares": 46.86021328464,
-    "avg_price": 711.5,
+   "GLENMARK": {
+    "shares": 9.728910744332213,
+    "avg_price": 3292.8000488281245,
     "bought": "2026-12-28",
-    "rank": 17,
-    "last_price": 721.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 745.0,
-    "anchor_date": "2026-12-30"
+    "rank": 9,
+    "last_price": 3374.7,
+    "last_date": "2027-01-01",
+    "anchor_price": 3361.300048828125,
+    "anchor_date": "2026-12-31"
    },
-   "ETERNAL": {
-    "shares": 81.88884256866312,
-    "avg_price": 407.1499938964844,
+   "PVRINOX": {
+    "shares": 20.400309717021607,
+    "avg_price": 1609.5,
+    "bought": "2026-12-28",
+    "rank": 10,
+    "last_price": 1607.6,
+    "last_date": "2027-01-01",
+    "anchor_price": 1607.5,
+    "anchor_date": "2026-12-31"
+   },
+   "WELSPUNLIV": {
+    "shares": 120.91311556671448,
+    "avg_price": 264.5,
+    "bought": "2026-12-28",
+    "rank": 13,
+    "last_price": 266.3,
+    "last_date": "2027-01-01",
+    "anchor_price": 271.6499938964844,
+    "anchor_date": "2026-12-31"
+   },
+   "PPLPHARMA": {
+    "shares": 120.89072424901693,
+    "avg_price": 270.0,
     "bought": "2026-12-28",
     "rank": 18,
-    "last_price": 417.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 413.5,
-    "anchor_date": "2026-12-30"
+    "last_price": 277.05,
+    "last_date": "2027-01-01",
+    "anchor_price": 270.4200134277344,
+    "anchor_date": "2026-12-31"
+   },
+   "INOXINDIA": {
+    "shares": 12.363824070922186,
+    "avg_price": 2686.800048828125,
+    "bought": "2026-12-28",
+    "rank": 15,
+    "last_price": 2569.7,
+    "last_date": "2027-01-01",
+    "anchor_price": 2658.800048828125,
+    "anchor_date": "2026-12-31"
+   },
+   "LENSKART": {
+    "shares": 45.479302699226096,
+    "avg_price": 711.5,
+    "bought": "2026-12-28",
+    "rank": 20,
+    "last_price": 730.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 721.0,
+    "anchor_date": "2026-12-31"
+   },
+   "ETERNAL": {
+    "shares": 78.84177668414148,
+    "avg_price": 407.1499938964844,
+    "bought": "2026-12-28",
+    "rank": 17,
+    "last_price": 417.95,
+    "last_date": "2027-01-01",
+    "anchor_price": 417.0,
+    "anchor_date": "2026-12-31"
    },
    "ANTHEM": {
-    "shares": 31.3061424901609,
+    "shares": 30.349135794732284,
     "avg_price": 1065.0,
     "bought": "2026-12-28",
     "rank": 19,
-    "last_price": 1063.5,
-    "last_date": "2026-12-31",
-    "anchor_price": 1075.0999755859375,
-    "anchor_date": "2026-12-30"
+    "last_price": 1041.1,
+    "last_date": "2027-01-01",
+    "anchor_price": 1063.5,
+    "anchor_date": "2026-12-31"
    },
    "FLUOROCHEM": {
-    "shares": 6.008260754439005,
-    "avg_price": 5549.2001953125,
-    "bought": "2026-12-28",
-    "rank": 20,
-    "last_price": 5527.1,
-    "last_date": "2026-12-31",
-    "anchor_price": 5605.5,
-    "anchor_date": "2026-12-30"
-   },
-   "KALYANKJIL": {
-    "shares": 46.630827625204695,
-    "avg_price": 715.0,
-    "bought": "2026-12-28",
-    "rank": 21,
-    "last_price": 694.75,
-    "last_date": "2026-12-31",
-    "anchor_price": 715.0,
-    "anchor_date": "2026-12-30"
-   },
-   "RKFORGE": {
-    "shares": 38.10404771659584,
-    "avg_price": 875.0000000000001,
+    "shares": 5.960645644126109,
+    "avg_price": 5549.200195312501,
     "bought": "2026-12-28",
     "rank": 22,
-    "last_price": 915.15,
-    "last_date": "2026-12-31",
-    "anchor_price": 882.1500244140625,
-    "anchor_date": "2026-12-30"
+    "last_price": 5592.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 5527.10009765625,
+    "anchor_date": "2026-12-31"
    },
-   "AUROPHARMA": {
-    "shares": 17.356086284238085,
-    "avg_price": 1921.0,
-    "bought": "2026-12-28",
-    "rank": 23,
-    "last_price": 1922.5999755859375,
-    "last_date": "2026-12-31",
-    "anchor_price": 1948.0,
-    "anchor_date": "2026-12-30"
-   },
-   "MCX": {
-    "shares": 8.531484583424094,
-    "avg_price": 3908.0,
-    "bought": "2026-12-28",
-    "rank": 24,
-    "last_price": 3908.5,
-    "last_date": "2026-12-31",
-    "anchor_price": 3809.800048828125,
-    "anchor_date": "2026-12-30"
-   },
-   "AEGISLOG": {
-    "shares": 21.10192515950719,
-    "avg_price": 1580.0,
-    "bought": "2026-12-28",
-    "rank": 25,
-    "last_price": 1660.5999755859375,
-    "last_date": "2026-12-31",
-    "anchor_price": 1618.5999755859375,
-    "anchor_date": "2026-12-30"
-   },
-   "SYRMA": {
-    "shares": 20.1456445631549,
-    "avg_price": 1655.0,
-    "bought": "2026-12-28",
-    "rank": 26,
-    "last_price": 1651.5,
-    "last_date": "2026-12-31",
-    "anchor_price": 1709.0,
-    "anchor_date": "2026-12-30"
-   },
-   "CYIENT": {
-    "shares": 22.993821897945764,
-    "avg_price": 1450.0,
+   "KALYANKJIL": {
+    "shares": 47.33250514390164,
+    "avg_price": 714.6234594192571,
     "bought": "2026-12-28",
     "rank": 27,
-    "last_price": 1433.9,
-    "last_date": "2026-12-31",
-    "anchor_price": 1420.199951171875,
-    "anchor_date": "2026-12-30"
+    "last_price": 695.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 694.75,
+    "anchor_date": "2026-12-31"
+   },
+   "RKFORGE": {
+    "shares": 35.49616176089889,
+    "avg_price": 875.0,
+    "bought": "2026-12-28",
+    "rank": 14,
+    "last_price": 939.15,
+    "last_date": "2027-01-01",
+    "anchor_price": 915.1500244140625,
+    "anchor_date": "2026-12-31"
+   },
+   "AUROPHARMA": {
+    "shares": 16.977268047037644,
+    "avg_price": 1921.0,
+    "bought": "2026-12-28",
+    "rank": 24,
+    "last_price": 1913.2,
+    "last_date": "2027-01-01",
+    "anchor_price": 1922.5999755859375,
+    "anchor_date": "2026-12-31"
+   },
+   "MCX": {
+    "shares": 8.415752364892246,
+    "avg_price": 3908.0,
+    "bought": "2026-12-28",
+    "rank": 23,
+    "last_price": 4023.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 3908.5,
+    "anchor_date": "2026-12-31"
+   },
+   "AEGISLOG": {
+    "shares": 19.970934622634957,
+    "avg_price": 1579.9999999999998,
+    "bought": "2026-12-28",
+    "rank": 21,
+    "last_price": 1670.3,
+    "last_date": "2027-01-01",
+    "anchor_price": 1660.5999755859375,
+    "anchor_date": "2026-12-31"
+   },
+   "SYRMA": {
+    "shares": 20.079044997068515,
+    "avg_price": 1654.9999999999998,
+    "bought": "2026-12-28",
+    "rank": 26,
+    "last_price": 1615.2,
+    "last_date": "2027-01-01",
+    "anchor_price": 1651.5,
+    "anchor_date": "2026-12-31"
+   },
+   "CYIENT": {
+    "shares": 22.833505104746116,
+    "avg_price": 1450.0,
+    "bought": "2026-12-28",
+    "rank": 25,
+    "last_price": 1432.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 1433.9000244140625,
+    "anchor_date": "2026-12-31"
    },
    "BOSCHLTD": {
-    "shares": 11.657706906301174,
+    "shares": 11.500421234315613,
     "avg_price": 2860.0,
     "bought": "2026-12-28",
     "rank": 28,
-    "last_price": 2855.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 2805.0,
-    "anchor_date": "2026-12-30"
+    "last_price": 2880.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 2855.0,
+    "anchor_date": "2026-12-31"
    },
    "NYKAA": {
-    "shares": 88.67298338303553,
+    "shares": 84.80253454724493,
     "avg_price": 376.0,
     "bought": "2026-12-28",
-    "rank": 29,
-    "last_price": 385.6000061035156,
-    "last_date": "2026-12-31",
-    "anchor_price": 383.79998779296875,
-    "anchor_date": "2026-12-30"
+    "rank": 31,
+    "last_price": 388.25,
+    "last_date": "2027-01-01",
+    "anchor_price": 385.6000061035156,
+    "anchor_date": "2026-12-31"
    },
    "URBANCO": {
-    "shares": 159.46491228082104,
-    "avg_price": 201.25,
+    "shares": 161.4267831218327,
+    "avg_price": 201.2615456509937,
     "bought": "2026-12-28",
-    "rank": 30,
-    "last_price": 204.36,
-    "last_date": "2026-12-31",
-    "anchor_price": 199.6999969482422,
-    "anchor_date": "2026-12-30"
+    "rank": 29,
+    "last_price": 212.62,
+    "last_date": "2027-01-01",
+    "anchor_price": 204.36000061035156,
+    "anchor_date": "2026-12-31"
+   },
+   "GLAND": {
+    "shares": 9.640442043649276,
+    "avg_price": 3376.0,
+    "bought": "2027-01-01",
+    "rank": 12,
+    "last_price": 3378.3,
+    "last_date": "2027-01-01",
+    "anchor_price": 3378.3,
+    "anchor_date": "2027-01-01"
    }
   },
-  "plan": {
-   "cash": false,
-   "want": {
-    "DIVISLAB": 1,
-    "LAURUSLABS": 2,
-    "ATHERENERG": 3,
-    "SAILIFE": 4,
-    "SONACOMS": 5,
-    "WELCORP": 6,
-    "ANANDRATHI": 7,
-    "AETHER": 8,
-    "GLENMARK": 9,
-    "PVRINOX": 10,
-    "HONASA": 11,
-    "WELSPUNLIV": 13,
-    "RKFORGE": 14,
-    "INOXINDIA": 15,
-    "ACUTAAS": 16,
-    "ETERNAL": 17,
-    "PPLPHARMA": 18,
-    "ANTHEM": 19,
-    "LENSKART": 20,
-    "AEGISLOG": 21,
-    "FLUOROCHEM": 22,
-    "MCX": 23,
-    "AUROPHARMA": 24,
-    "CYIENT": 25,
-    "SYRMA": 26,
-    "KALYANKJIL": 27,
-    "BOSCHLTD": 28,
-    "URBANCO": 29,
-    "NYKAA": 31,
-    "GLAND": 12
+  "plan": null,
+  "closed": [
+   {
+    "symbol": "CUPID",
+    "bought": "2026-12-28",
+    "avg_price": 402.0,
+    "sold": "2027-01-01",
+    "sell_price": 178.34,
+    "pnl_pct": -55.63681592039801
    }
-  },
-  "closed": []
+  ]
  },
  "equal_weight": {
   "cash": 0.0,
   "held": {
    "LAURUSLABS": {
-    "shares": 1.0085009604362176,
-    "avg_price": 2900.0,
-    "bought": "2026-12-28",
-    "rank": 1,
-    "last_price": 2687.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 2631.300048828125,
-    "anchor_date": "2026-12-30"
-   },
-   "CUPID": {
-    "shares": 7.275255684738883,
-    "avg_price": 402.0,
+    "shares": 1.1095881635660627,
+    "avg_price": 2878.044091714176,
     "bought": "2026-12-28",
     "rank": 2,
-    "last_price": 198.14999389648438,
-    "last_date": "2026-12-31",
-    "anchor_price": 292.04998779296875,
-    "anchor_date": "2026-12-30"
+    "last_price": 2701.9,
+    "last_date": "2027-01-01",
+    "anchor_price": 2687.0,
+    "anchor_date": "2026-12-31"
+   },
+   "CUPID": {
+    "shares": 16.543652163968602,
+    "avg_price": 276.69698129537795,
+    "bought": "2026-12-28",
+    "rank": 86,
+    "last_price": 210.21,
+    "last_date": "2027-01-01",
+    "anchor_price": 198.14999389648438,
+    "anchor_date": "2026-12-31"
    },
    "DIVISLAB": {
-    "shares": 0.22620873890208298,
-    "avg_price": 12929.0,
+    "shares": 0.2269534559170893,
+    "avg_price": 12929.232976880005,
     "bought": "2026-12-28",
-    "rank": 3,
-    "last_price": 12575.47,
-    "last_date": "2026-12-31",
-    "anchor_price": 13290.0,
-    "anchor_date": "2026-12-30"
+    "rank": 1,
+    "last_price": 13097.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 13080.0,
+    "anchor_date": "2026-12-31"
    },
    "ATHERENERG": {
-    "shares": 1.3536298496133556,
-    "avg_price": 2160.60009765625,
+    "shares": 1.4116722138383544,
+    "avg_price": 2157.6973015663966,
     "bought": "2026-12-28",
-    "rank": 4,
-    "last_price": 2097.699951171875,
-    "last_date": "2026-12-31",
-    "anchor_price": 2100.0,
-    "anchor_date": "2026-12-30"
+    "rank": 3,
+    "last_price": 2104.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 2097.699951171875,
+    "anchor_date": "2026-12-31"
    },
    "SAILIFE": {
-    "shares": 1.2998456823400137,
-    "avg_price": 2250.0,
+    "shares": 1.3550704665972353,
+    "avg_price": 2247.0371711918556,
     "bought": "2026-12-28",
-    "rank": 5,
-    "last_price": 2186.300048828125,
-    "last_date": "2026-12-31",
-    "anchor_price": 2230.0,
-    "anchor_date": "2026-12-30"
+    "rank": 4,
+    "last_price": 2116.8,
+    "last_date": "2027-01-01",
+    "anchor_price": 2186.300048828125,
+    "anchor_date": "2026-12-31"
    },
    "SONACOMS": {
-    "shares": 3.0028777130333273,
+    "shares": 2.8753483353690292,
     "avg_price": 973.9500122070312,
     "bought": "2026-12-28",
-    "rank": 6,
-    "last_price": 1034.0,
-    "last_date": "2026-12-31",
+    "rank": 5,
+    "last_price": 1025.3,
+    "last_date": "2027-01-01",
     "anchor_price": 1034.0,
-    "anchor_date": "2026-12-30"
+    "anchor_date": "2026-12-31"
    },
    "WELCORP": {
-    "shares": 1.2906676016174012,
+    "shares": 1.2605293202265064,
     "avg_price": 2266.0,
     "bought": "2026-12-28",
-    "rank": 7,
-    "last_price": 2345.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 2379.800048828125,
-    "anchor_date": "2026-12-30"
+    "rank": 6,
+    "last_price": 2320.4,
+    "last_date": "2027-01-01",
+    "anchor_price": 2345.0,
+    "anchor_date": "2026-12-31"
    },
    "ANANDRATHI": {
-    "shares": 1.1764492297928524,
-    "avg_price": 2486.0,
+    "shares": 1.1935737396019905,
+    "avg_price": 2485.797703668992,
     "bought": "2026-12-28",
-    "rank": 8,
-    "last_price": 2490.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 2465.0,
-    "anchor_date": "2026-12-30"
+    "rank": 7,
+    "last_price": 2475.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 2490.0,
+    "anchor_date": "2026-12-31"
    },
    "AETHER": {
-    "shares": 1.4028457006747437,
-    "avg_price": 2084.800048828125,
+    "shares": 1.4036131907336635,
+    "avg_price": 2084.809453692389,
     "bought": "2026-12-28",
-    "rank": 9,
-    "last_price": 2109.7,
-    "last_date": "2026-12-31",
-    "anchor_price": 2150.0,
-    "anchor_date": "2026-12-30"
+    "rank": 8,
+    "last_price": 2150.5,
+    "last_date": "2027-01-01",
+    "anchor_price": 2109.699951171875,
+    "anchor_date": "2026-12-31"
    },
    "HONASA": {
-    "shares": 5.071358979293902,
+    "shares": 5.0607117099865535,
     "avg_price": 576.7000122070312,
     "bought": "2026-12-28",
-    "rank": 10,
-    "last_price": 582.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 572.9500122070312,
-    "anchor_date": "2026-12-30"
+    "rank": 11,
+    "last_price": 604.8,
+    "last_date": "2027-01-01",
+    "anchor_price": 582.0,
+    "anchor_date": "2026-12-31"
    },
    "ACUTAAS": {
-    "shares": 0.6441257097819691,
-    "avg_price": 4540.5,
-    "bought": "2026-12-28",
-    "rank": 11,
-    "last_price": 4255.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 4200.0,
-    "anchor_date": "2026-12-30"
-   },
-   "GLENMARK": {
-    "shares": 0.8881962894485155,
-    "avg_price": 3292.800048828125,
-    "bought": "2026-12-28",
-    "rank": 12,
-    "last_price": 3361.300048828125,
-    "last_date": "2026-12-31",
-    "anchor_price": 3412.5,
-    "anchor_date": "2026-12-30"
-   },
-   "PVRINOX": {
-    "shares": 1.8171188476328246,
-    "avg_price": 1609.5,
-    "bought": "2026-12-28",
-    "rank": 13,
-    "last_price": 1607.5,
-    "last_date": "2026-12-31",
-    "anchor_price": 1616.300048828125,
-    "anchor_date": "2026-12-30"
-   },
-   "WELSPUNLIV": {
-    "shares": 11.057288413100306,
-    "avg_price": 264.5,
-    "bought": "2026-12-28",
-    "rank": 14,
-    "last_price": 271.6499938964844,
-    "last_date": "2026-12-31",
-    "anchor_price": 269.6000061035156,
-    "anchor_date": "2026-12-30"
-   },
-   "PPLPHARMA": {
-    "shares": 10.832047352833449,
-    "avg_price": 270.0,
-    "bought": "2026-12-28",
-    "rank": 15,
-    "last_price": 270.4200134277344,
-    "last_date": "2026-12-31",
-    "anchor_price": 260.3999938964844,
-    "anchor_date": "2026-12-30"
-   },
-   "INOXINDIA": {
-    "shares": 1.088526400221203,
-    "avg_price": 2686.800048828125,
+    "shares": 0.6942759146560054,
+    "avg_price": 4519.487180327168,
     "bought": "2026-12-28",
     "rank": 16,
-    "last_price": 2658.800048828125,
-    "last_date": "2026-12-31",
-    "anchor_price": 2613.199951171875,
-    "anchor_date": "2026-12-30"
+    "last_price": 4312.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 4255.0,
+    "anchor_date": "2026-12-31"
    },
-   "LENSKART": {
-    "shares": 4.11054502496842,
-    "avg_price": 711.5,
+   "GLENMARK": {
+    "shares": 0.8794023627189749,
+    "avg_price": 3292.800048828125,
     "bought": "2026-12-28",
-    "rank": 17,
-    "last_price": 721.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 745.0,
-    "anchor_date": "2026-12-30"
+    "rank": 9,
+    "last_price": 3374.7,
+    "last_date": "2027-01-01",
+    "anchor_price": 3361.300048828125,
+    "anchor_date": "2026-12-31"
    },
-   "ETERNAL": {
-    "shares": 7.183231804268694,
-    "avg_price": 407.1499938964844,
+   "PVRINOX": {
+    "shares": 1.8439968293263505,
+    "avg_price": 1609.3615285980823,
+    "bought": "2026-12-28",
+    "rank": 10,
+    "last_price": 1607.6,
+    "last_date": "2027-01-01",
+    "anchor_price": 1607.5,
+    "anchor_date": "2026-12-31"
+   },
+   "WELSPUNLIV": {
+    "shares": 10.92941258352347,
+    "avg_price": 264.5,
+    "bought": "2026-12-28",
+    "rank": 13,
+    "last_price": 266.3,
+    "last_date": "2027-01-01",
+    "anchor_price": 271.6499938964844,
+    "anchor_date": "2026-12-31"
+   },
+   "PPLPHARMA": {
+    "shares": 10.927388618230225,
+    "avg_price": 270.0,
     "bought": "2026-12-28",
     "rank": 18,
-    "last_price": 417.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 413.5,
-    "anchor_date": "2026-12-30"
+    "last_price": 277.05,
+    "last_date": "2027-01-01",
+    "anchor_price": 270.4200134277344,
+    "anchor_date": "2026-12-31"
+   },
+   "INOXINDIA": {
+    "shares": 1.1175738359553637,
+    "avg_price": 2685.5836447150773,
+    "bought": "2026-12-28",
+    "rank": 15,
+    "last_price": 2569.7,
+    "last_date": "2027-01-01",
+    "anchor_price": 2658.800048828125,
+    "anchor_date": "2026-12-31"
+   },
+   "LENSKART": {
+    "shares": 4.110902782391195,
+    "avg_price": 711.5005395642122,
+    "bought": "2026-12-28",
+    "rank": 20,
+    "last_price": 730.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 721.0,
+    "anchor_date": "2026-12-31"
+   },
+   "ETERNAL": {
+    "shares": 7.126557794497972,
+    "avg_price": 407.1499938964844,
+    "bought": "2026-12-28",
+    "rank": 17,
+    "last_price": 417.95,
+    "last_date": "2027-01-01",
+    "anchor_price": 417.0,
+    "anchor_date": "2026-12-31"
    },
    "ANTHEM": {
-    "shares": 2.7461528500141137,
+    "shares": 2.743277477379973,
     "avg_price": 1065.0,
     "bought": "2026-12-28",
     "rank": 19,
-    "last_price": 1063.5,
-    "last_date": "2026-12-31",
-    "anchor_price": 1075.0999755859375,
-    "anchor_date": "2026-12-30"
+    "last_price": 1041.1,
+    "last_date": "2027-01-01",
+    "anchor_price": 1063.5,
+    "anchor_date": "2026-12-31"
    },
    "FLUOROCHEM": {
-    "shares": 0.5270404170560531,
-    "avg_price": 5549.2001953125,
-    "bought": "2026-12-28",
-    "rank": 20,
-    "last_price": 5527.1,
-    "last_date": "2026-12-31",
-    "anchor_price": 5605.5,
-    "anchor_date": "2026-12-30"
-   },
-   "KALYANKJIL": {
-    "shares": 4.0904234758951485,
-    "avg_price": 715.0,
-    "bought": "2026-12-28",
-    "rank": 21,
-    "last_price": 694.75,
-    "last_date": "2026-12-31",
-    "anchor_price": 715.0,
-    "anchor_date": "2026-12-30"
-   },
-   "RKFORGE": {
-    "shares": 3.3424603260171786,
-    "avg_price": 875.0,
+    "shares": 0.5387865096643829,
+    "avg_price": 5547.604356779675,
     "bought": "2026-12-28",
     "rank": 22,
-    "last_price": 915.15,
-    "last_date": "2026-12-31",
-    "anchor_price": 882.1500244140625,
-    "anchor_date": "2026-12-30"
+    "last_price": 5592.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 5527.10009765625,
+    "anchor_date": "2026-12-31"
    },
-   "AUROPHARMA": {
-    "shares": 1.5224637091436914,
-    "avg_price": 1920.9999999999998,
-    "bought": "2026-12-28",
-    "rank": 23,
-    "last_price": 1922.5999755859375,
-    "last_date": "2026-12-31",
-    "anchor_price": 1948.0,
-    "anchor_date": "2026-12-30"
-   },
-   "MCX": {
-    "shares": 0.7483758406512362,
-    "avg_price": 3908.0,
-    "bought": "2026-12-28",
-    "rank": 24,
-    "last_price": 3908.5,
-    "last_date": "2026-12-31",
-    "anchor_price": 3809.800048828125,
-    "anchor_date": "2026-12-30"
-   },
-   "AEGISLOG": {
-    "shares": 1.8510460666234374,
-    "avg_price": 1580.0,
-    "bought": "2026-12-28",
-    "rank": 25,
-    "last_price": 1660.5999755859375,
-    "last_date": "2026-12-31",
-    "anchor_price": 1618.5999755859375,
-    "anchor_date": "2026-12-30"
-   },
-   "SYRMA": {
-    "shares": 1.7671618037855172,
-    "avg_price": 1655.0,
-    "bought": "2026-12-28",
-    "rank": 26,
-    "last_price": 1651.5,
-    "last_date": "2026-12-31",
-    "anchor_price": 1709.0,
-    "anchor_date": "2026-12-30"
-   },
-   "CYIENT": {
-    "shares": 2.0170019208724352,
-    "avg_price": 1450.0,
+   "KALYANKJIL": {
+    "shares": 4.278414917230512,
+    "avg_price": 713.8839365273601,
     "bought": "2026-12-28",
     "rank": 27,
-    "last_price": 1433.9,
-    "last_date": "2026-12-31",
-    "anchor_price": 1420.199951171875,
-    "anchor_date": "2026-12-30"
+    "last_price": 695.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 694.75,
+    "anchor_date": "2026-12-31"
+   },
+   "RKFORGE": {
+    "shares": 3.20852039249868,
+    "avg_price": 875.0,
+    "bought": "2026-12-28",
+    "rank": 14,
+    "last_price": 939.15,
+    "last_date": "2027-01-01",
+    "anchor_price": 915.1500244140625,
+    "anchor_date": "2026-12-31"
+   },
+   "AUROPHARMA": {
+    "shares": 1.534585939312473,
+    "avg_price": 1921.0126389586749,
+    "bought": "2026-12-28",
+    "rank": 24,
+    "last_price": 1913.2,
+    "last_date": "2027-01-01",
+    "anchor_price": 1922.5999755859375,
+    "anchor_date": "2026-12-31"
+   },
+   "MCX": {
+    "shares": 0.7607051506825218,
+    "avg_price": 3907.521871719159,
+    "bought": "2026-12-28",
+    "rank": 23,
+    "last_price": 4023.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 3908.5,
+    "anchor_date": "2026-12-31"
+   },
+   "AEGISLOG": {
+    "shares": 1.8051853444212926,
+    "avg_price": 1580.0,
+    "bought": "2026-12-28",
+    "rank": 21,
+    "last_price": 1670.3,
+    "last_date": "2027-01-01",
+    "anchor_price": 1660.5999755859375,
+    "anchor_date": "2026-12-31"
+   },
+   "SYRMA": {
+    "shares": 1.814957509179479,
+    "avg_price": 1654.2257704483573,
+    "bought": "2026-12-28",
+    "rank": 26,
+    "last_price": 1615.2,
+    "last_date": "2027-01-01",
+    "anchor_price": 1651.5,
+    "anchor_date": "2026-12-31"
+   },
+   "CYIENT": {
+    "shares": 2.0639348911662547,
+    "avg_price": 1449.5338390299319,
+    "bought": "2026-12-28",
+    "rank": 25,
+    "last_price": 1432.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 1433.9000244140625,
+    "anchor_date": "2026-12-31"
    },
    "BOSCHLTD": {
-    "shares": 1.0226058689737871,
-    "avg_price": 2860.0,
+    "shares": 1.0395303103805795,
+    "avg_price": 2859.645077378713,
     "bought": "2026-12-28",
     "rank": 28,
-    "last_price": 2855.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 2805.0,
-    "anchor_date": "2026-12-30"
+    "last_price": 2880.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 2855.0,
+    "anchor_date": "2026-12-31"
    },
    "NYKAA": {
-    "shares": 7.77833187570487,
+    "shares": 7.665354447706315,
     "avg_price": 376.0,
     "bought": "2026-12-28",
-    "rank": 29,
-    "last_price": 385.6000061035156,
-    "last_date": "2026-12-31",
-    "anchor_price": 383.79998779296875,
-    "anchor_date": "2026-12-30"
+    "rank": 31,
+    "last_price": 388.25,
+    "last_date": "2027-01-01",
+    "anchor_price": 385.6000061035156,
+    "anchor_date": "2026-12-31"
    },
    "URBANCO": {
-    "shares": 14.532436200074688,
-    "avg_price": 201.25,
+    "shares": 14.591468481316324,
+    "avg_price": 201.2538433874734,
     "bought": "2026-12-28",
-    "rank": 30,
-    "last_price": 204.36,
-    "last_date": "2026-12-31",
-    "anchor_price": 199.6999969482422,
-    "anchor_date": "2026-12-30"
+    "rank": 29,
+    "last_price": 212.62,
+    "last_date": "2027-01-01",
+    "anchor_price": 204.36000061035156,
+    "anchor_date": "2026-12-31"
    },
    "BELRISE": {
-    "shares": 9.947798589336841,
-    "avg_price": 294.0,
-    "bought": "2026-12-28",
-    "rank": 31,
-    "last_price": 280.17999267578125,
-    "last_date": "2026-12-31",
-    "anchor_price": 276.010009765625,
-    "anchor_date": "2026-12-30"
-   },
-   "MTARTECH": {
-    "shares": 0.3957581576813303,
-    "avg_price": 7390.0,
-    "bought": "2026-12-28",
-    "rank": 32,
-    "last_price": 7188.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 7048.5,
-    "anchor_date": "2026-12-30"
-   },
-   "AZAD": {
-    "shares": 1.0505218337877267,
-    "avg_price": 2784.0,
-    "bought": "2026-12-28",
-    "rank": 33,
-    "last_price": 2552.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 2538.5,
-    "anchor_date": "2026-12-30"
-   },
-   "EMCURE": {
-    "shares": 1.3081597929686546,
-    "avg_price": 2235.699951171875,
-    "bought": "2026-12-28",
-    "rank": 34,
-    "last_price": 2201.89990234375,
-    "last_date": "2026-12-31",
-    "anchor_price": 2211.39990234375,
-    "anchor_date": "2026-12-30"
-   },
-   "MOTILALOFS": {
-    "shares": 2.267172701755838,
-    "avg_price": 1290.0,
-    "bought": "2026-12-28",
-    "rank": 35,
-    "last_price": 1352.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 1325.0,
-    "anchor_date": "2026-12-30"
-   },
-   "ZYDUSLIFE": {
-    "shares": 2.230856434221992,
-    "avg_price": 1311.0,
-    "bought": "2026-12-28",
-    "rank": 36,
-    "last_price": 1296.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 1306.5,
-    "anchor_date": "2026-12-30"
-   },
-   "KOTAKBANK": {
-    "shares": 5.7492681641115295,
-    "avg_price": 508.70001220703125,
-    "bought": "2026-12-28",
-    "rank": 37,
-    "last_price": 521.7000122070312,
-    "last_date": "2026-12-31",
-    "anchor_price": 506.29998779296875,
-    "anchor_date": "2026-12-30"
-   },
-   "HAL": {
-    "shares": 0.5150850273450214,
-    "avg_price": 5678.0,
-    "bought": "2026-12-28",
-    "rank": 38,
-    "last_price": 5433.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 5247.5,
-    "anchor_date": "2026-12-30"
-   },
-   "PNB": {
-    "shares": 20.853139288877227,
-    "avg_price": 140.25,
+    "shares": 10.51459346729209,
+    "avg_price": 293.2776657140168,
     "bought": "2026-12-28",
     "rank": 39,
-    "last_price": 143.5500030517578,
-    "last_date": "2026-12-31",
-    "anchor_price": 144.3000030517578,
-    "anchor_date": "2026-12-30"
+    "last_price": 277.75,
+    "last_date": "2027-01-01",
+    "anchor_price": 280.17999267578125,
+    "anchor_date": "2026-12-31"
    },
-   "ENGINERSIN": {
-    "shares": 8.757756186132138,
-    "avg_price": 333.95001220703125,
+   "MTARTECH": {
+    "shares": 0.41088989999612296,
+    "avg_price": 7382.2847945033955,
     "bought": "2026-12-28",
-    "rank": 40,
-    "last_price": 338.79998779296875,
-    "last_date": "2026-12-31",
-    "anchor_price": 336.79998779296875,
-    "anchor_date": "2026-12-30"
+    "rank": 34,
+    "last_price": 7081.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 7188.0,
+    "anchor_date": "2026-12-31"
    },
-   "TORNTPHARM": {
-    "shares": 0.5717796256627626,
-    "avg_price": 5115.0,
-    "bought": "2026-12-28",
-    "rank": 41,
-    "last_price": 5185.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 5187.5,
-    "anchor_date": "2026-12-30"
-   },
-   "IGIL": {
-    "shares": 6.288899821597307,
-    "avg_price": 465.04998779296875,
-    "bought": "2026-12-28",
-    "rank": 42,
-    "last_price": 457.8500061035156,
-    "last_date": "2026-12-31",
-    "anchor_price": 444.70001220703125,
-    "anchor_date": "2026-12-30"
-   },
-   "HFCL": {
-    "shares": 16.712301630085893,
-    "avg_price": 175.0,
-    "bought": "2026-12-28",
-    "rank": 43,
-    "last_price": 164.08999633789062,
-    "last_date": "2026-12-31",
-    "anchor_price": 166.99000549316406,
-    "anchor_date": "2026-12-30"
-   },
-   "ICICIBANK": {
-    "shares": 1.7904210500551154,
-    "avg_price": 1633.5,
-    "bought": "2026-12-28",
-    "rank": 44,
-    "last_price": 1623.800048828125,
-    "last_date": "2026-12-31",
-    "anchor_price": 1612.0,
-    "anchor_date": "2026-12-30"
-   },
-   "ACMESOLAR": {
-    "shares": 7.238343951549862,
-    "avg_price": 404.04998779296875,
-    "bought": "2026-12-28",
-    "rank": 45,
-    "last_price": 409.3500061035156,
-    "last_date": "2026-12-31",
-    "anchor_price": 410.54998779296875,
-    "anchor_date": "2026-12-30"
-   },
-   "MARICO": {
-    "shares": 3.0719529675589063,
-    "avg_price": 952.0499877929688,
-    "bought": "2026-12-28",
-    "rank": 46,
-    "last_price": 937.0499877929688,
-    "last_date": "2026-12-31",
-    "anchor_price": 926.0999755859375,
-    "anchor_date": "2026-12-30"
-   },
-   "GROWW": {
-    "shares": 12.403107495393346,
-    "avg_price": 235.8000030517578,
-    "bought": "2026-12-28",
-    "rank": 47,
-    "last_price": 249.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 253.8800048828125,
-    "anchor_date": "2026-12-30"
-   },
-   "JYOTICNC": {
-    "shares": 2.5089241724037867,
-    "avg_price": 1165.699951171875,
-    "bought": "2026-12-28",
-    "rank": 48,
-    "last_price": 1229.800048828125,
-    "last_date": "2026-12-31",
-    "anchor_price": 1204.5,
-    "anchor_date": "2026-12-30"
-   },
-   "PAYTM": {
-    "shares": 1.8216460823824547,
-    "avg_price": 1605.5,
-    "bought": "2026-12-28",
-    "rank": 49,
-    "last_price": 1695.800048828125,
-    "last_date": "2026-12-31",
-    "anchor_price": 1700.0,
-    "anchor_date": "2026-12-30"
-   },
-   "ACE": {
-    "shares": 2.1989870565902487,
-    "avg_price": 1330.0,
-    "bought": "2026-12-28",
-    "rank": 50,
-    "last_price": 1359.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 1318.0999755859375,
-    "anchor_date": "2026-12-30"
-   },
-   "ABDL": {
-    "shares": 3.428666805703436,
-    "avg_price": 853.0,
-    "bought": "2026-12-28",
-    "rank": 51,
-    "last_price": 850.25,
-    "last_date": "2026-12-31",
-    "anchor_price": 852.4000244140625,
-    "anchor_date": "2026-12-30"
-   },
-   "BEML": {
-    "shares": 1.21911329106504,
-    "avg_price": 2399.0,
-    "bought": "2026-12-28",
-    "rank": 52,
-    "last_price": 2382.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 2395.60009765625,
-    "anchor_date": "2026-12-30"
-   },
-   "COFORGE": {
-    "shares": 1.341583846451849,
-    "avg_price": 2180.0,
-    "bought": "2026-12-28",
-    "rank": 53,
-    "last_price": 2290.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 2291.0,
-    "anchor_date": "2026-12-30"
-   },
-   "APOLLOHOSP": {
-    "shares": 0.30834504852557,
-    "avg_price": 9485.0,
-    "bought": "2026-12-28",
-    "rank": 54,
-    "last_price": 9618.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 9373.5,
-    "anchor_date": "2026-12-30"
-   },
-   "PHOENIXLTD": {
-    "shares": 1.2715881675065352,
-    "avg_price": 2300.0,
-    "bought": "2026-12-28",
-    "rank": 55,
-    "last_price": 2414.5,
-    "last_date": "2026-12-31",
-    "anchor_price": 2402.300048828125,
-    "anchor_date": "2026-12-30"
-   },
-   "LALPATHLAB": {
-    "shares": 1.506621089444938,
-    "avg_price": 1941.199951171875,
-    "bought": "2026-12-28",
-    "rank": 56,
-    "last_price": 1980.2,
-    "last_date": "2026-12-31",
-    "anchor_price": 1964.5999755859375,
-    "anchor_date": "2026-12-30"
-   },
-   "MEESHO": {
-    "shares": 11.046847158697002,
-    "avg_price": 264.75,
-    "bought": "2026-12-28",
-    "rank": 57,
-    "last_price": 277.95,
-    "last_date": "2026-12-31",
-    "anchor_price": 274.3500061035156,
-    "anchor_date": "2026-12-30"
-   },
-   "MEDANTA": {
-    "shares": 1.8642610238632462,
-    "avg_price": 1568.800048828125,
-    "bought": "2026-12-28",
-    "rank": 58,
-    "last_price": 1600.4000244140625,
-    "last_date": "2026-12-31",
-    "anchor_price": 1596.199951171875,
-    "anchor_date": "2026-12-30"
-   },
-   "DATAPATTNS": {
-    "shares": 0.5519254171098379,
-    "avg_price": 5299.0,
-    "bought": "2026-12-28",
-    "rank": 59,
-    "last_price": 5075.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 5043.39990234375,
-    "anchor_date": "2026-12-30"
-   },
-   "ASTERDM": {
-    "shares": 3.3422693858227737,
-    "avg_price": 875.0499877929688,
-    "bought": "2026-12-28",
-    "rank": 60,
-    "last_price": 857.7000122070312,
-    "last_date": "2026-12-31",
-    "anchor_price": 868.2000122070312,
-    "anchor_date": "2026-12-30"
-   },
-   "INDHOTEL": {
-    "shares": 3.339216608767339,
-    "avg_price": 875.8499755859375,
-    "bought": "2026-12-28",
-    "rank": 61,
-    "last_price": 925.2999877929688,
-    "last_date": "2026-12-31",
-    "anchor_price": 907.0,
-    "anchor_date": "2026-12-30"
-   },
-   "PETRONET": {
-    "shares": 8.622207193435962,
-    "avg_price": 339.20001220703125,
-    "bought": "2026-12-28",
-    "rank": 62,
-    "last_price": 336.95001220703125,
-    "last_date": "2026-12-31",
-    "anchor_price": 335.1000061035156,
-    "anchor_date": "2026-12-30"
-   },
-   "STARHEALTH": {
-    "shares": 4.5769214166901895,
-    "avg_price": 639.0,
-    "bought": "2026-12-28",
-    "rank": 63,
-    "last_price": 639.85,
-    "last_date": "2026-12-31",
-    "anchor_price": 619.7999877929688,
-    "anchor_date": "2026-12-30"
-   },
-   "BHEL": {
-    "shares": 6.499228411700069,
-    "avg_price": 450.0,
+   "AZAD": {
+    "shares": 1.16065890122823,
+    "avg_price": 2761.0361729079946,
     "bought": "2026-12-28",
     "rank": 64,
-    "last_price": 443.25,
-    "last_date": "2026-12-31",
-    "anchor_price": 426.0,
-    "anchor_date": "2026-12-30"
+    "last_price": 2554.5,
+    "last_date": "2027-01-01",
+    "anchor_price": 2552.0,
+    "anchor_date": "2026-12-31"
    },
-   "TECHM": {
-    "shares": 3.270326316880249,
-    "avg_price": 894.2999877929688,
+   "EMCURE": {
+    "shares": 1.3437761554573515,
+    "avg_price": 2234.637114634021,
     "bought": "2026-12-28",
-    "rank": 65,
-    "last_price": 918.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 906.3499755859375,
-    "anchor_date": "2026-12-30"
+    "rank": 37,
+    "last_price": 2218.1,
+    "last_date": "2027-01-01",
+    "anchor_price": 2201.89990234375,
+    "anchor_date": "2026-12-31"
    },
-   "SUNPHARMA": {
-    "shares": 1.3679386273456646,
-    "avg_price": 2138.0,
+   "MOTILALOFS": {
+    "shares": 2.2016229586763383,
+    "avg_price": 1290.0,
     "bought": "2026-12-28",
-    "rank": 66,
-    "last_price": 2136.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 2206.199951171875,
-    "anchor_date": "2026-12-30"
+    "rank": 32,
+    "last_price": 1390.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 1352.0,
+    "anchor_date": "2026-12-31"
    },
-   "BSE": {
-    "shares": 0.6897766002983564,
-    "avg_price": 4240.0,
+   "ZYDUSLIFE": {
+    "shares": 2.2774179289248635,
+    "avg_price": 1310.6831046428817,
     "bought": "2026-12-28",
-    "rank": 67,
-    "last_price": 4149.89990234375,
-    "last_date": "2026-12-31",
-    "anchor_price": 3966.0,
-    "anchor_date": "2026-12-30"
+    "rank": 43,
+    "last_price": 1303.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 1296.0,
+    "anchor_date": "2026-12-31"
    },
-   "GRAPHITE": {
-    "shares": 3.7325669463704836,
-    "avg_price": 783.5499877929688,
+   "KOTAKBANK": {
+    "shares": 5.7289221881983705,
+    "avg_price": 508.70001220703125,
+    "bought": "2026-12-28",
+    "rank": 30,
+    "last_price": 519.1,
+    "last_date": "2027-01-01",
+    "anchor_price": 521.7000122070312,
+    "anchor_date": "2026-12-31"
+   },
+   "HAL": {
+    "shares": 0.5443533075502142,
+    "avg_price": 5664.12809697635,
+    "bought": "2026-12-28",
+    "rank": 59,
+    "last_price": 5380.5,
+    "last_date": "2027-01-01",
+    "anchor_price": 5433.0,
+    "anchor_date": "2026-12-31"
+   },
+   "PNB": {
+    "shares": 20.77742906283212,
+    "avg_price": 140.25,
+    "bought": "2026-12-28",
+    "rank": 41,
+    "last_price": 141.2,
+    "last_date": "2027-01-01",
+    "anchor_price": 143.5500030517578,
+    "anchor_date": "2026-12-31"
+   },
+   "ENGINERSIN": {
+    "shares": 8.78093728250643,
+    "avg_price": 333.9554240398534,
+    "bought": "2026-12-28",
+    "rank": 33,
+    "last_price": 341.25,
+    "last_date": "2027-01-01",
+    "anchor_price": 338.79998779296875,
+    "anchor_date": "2026-12-31"
+   },
+   "TORNTPHARM": {
+    "shares": 0.5723920704088002,
+    "avg_price": 5115.042263980791,
+    "bought": "2026-12-28",
+    "rank": 45,
+    "last_price": 5130.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 5185.0,
+    "anchor_date": "2026-12-31"
+   },
+   "IGIL": {
+    "shares": 6.537546924268027,
+    "avg_price": 464.5270248733776,
+    "bought": "2026-12-28",
+    "rank": 48,
+    "last_price": 471.7,
+    "last_date": "2027-01-01",
+    "anchor_price": 457.8500061035156,
+    "anchor_date": "2026-12-31"
+   },
+   "HFCL": {
+    "shares": 18.00668249571047,
+    "avg_price": 174.1985005202845,
+    "bought": "2026-12-28",
+    "rank": 60,
+    "last_price": 163.7,
+    "last_date": "2027-01-01",
+    "anchor_price": 164.08999633789062,
+    "anchor_date": "2026-12-31"
+   },
+   "ICICIBANK": {
+    "shares": 1.8145110251673806,
+    "avg_price": 1633.400427822793,
+    "bought": "2026-12-28",
+    "rank": 54,
+    "last_price": 1627.4,
+    "last_date": "2027-01-01",
+    "anchor_price": 1623.800048828125,
+    "anchor_date": "2026-12-31"
+   },
+   "ACMESOLAR": {
+    "shares": 7.250018250208036,
+    "avg_price": 404.0546575203334,
+    "bought": "2026-12-28",
+    "rank": 55,
+    "last_price": 404.85,
+    "last_date": "2027-01-01",
+    "anchor_price": 409.3500061035156,
+    "anchor_date": "2026-12-31"
+   },
+   "MARICO": {
+    "shares": 3.148599249690156,
+    "avg_price": 951.6848434207664,
+    "bought": "2026-12-28",
+    "rank": 61,
+    "last_price": 949.5,
+    "last_date": "2027-01-01",
+    "anchor_price": 937.0499877929688,
+    "anchor_date": "2026-12-31"
+   },
+   "GROWW": {
+    "shares": 11.98860189728631,
+    "avg_price": 235.8000030517578,
+    "bought": "2026-12-28",
+    "rank": 57,
+    "last_price": 248.95,
+    "last_date": "2027-01-01",
+    "anchor_price": 249.0,
+    "anchor_date": "2026-12-31"
+   },
+   "JYOTICNC": {
+    "shares": 2.3961625330318856,
+    "avg_price": 1165.699951171875,
+    "bought": "2026-12-28",
+    "rank": 42,
+    "last_price": 1208.7,
+    "last_date": "2027-01-01",
+    "anchor_price": 1229.800048828125,
+    "anchor_date": "2026-12-31"
+   },
+   "PAYTM": {
+    "shares": 1.7433200939034275,
+    "avg_price": 1605.5,
+    "bought": "2026-12-28",
+    "rank": 44,
+    "last_price": 1708.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 1695.800048828125,
+    "anchor_date": "2026-12-31"
+   },
+   "ACE": {
+    "shares": 2.200145359375213,
+    "avg_price": 1330.0057911312906,
+    "bought": "2026-12-28",
+    "rank": 38,
+    "last_price": 1335.1,
+    "last_date": "2027-01-01",
+    "anchor_price": 1359.0,
+    "anchor_date": "2026-12-31"
+   },
+   "ABDL": {
+    "shares": 3.525806557029351,
+    "avg_price": 852.5536726289358,
     "bought": "2026-12-28",
     "rank": 68,
-    "last_price": 770.4,
-    "last_date": "2026-12-31",
-    "anchor_price": 765.7000122070312,
-    "anchor_date": "2026-12-30"
+    "last_price": 839.7,
+    "last_date": "2027-01-01",
+    "anchor_price": 850.25,
+    "anchor_date": "2026-12-31"
    },
-   "BBOX": {
-    "shares": 2.8673066522206185,
-    "avg_price": 1020.0000000000001,
+   "BEML": {
+    "shares": 1.244314844132327,
+    "avg_price": 2398.4349313327793,
     "bought": "2026-12-28",
-    "rank": 69,
-    "last_price": 1023.4,
-    "last_date": "2026-12-31",
-    "anchor_price": 961.25,
-    "anchor_date": "2026-12-30"
+    "rank": 58,
+    "last_price": 2528.5,
+    "last_date": "2027-01-01",
+    "anchor_price": 2382.0,
+    "anchor_date": "2026-12-31"
    },
-   "DLF": {
-    "shares": 3.754368145397986,
-    "avg_price": 779.0,
+   "COFORGE": {
+    "shares": 1.2997334479833307,
+    "avg_price": 2180.0,
     "bought": "2026-12-28",
-    "rank": 70,
-    "last_price": 788.1500244140625,
-    "last_date": "2026-12-31",
-    "anchor_price": 773.2999877929688,
-    "anchor_date": "2026-12-30"
+    "rank": 35,
+    "last_price": 2271.2,
+    "last_date": "2027-01-01",
+    "anchor_price": 2290.0,
+    "anchor_date": "2026-12-31"
    },
-   "GRANULES": {
-    "shares": 3.460308498609722,
-    "avg_price": 845.2000122070312,
+   "APOLLOHOSP": {
+    "shares": 0.3079744182590982,
+    "avg_price": 9485.0,
+    "bought": "2026-12-28",
+    "rank": 46,
+    "last_price": 9628.5,
+    "last_date": "2027-01-01",
+    "anchor_price": 9618.0,
+    "anchor_date": "2026-12-31"
+   },
+   "PHOENIXLTD": {
+    "shares": 1.225501527278156,
+    "avg_price": 2300.0,
+    "bought": "2026-12-28",
+    "rank": 47,
+    "last_price": 2392.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 2414.5,
+    "anchor_date": "2026-12-31"
+   },
+   "LALPATHLAB": {
+    "shares": 1.4976623994528735,
+    "avg_price": 1941.199951171875,
+    "bought": "2026-12-28",
+    "rank": 40,
+    "last_price": 1962.5,
+    "last_date": "2027-01-01",
+    "anchor_price": 1980.199951171875,
+    "anchor_date": "2026-12-31"
+   },
+   "MEESHO": {
+    "shares": 10.57489221119054,
+    "avg_price": 264.75,
+    "bought": "2026-12-28",
+    "rank": 49,
+    "last_price": 289.15,
+    "last_date": "2027-01-01",
+    "anchor_price": 277.95001220703125,
+    "anchor_date": "2026-12-31"
+   },
+   "MEDANTA": {
+    "shares": 1.8463047102141181,
+    "avg_price": 1568.800048828125,
+    "bought": "2026-12-28",
+    "rank": 50,
+    "last_price": 1584.5,
+    "last_date": "2027-01-01",
+    "anchor_price": 1600.4000244140625,
+    "anchor_date": "2026-12-31"
+   },
+   "DATAPATTNS": {
+    "shares": 0.581358606290081,
+    "avg_price": 5287.6592641701,
+    "bought": "2026-12-28",
+    "rank": 53,
+    "last_price": 5065.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 5075.0,
+    "anchor_date": "2026-12-31"
+   },
+   "ASTERDM": {
+    "shares": 3.4427011982755666,
+    "avg_price": 874.5234265596829,
     "bought": "2026-12-28",
     "rank": 71,
-    "last_price": 811.9000244140625,
-    "last_date": "2026-12-31",
-    "anchor_price": 802.4500122070312,
-    "anchor_date": "2026-12-30"
+    "last_price": 843.35,
+    "last_date": "2027-01-01",
+    "anchor_price": 857.7000122070312,
+    "anchor_date": "2026-12-31"
    },
-   "BALRAMCHIN": {
-    "shares": 4.527326292979924,
-    "avg_price": 646.0,
+   "INDHOTEL": {
+    "shares": 3.1932408971504525,
+    "avg_price": 875.8499755859375,
     "bought": "2026-12-28",
-    "rank": 72,
-    "last_price": 688.4000244140625,
-    "last_date": "2026-12-31",
-    "anchor_price": 649.9500122070312,
-    "anchor_date": "2026-12-30"
+    "rank": 36,
+    "last_price": 911.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 925.2999877929688,
+    "anchor_date": "2026-12-31"
    },
-   "WOCKPHARMA": {
-    "shares": 1.2800475852427817,
-    "avg_price": 2284.800048828125,
+   "PETRONET": {
+    "shares": 8.83351774527593,
+    "avg_price": 339.0756203757441,
     "bought": "2026-12-28",
-    "rank": 73,
-    "last_price": 2244.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 2313.10009765625,
-    "anchor_date": "2026-12-30"
+    "rank": 67,
+    "last_price": 327.7,
+    "last_date": "2027-01-01",
+    "anchor_price": 336.95001220703125,
+    "anchor_date": "2026-12-31"
    },
-   "TVSMOTOR": {
-    "shares": 0.6897766002983564,
-    "avg_price": 4240.0,
+   "STARHEALTH": {
+    "shares": 4.635341597678178,
+    "avg_price": 638.9684919763965,
     "bought": "2026-12-28",
-    "rank": 74,
-    "last_price": 4328.1,
-    "last_date": "2026-12-31",
-    "anchor_price": 4349.0,
-    "anchor_date": "2026-12-30"
+    "rank": 63,
+    "last_price": 650.45,
+    "last_date": "2027-01-01",
+    "anchor_price": 639.8499755859375,
+    "anchor_date": "2026-12-31"
    },
-   "SOLARINDS": {
-    "shares": 0.15075529820953767,
-    "avg_price": 19400.0,
-    "bought": "2026-12-28",
-    "rank": 75,
-    "last_price": 20250.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 20400.0,
-    "anchor_date": "2026-12-30"
-   },
-   "RBLBANK": {
-    "shares": 7.07634374944636,
-    "avg_price": 413.29998779296875,
+   "BHEL": {
+    "shares": 6.711544419750138,
+    "avg_price": 449.67100173289134,
     "bought": "2026-12-28",
     "rank": 76,
-    "last_price": 408.3999938964844,
-    "last_date": "2026-12-31",
-    "anchor_price": 408.0,
-    "anchor_date": "2026-12-30"
+    "last_price": 430.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 443.25,
+    "anchor_date": "2026-12-31"
    },
-   "MANKIND": {
-    "shares": 1.0408017029412922,
-    "avg_price": 2810.0,
+   "TECHM": {
+    "shares": 3.218320072999357,
+    "avg_price": 894.2999877929688,
     "bought": "2026-12-28",
-    "rank": 77,
-    "last_price": 2846.5,
-    "last_date": "2026-12-31",
-    "anchor_price": 2775.0,
-    "anchor_date": "2026-12-30"
+    "rank": 52,
+    "last_price": 914.5,
+    "last_date": "2027-01-01",
+    "anchor_price": 918.0,
+    "anchor_date": "2026-12-31"
    },
-   "ABB": {
-    "shares": 0.38609277693267735,
-    "avg_price": 7575.0,
+   "SUNPHARMA": {
+    "shares": 1.380624673337464,
+    "avg_price": 2137.9908113723905,
     "bought": "2026-12-28",
-    "rank": 78,
-    "last_price": 7599.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 7421.0,
-    "anchor_date": "2026-12-30"
+    "rank": 62,
+    "last_price": 2139.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 2136.0,
+    "anchor_date": "2026-12-31"
    },
-   "MOTHERSON": {
-    "shares": 17.83433555276602,
-    "avg_price": 163.99000549316406,
-    "bought": "2026-12-28",
-    "rank": 79,
-    "last_price": 164.46,
-    "last_date": "2026-12-31",
-    "anchor_price": 165.24000549316406,
-    "anchor_date": "2026-12-30"
-   },
-   "ANGELONE": {
-    "shares": 7.7845426942743545,
-    "avg_price": 375.70001220703125,
-    "bought": "2026-12-28",
-    "rank": 80,
-    "last_price": 388.79998779296875,
-    "last_date": "2026-12-31",
-    "anchor_price": 374.25,
-    "anchor_date": "2026-12-30"
-   },
-   "POONAWALLA": {
-    "shares": 5.495401574938918,
-    "avg_price": 532.2000122070312,
-    "bought": "2026-12-28",
-    "rank": 81,
-    "last_price": 523.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 525.5499877929688,
-    "anchor_date": "2026-12-30"
-   },
-   "UNIONBANK": {
-    "shares": 14.998219411615544,
-    "avg_price": 195.0,
-    "bought": "2026-12-28",
-    "rank": 82,
-    "last_price": 197.15,
-    "last_date": "2026-12-31",
-    "anchor_price": 198.4600067138672,
-    "anchor_date": "2026-12-30"
-   },
-   "LTTS": {
-    "shares": 0.6468896335166697,
-    "avg_price": 4521.10009765625,
-    "bought": "2026-12-28",
-    "rank": 83,
-    "last_price": 4390.5,
-    "last_date": "2026-12-31",
-    "anchor_price": 4450.10009765625,
-    "anchor_date": "2026-12-30"
-   },
-   "RADICO": {
-    "shares": 0.6905909764498303,
-    "avg_price": 4235.0,
+   "BSE": {
+    "shares": 0.7166370966534275,
+    "avg_price": 4235.3897990111,
     "bought": "2026-12-28",
     "rank": 84,
-    "last_price": 4350.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 4350.0,
-    "anchor_date": "2026-12-30"
+    "last_price": 4170.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 4149.89990234375,
+    "anchor_date": "2026-12-31"
    },
-   "TITAN": {
-    "shares": 0.6099380156965654,
-    "avg_price": 4795.0,
+   "GRAPHITE": {
+    "shares": 3.836664404320105,
+    "avg_price": 783.1552134309629,
     "bought": "2026-12-28",
-    "rank": 85,
-    "last_price": 4721.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 4795.2001953125,
-    "anchor_date": "2026-12-30"
+    "rank": 74,
+    "last_price": 768.85,
+    "last_date": "2027-01-01",
+    "anchor_price": 770.4000244140625,
+    "anchor_date": "2026-12-31"
    },
-   "MAHABANK": {
-    "shares": 33.253585977793314,
-    "avg_price": 87.94999694824219,
+   "BBOX": {
+    "shares": 2.8812450458224226,
+    "avg_price": 1020.0193505146285,
     "bought": "2026-12-28",
-    "rank": 86,
-    "last_price": 86.5,
-    "last_date": "2026-12-31",
-    "anchor_price": 87.5,
-    "anchor_date": "2026-12-30"
+    "rank": 56,
+    "last_price": 1051.1,
+    "last_date": "2027-01-01",
+    "anchor_price": 1023.4000244140625,
+    "anchor_date": "2026-12-31"
    },
-   "GESHIP": {
-    "shares": 1.8868727646871168,
-    "avg_price": 1550.0,
+   "DLF": {
+    "shares": 3.761339784449466,
+    "avg_price": 779.0100088939142,
     "bought": "2026-12-28",
-    "rank": 87,
-    "last_price": 1510.6,
-    "last_date": "2026-12-31",
-    "anchor_price": 1516.800048828125,
-    "anchor_date": "2026-12-30"
+    "rank": 65,
+    "last_price": 780.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 788.1500244140625,
+    "anchor_date": "2026-12-31"
    },
-   "IPCALAB": {
-    "shares": 1.6284258269849838,
-    "avg_price": 1796.0,
-    "bought": "2026-12-28",
-    "rank": 88,
-    "last_price": 1812.4,
-    "last_date": "2026-12-31",
-    "anchor_price": 1819.0999755859375,
-    "anchor_date": "2026-12-30"
-   },
-   "FEDERALBNK": {
-    "shares": 8.596862669967255,
-    "avg_price": 340.20001220703125,
-    "bought": "2026-12-28",
-    "rank": 89,
-    "last_price": 343.25,
-    "last_date": "2026-12-31",
-    "anchor_price": 345.0,
-    "anchor_date": "2026-12-30"
-   },
-   "LODHA": {
-    "shares": 2.463902936196319,
-    "avg_price": 1187.0,
-    "bought": "2026-12-28",
-    "rank": 90,
-    "last_price": 1280.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 1220.0999755859375,
-    "anchor_date": "2026-12-30"
-   },
-   "EICHERMOT": {
-    "shares": 0.34962974121518603,
-    "avg_price": 8365.0,
-    "bought": "2026-12-28",
-    "rank": 91,
-    "last_price": 8485.5,
-    "last_date": "2026-12-31",
-    "anchor_price": 8362.5,
-    "anchor_date": "2026-12-30"
-   },
-   "INDUSINDBK": {
-    "shares": 2.9057653107451875,
-    "avg_price": 1006.5,
-    "bought": "2026-12-28",
-    "rank": 92,
-    "last_price": 1008.2999877929688,
-    "last_date": "2026-12-31",
-    "anchor_price": 1020.0,
-    "anchor_date": "2026-12-30"
-   },
-   "COHANCE": {
-    "shares": 4.862265644663394,
-    "avg_price": 601.5,
-    "bought": "2026-12-28",
-    "rank": 93,
-    "last_price": 597.75,
-    "last_date": "2026-12-31",
-    "anchor_price": 576.5999755859375,
-    "anchor_date": "2026-12-30"
-   },
-   "JSWSTEEL": {
-    "shares": 2.2407699162409016,
-    "avg_price": 1305.199951171875,
-    "bought": "2026-12-28",
-    "rank": 94,
-    "last_price": 1307.0999755859375,
-    "last_date": "2026-12-31",
-    "anchor_price": 1286.800048828125,
-    "anchor_date": "2026-12-30"
-   },
-   "TDPOWERSYS": {
-    "shares": 4.702014124220307,
-    "avg_price": 622.0,
+   "GRANULES": {
+    "shares": 3.633491289313006,
+    "avg_price": 843.6176028085808,
     "bought": "2026-12-28",
     "rank": 95,
-    "last_price": 575.15,
-    "last_date": "2026-12-31",
-    "anchor_price": 579.6500244140625,
-    "anchor_date": "2026-12-30"
+    "last_price": 818.15,
+    "last_date": "2027-01-01",
+    "anchor_price": 811.9000244140625,
+    "anchor_date": "2026-12-31"
    },
-   "BANKINDIA": {
-    "shares": 18.39635717614007,
-    "avg_price": 158.97999572753906,
+   "BALRAMCHIN": {
+    "shares": 4.357399094553479,
+    "avg_price": 646.0,
     "bought": "2026-12-28",
-    "rank": 96,
-    "last_price": 160.1999969482422,
-    "last_date": "2026-12-31",
-    "anchor_price": 157.47000122070312,
-    "anchor_date": "2026-12-30"
+    "rank": 51,
+    "last_price": 681.9,
+    "last_date": "2027-01-01",
+    "anchor_price": 688.4000244140625,
+    "anchor_date": "2026-12-31"
    },
-   "PERSISTENT": {
-    "shares": 0.4850170456492589,
-    "avg_price": 6030.0,
+   "WOCKPHARMA": {
+    "shares": 1.3186122578423065,
+    "avg_price": 2283.4166922832806,
     "bought": "2026-12-28",
-    "rank": 97,
-    "last_price": 6136.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 6139.0,
-    "anchor_date": "2026-12-30"
+    "rank": 79,
+    "last_price": 2222.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 2244.0,
+    "anchor_date": "2026-12-31"
    },
-   "UNOMINDA": {
-    "shares": 2.190751150011259,
-    "avg_price": 1335.0,
+   "TVSMOTOR": {
+    "shares": 0.6816836318297083,
+    "avg_price": 4240.0,
     "bought": "2026-12-28",
-    "rank": 98,
-    "last_price": 1420.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 1396.0999755859375,
-    "anchor_date": "2026-12-30"
+    "rank": 69,
+    "last_price": 4399.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 4328.10009765625,
+    "anchor_date": "2026-12-31"
    },
-   "HCLTECH": {
-    "shares": 2.0989326352960807,
-    "avg_price": 1393.4000244140625,
+   "RBLBANK": {
+    "shares": 7.266982578626011,
+    "avg_price": 413.1084831194925,
     "bought": "2026-12-28",
-    "rank": 99,
-    "last_price": 1434.5,
-    "last_date": "2026-12-31",
-    "anchor_price": 1397.0,
-    "anchor_date": "2026-12-30"
+    "rank": 83,
+    "last_price": 410.4,
+    "last_date": "2027-01-01",
+    "anchor_price": 408.3999938964844,
+    "anchor_date": "2026-12-31"
    },
-   "APARINDS": {
-    "shares": 0.19508089549526622,
-    "avg_price": 14992.0,
+   "MANKIND": {
+    "shares": 1.037483271299726,
+    "avg_price": 2810.0,
     "bought": "2026-12-28",
-    "rank": 100,
-    "last_price": 14449.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 13947.0,
-    "anchor_date": "2026-12-30"
+    "rank": 82,
+    "last_price": 2835.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 2846.5,
+    "anchor_date": "2026-12-31"
    },
-   "KPRMILL": {
-    "shares": 2.377186596107833,
-    "avg_price": 1230.300048828125,
+   "ABB": {
+    "shares": 0.39010907403439915,
+    "avg_price": 7574.876456180006,
+    "bought": "2026-12-28",
+    "rank": 70,
+    "last_price": 7505.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 7599.0,
+    "anchor_date": "2026-12-31"
+   },
+   "MOTHERSON": {
+    "shares": 17.908315186173965,
+    "avg_price": 163.99314504674146,
+    "bought": "2026-12-28",
+    "rank": 91,
+    "last_price": 163.3,
+    "last_date": "2027-01-01",
+    "anchor_price": 164.4600067138672,
+    "anchor_date": "2026-12-31"
+   },
+   "ANGELONE": {
+    "shares": 7.661373479413556,
+    "avg_price": 375.70001220703125,
+    "bought": "2026-12-28",
+    "rank": 66,
+    "last_price": 394.6,
+    "last_date": "2027-01-01",
+    "anchor_price": 388.79998779296875,
+    "anchor_date": "2026-12-31"
+   },
+   "POONAWALLA": {
+    "shares": 5.66294611693313,
+    "avg_price": 531.8686474232582,
     "bought": "2026-12-28",
     "rank": 101,
-    "last_price": 1243.4,
-    "last_date": "2026-12-31",
-    "anchor_price": 1225.800048828125,
-    "anchor_date": "2026-12-30"
+    "last_price": 528.05,
+    "last_date": "2027-01-01",
+    "anchor_price": 523.0,
+    "anchor_date": "2026-12-31"
    },
-   "SBIN": {
-    "shares": 2.683167692903698,
-    "avg_price": 1090.0,
+   "UNIONBANK": {
+    "shares": 14.999465820651556,
+    "avg_price": 195.00014126472146,
     "bought": "2026-12-28",
-    "rank": 102,
-    "last_price": 1083.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 1071.699951171875,
-    "anchor_date": "2026-12-30"
+    "rank": 78,
+    "last_price": 195.2,
+    "last_date": "2027-01-01",
+    "anchor_price": 197.14999389648438,
+    "anchor_date": "2026-12-31"
    },
-   "CHENNPETRO": {
-    "shares": 2.52255711892286,
-    "avg_price": 1159.4000244140625,
+   "LTTS": {
+    "shares": 0.6719952003011412,
+    "avg_price": 4516.220911804478,
     "bought": "2026-12-28",
-    "rank": 103,
-    "last_price": 1141.0999755859375,
-    "last_date": "2026-12-31",
-    "anchor_price": 1157.0,
-    "anchor_date": "2026-12-30"
+    "rank": 85,
+    "last_price": 4415.8,
+    "last_date": "2027-01-01",
+    "anchor_price": 4390.5,
+    "anchor_date": "2026-12-31"
    },
-   "PNBHOUSING": {
-    "shares": 2.690325499905074,
-    "avg_price": 1087.0999755859375,
+   "RADICO": {
+    "shares": 0.6809598926586564,
+    "avg_price": 4235.0,
+    "bought": "2026-12-28",
+    "rank": 87,
+    "last_price": 4310.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 4350.0,
+    "anchor_date": "2026-12-31"
+   },
+   "TITAN": {
+    "shares": 0.6237621409983427,
+    "avg_price": 4793.559437828052,
+    "bought": "2026-12-28",
+    "rank": 94,
+    "last_price": 4750.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 4721.0,
+    "anchor_date": "2026-12-31"
+   },
+   "MAHABANK": {
+    "shares": 34.66566710048362,
+    "avg_price": 87.8343117064874,
+    "bought": "2026-12-28",
+    "rank": 100,
+    "last_price": 85.4,
+    "last_date": "2027-01-01",
+    "anchor_price": 86.5,
+    "anchor_date": "2026-12-31"
+   },
+   "GESHIP": {
+    "shares": 1.953127847823488,
+    "avg_price": 1548.6634514077089,
+    "bought": "2026-12-28",
+    "rank": 98,
+    "last_price": 1489.4,
+    "last_date": "2027-01-01",
+    "anchor_price": 1510.5999755859375,
+    "anchor_date": "2026-12-31"
+   },
+   "IPCALAB": {
+    "shares": 1.6281634164351642,
+    "avg_price": 1796.0,
+    "bought": "2026-12-28",
+    "rank": 93,
+    "last_price": 1802.2,
+    "last_date": "2027-01-01",
+    "anchor_price": 1812.4000244140625,
+    "anchor_date": "2026-12-31"
+   },
+   "FEDERALBNK": {
+    "shares": 8.682739631907477,
+    "avg_price": 340.1960558712968,
+    "bought": "2026-12-28",
+    "rank": 96,
+    "last_price": 341.2,
+    "last_date": "2027-01-01",
+    "anchor_price": 343.25,
+    "anchor_date": "2026-12-31"
+   },
+   "LODHA": {
+    "shares": 2.3599383514015044,
+    "avg_price": 1187.0,
+    "bought": "2026-12-28",
+    "rank": 77,
+    "last_price": 1245.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 1280.0,
+    "anchor_date": "2026-12-31"
+   },
+   "EICHERMOT": {
+    "shares": 0.3488495331861851,
+    "avg_price": 8365.0,
+    "bought": "2026-12-28",
+    "rank": 72,
+    "last_price": 8846.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 8485.5,
+    "anchor_date": "2026-12-31"
+   },
+   "INDUSINDBK": {
+    "shares": 2.9533482751973583,
+    "avg_price": 1006.3791635120082,
     "bought": "2026-12-28",
     "rank": 104,
-    "last_price": 1109.9,
-    "last_date": "2026-12-31",
-    "anchor_price": 1078.699951171875,
-    "anchor_date": "2026-12-30"
+    "last_price": 1004.5,
+    "last_date": "2027-01-01",
+    "anchor_price": 1008.2999877929688,
+    "anchor_date": "2026-12-31"
    },
-   "PFOCUS": {
-    "shares": 11.507585502662833,
-    "avg_price": 254.14999389648438,
+   "COHANCE": {
+    "shares": 4.935834256666099,
+    "avg_price": 601.4441062481711,
     "bought": "2026-12-28",
-    "rank": 105,
-    "last_price": 241.22,
-    "last_date": "2026-12-31",
-    "anchor_price": 237.99000549316406,
-    "anchor_date": "2026-12-30"
+    "rank": 99,
+    "last_price": 593.5,
+    "last_date": "2027-01-01",
+    "anchor_price": 597.75,
+    "anchor_date": "2026-12-31"
    },
-   "GAIL": {
-    "shares": 16.300595335594206,
-    "avg_price": 179.4199981689453,
+   "JSWSTEEL": {
+    "shares": 2.268661996864407,
+    "avg_price": 1305.1421675896604,
     "bought": "2026-12-28",
-    "rank": 106,
-    "last_price": 182.25999450683594,
-    "last_date": "2026-12-31",
-    "anchor_price": 178.8800048828125,
-    "anchor_date": "2026-12-30"
+    "rank": 97,
+    "last_price": 1296.7,
+    "last_date": "2027-01-01",
+    "anchor_price": 1307.0999755859375,
+    "anchor_date": "2026-12-31"
    },
-   "360ONE": {
-    "shares": 2.360685065486414,
-    "avg_price": 1238.9000244140625,
-    "bought": "2026-12-28",
-    "rank": 107,
-    "last_price": 1285.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 1264.0,
-    "anchor_date": "2026-12-30"
-   },
-   "ZENTEC": {
-    "shares": 1.5429452837061626,
-    "avg_price": 1895.5,
-    "bought": "2026-12-28",
-    "rank": 108,
-    "last_price": 1827.8,
-    "last_date": "2026-12-31",
-    "anchor_price": 1773.0999755859375,
-    "anchor_date": "2026-12-30"
-   },
-   "KARURVYSYA": {
-    "shares": 9.546769143124454,
-    "avg_price": 306.3500061035156,
-    "bought": "2026-12-28",
-    "rank": 109,
-    "last_price": 304.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 295.0,
-    "anchor_date": "2026-12-30"
-   },
-   "REDINGTON": {
-    "shares": 9.434363823435584,
-    "avg_price": 310.0,
-    "bought": "2026-12-28",
-    "rank": 110,
-    "last_price": 316.1499938964844,
-    "last_date": "2026-12-31",
-    "anchor_price": 307.8500061035156,
-    "anchor_date": "2026-12-30"
-   },
-   "BAJFINANCE": {
-    "shares": 2.7183313680634997,
-    "avg_price": 1075.9000244140625,
-    "bought": "2026-12-28",
-    "rank": 111,
-    "last_price": 1104.0999755859375,
-    "last_date": "2026-12-31",
-    "anchor_price": 1115.4000244140625,
-    "anchor_date": "2026-12-30"
-   },
-   "BAJAJ-AUTO": {
-    "shares": 0.2811895765085118,
-    "avg_price": 10401.0,
-    "bought": "2026-12-28",
-    "rank": 112,
-    "last_price": 10840.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 10400.0,
-    "anchor_date": "2026-12-30"
-   },
-   "EXIDEIND": {
-    "shares": 7.081483741561819,
-    "avg_price": 413.0,
-    "bought": "2026-12-28",
-    "rank": 113,
-    "last_price": 408.54998779296875,
-    "last_date": "2026-12-31",
-    "anchor_price": 395.8999938964844,
-    "anchor_date": "2026-12-30"
-   },
-   "LICHSGFIN": {
-    "shares": 5.110795605530853,
-    "avg_price": 572.25,
-    "bought": "2026-12-28",
-    "rank": 114,
-    "last_price": 558.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 545.0499877929688,
-    "anchor_date": "2026-12-30"
-   },
-   "POWERINDIA": {
-    "shares": 0.09549886645763367,
-    "avg_price": 30625.0,
-    "bought": "2026-12-28",
-    "rank": 115,
-    "last_price": 30400.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 28910.0,
-    "anchor_date": "2026-12-30"
-   },
-   "CIPLA": {
-    "shares": 1.8991251852370332,
-    "avg_price": 1540.0,
-    "bought": "2026-12-28",
-    "rank": 116,
-    "last_price": 1508.3,
-    "last_date": "2026-12-31",
-    "anchor_price": 1513.5,
-    "anchor_date": "2026-12-30"
-   },
-   "ABCAPITAL": {
-    "shares": 7.2933984669950895,
-    "avg_price": 401.0,
-    "bought": "2026-12-28",
-    "rank": 117,
-    "last_price": 408.20001220703125,
-    "last_date": "2026-12-31",
-    "anchor_price": 395.1000061035156,
-    "anchor_date": "2026-12-30"
-   },
-   "M&M": {
-    "shares": 0.8464986353878527,
-    "avg_price": 3455.0,
-    "bought": "2026-12-28",
-    "rank": 118,
-    "last_price": 3480.3,
-    "last_date": "2026-12-31",
-    "anchor_price": 3402.89990234375,
-    "anchor_date": "2026-12-30"
-   },
-   "ADANIPORTS": {
-    "shares": 1.6231838750183183,
-    "avg_price": 1801.800048828125,
+   "TDPOWERSYS": {
+    "shares": 5.129783407671322,
+    "avg_price": 618.0932091402319,
     "bought": "2026-12-28",
     "rank": 119,
-    "last_price": 1858.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 1836.0,
-    "anchor_date": "2026-12-30"
+    "last_price": 584.6,
+    "last_date": "2027-01-01",
+    "anchor_price": 575.1500244140625,
+    "anchor_date": "2026-12-31"
    },
-   "AXISBANK": {
-    "shares": 2.10907398013064,
-    "avg_price": 1386.699951171875,
+   "BANKINDIA": {
+    "shares": 18.555942936617363,
+    "avg_price": 158.9801677692965,
     "bought": "2026-12-28",
-    "rank": 120,
-    "last_price": 1401.699951171875,
-    "last_date": "2026-12-31",
-    "anchor_price": 1395.5,
-    "anchor_date": "2026-12-30"
+    "rank": 102,
+    "last_price": 160.55,
+    "last_date": "2027-01-01",
+    "anchor_price": 160.1999969482422,
+    "anchor_date": "2026-12-31"
    },
-   "ENDURANCE": {
-    "shares": 1.0240380900787924,
-    "avg_price": 2856.0,
+   "PERSISTENT": {
+    "shares": 0.4797390125076684,
+    "avg_price": 6030.0,
     "bought": "2026-12-28",
-    "rank": 121,
-    "last_price": 3148.60009765625,
-    "last_date": "2026-12-31",
-    "anchor_price": 3089.5,
-    "anchor_date": "2026-12-30"
+    "rank": 75,
+    "last_price": 6240.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 6136.0,
+    "anchor_date": "2026-12-31"
    },
-   "SIEMENS": {
-    "shares": 0.7877852620242508,
-    "avg_price": 3712.5,
+   "UNOMINDA": {
+    "shares": 2.096791220895573,
+    "avg_price": 1335.0,
     "bought": "2026-12-28",
-    "rank": 122,
-    "last_price": 3781.3,
-    "last_date": "2026-12-31",
-    "anchor_price": 3745.39990234375,
-    "anchor_date": "2026-12-30"
+    "rank": 81,
+    "last_price": 1413.4,
+    "last_date": "2027-01-01",
+    "anchor_price": 1420.0,
+    "anchor_date": "2026-12-31"
    },
-   "JSWINFRA": {
-    "shares": 9.068690807023351,
-    "avg_price": 322.5,
+   "HCLTECH": {
+    "shares": 2.063213235609903,
+    "avg_price": 1393.4000244140623,
     "bought": "2026-12-28",
-    "rank": 123,
-    "last_price": 329.4,
-    "last_date": "2026-12-31",
-    "anchor_price": 333.1499938964844,
-    "anchor_date": "2026-12-30"
+    "rank": 92,
+    "last_price": 1418.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 1434.5,
+    "anchor_date": "2026-12-31"
    },
-   "ITCHOTELS": {
-    "shares": 14.92169788400526,
-    "avg_price": 196.0,
+   "APARINDS": {
+    "shares": 0.20419371077044507,
+    "avg_price": 14967.766840830935,
     "bought": "2026-12-28",
-    "rank": 124,
-    "last_price": 201.0500030517578,
-    "last_date": "2026-12-31",
-    "anchor_price": 199.8300018310547,
-    "anchor_date": "2026-12-30"
+    "rank": 103,
+    "last_price": 14470.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 14449.0,
+    "anchor_date": "2026-12-31"
    },
-   "INDIANB": {
-    "shares": 3.3655383029517045,
-    "avg_price": 869.0,
+   "KPRMILL": {
+    "shares": 2.372844560818852,
+    "avg_price": 1230.300048828125,
     "bought": "2026-12-28",
-    "rank": 125,
-    "last_price": 845.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 834.9000244140625,
-    "anchor_date": "2026-12-30"
+    "rank": 109,
+    "last_price": 1245.9,
+    "last_date": "2027-01-01",
+    "anchor_price": 1243.4000244140625,
+    "anchor_date": "2026-12-31"
    },
-   "ULTRACEMCO": {
-    "shares": 0.24791496018182851,
-    "avg_price": 11797.0,
+   "SBIN": {
+    "shares": 2.74123843437904,
+    "avg_price": 1089.7097774683755,
     "bought": "2026-12-28",
-    "rank": 126,
-    "last_price": 11590.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 11995.0,
-    "anchor_date": "2026-12-30"
+    "rank": 114,
+    "last_price": 1070.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 1083.0,
+    "anchor_date": "2026-12-31"
    },
-   "NAUKRI": {
-    "shares": 2.4907621417852805,
-    "avg_price": 1174.199951171875,
+   "CHENNPETRO": {
+    "shares": 2.5767641283162974,
+    "avg_price": 1159.0970932105035,
     "bought": "2026-12-28",
-    "rank": 127,
-    "last_price": 1150.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 1136.5999755859375,
-    "anchor_date": "2026-12-30"
+    "rank": 113,
+    "last_price": 1145.7,
+    "last_date": "2027-01-01",
+    "anchor_price": 1141.0999755859375,
+    "anchor_date": "2026-12-31"
    },
-   "BANKBARODA": {
-    "shares": 10.01936569516405,
-    "avg_price": 291.8999938964844,
+   "PNBHOUSING": {
+    "shares": 2.6812022236660855,
+    "avg_price": 1087.0999755859375,
     "bought": "2026-12-28",
-    "rank": 128,
-    "last_price": 289.54998779296875,
-    "last_date": "2026-12-31",
-    "anchor_price": 293.8500061035156,
-    "anchor_date": "2026-12-30"
+    "rank": 106,
+    "last_price": 1113.7,
+    "last_date": "2027-01-01",
+    "anchor_price": 1109.9000244140625,
+    "anchor_date": "2026-12-31"
    },
-   "ZENSARTECH": {
-    "shares": 5.370277114166933,
-    "avg_price": 544.5999755859375,
-    "bought": "2026-12-28",
-    "rank": 129,
-    "last_price": 557.4500122070312,
-    "last_date": "2026-12-31",
-    "anchor_price": 553.3499755859375,
-    "anchor_date": "2026-12-30"
-   },
-   "INDIGO": {
-    "shares": 0.5518212802386852,
-    "avg_price": 5300.0,
-    "bought": "2026-12-28",
-    "rank": 130,
-    "last_price": 5385.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 5363.0,
-    "anchor_date": "2026-12-30"
-   },
-   "TCS": {
-    "shares": 1.1831119681492843,
-    "avg_price": 2472.0,
-    "bought": "2026-12-28",
-    "rank": 131,
-    "last_price": 2518.89990234375,
-    "last_date": "2026-12-31",
-    "anchor_price": 2432.39990234375,
-    "anchor_date": "2026-12-30"
-   },
-   "OBEROIRLTY": {
-    "shares": 1.6664688235128382,
-    "avg_price": 1755.0,
-    "bought": "2026-12-28",
-    "rank": 132,
-    "last_price": 1727.8,
-    "last_date": "2026-12-31",
-    "anchor_price": 1692.5999755859375,
-    "anchor_date": "2026-12-30"
-   },
-   "PRESTIGE": {
-    "shares": 1.7666280792902633,
-    "avg_price": 1655.5,
-    "bought": "2026-12-28",
-    "rank": 133,
-    "last_price": 1670.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 1634.5999755859375,
-    "anchor_date": "2026-12-30"
-   },
-   "GRASIM": {
-    "shares": 0.947440110722239,
-    "avg_price": 3086.89990234375,
-    "bought": "2026-12-28",
-    "rank": 134,
-    "last_price": 3120.2,
-    "last_date": "2026-12-31",
-    "anchor_price": 3176.0,
-    "anchor_date": "2026-12-30"
-   },
-   "LGEINDIA": {
-    "shares": 1.7633261957765507,
-    "avg_price": 1658.5999755859375,
-    "bought": "2026-12-28",
-    "rank": 135,
-    "last_price": 1668.4000244140625,
-    "last_date": "2026-12-31",
-    "anchor_price": 1650.800048828125,
-    "anchor_date": "2026-12-30"
-   },
-   "PIDILITIND": {
-    "shares": 1.8516320261253758,
-    "avg_price": 1579.5,
-    "bought": "2026-12-28",
-    "rank": 136,
-    "last_price": 1589.0999755859375,
-    "last_date": "2026-12-31",
-    "anchor_price": 1577.0,
-    "anchor_date": "2026-12-30"
-   },
-   "PWL": {
-    "shares": 20.437824322309233,
-    "avg_price": 143.10000610351562,
+   "PFOCUS": {
+    "shares": 12.396617340009078,
+    "avg_price": 252.99178610857572,
     "bought": "2026-12-28",
     "rank": 137,
-    "last_price": 141.86000061035156,
-    "last_date": "2026-12-31",
-    "anchor_price": 142.1999969482422,
-    "anchor_date": "2026-12-30"
+    "last_price": 237.14,
+    "last_date": "2027-01-01",
+    "anchor_price": 241.22000122070312,
+    "anchor_date": "2026-12-31"
    },
-   "CGCL": {
-    "shares": 13.608099805426233,
-    "avg_price": 214.9199981689453,
+   "GAIL": {
+    "shares": 16.252932996871927,
+    "avg_price": 179.4199981689453,
     "bought": "2026-12-28",
-    "rank": 138,
-    "last_price": 232.77999877929688,
-    "last_date": "2026-12-31",
-    "anchor_price": 215.0500030517578,
-    "anchor_date": "2026-12-30"
+    "rank": 107,
+    "last_price": 179.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 182.25999450683594,
+    "anchor_date": "2026-12-31"
    },
-   "OFSS": {
-    "shares": 0.31370296956613014,
-    "avg_price": 9323.0,
+   "360ONE": {
+    "shares": 2.304996036657938,
+    "avg_price": 1238.9000244140625,
     "bought": "2026-12-28",
-    "rank": 139,
-    "last_price": 9164.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 9051.5,
-    "anchor_date": "2026-12-30"
+    "rank": 88,
+    "last_price": 1292.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 1285.0,
+    "anchor_date": "2026-12-31"
    },
-   "DRREDDY": {
-    "shares": 2.2462771008179963,
-    "avg_price": 1302.0,
+   "ZENTEC": {
+    "shares": 1.622254867170045,
+    "avg_price": 1891.7453643177216,
     "bought": "2026-12-28",
-    "rank": 140,
-    "last_price": 1314.800048828125,
-    "last_date": "2026-12-31",
-    "anchor_price": 1324.9000244140625,
-    "anchor_date": "2026-12-30"
+    "rank": 112,
+    "last_price": 1827.6,
+    "last_date": "2027-01-01",
+    "anchor_price": 1827.800048828125,
+    "anchor_date": "2026-12-31"
    },
-   "ANURAS": {
-    "shares": 2.195850087585712,
-    "avg_price": 1331.9000244140625,
+   "KARURVYSYA": {
+    "shares": 9.801976501402528,
+    "avg_price": 306.21071165364066,
     "bought": "2026-12-28",
-    "rank": 141,
-    "last_price": 1274.300048828125,
-    "last_date": "2026-12-31",
-    "anchor_price": 1271.0999755859375,
-    "anchor_date": "2026-12-30"
+    "rank": 123,
+    "last_price": 305.4,
+    "last_date": "2027-01-01",
+    "anchor_price": 304.0,
+    "anchor_date": "2026-12-31"
    },
-   "KFINTECH": {
-    "shares": 3.032771150834547,
-    "avg_price": 964.3499755859375,
+   "REDINGTON": {
+    "shares": 9.378241980045011,
+    "avg_price": 310.0,
     "bought": "2026-12-28",
-    "rank": 142,
-    "last_price": 995.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 1000.2000122070312,
-    "anchor_date": "2026-12-30"
+    "rank": 105,
+    "last_price": 307.05,
+    "last_date": "2027-01-01",
+    "anchor_price": 316.1499938964844,
+    "anchor_date": "2026-12-31"
    },
-   "OIL": {
-    "shares": 7.022818344428546,
-    "avg_price": 416.45001220703125,
+   "BAJFINANCE": {
+    "shares": 2.6841293003294764,
+    "avg_price": 1075.9000244140625,
     "bought": "2026-12-28",
-    "rank": 143,
-    "last_price": 427.8999938964844,
-    "last_date": "2026-12-31",
-    "anchor_price": 427.79998779296875,
-    "anchor_date": "2026-12-30"
+    "rank": 115,
+    "last_price": 1102.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 1104.0999755859375,
+    "anchor_date": "2026-12-31"
    },
-   "J&KBANK": {
-    "shares": 21.52220765620093,
-    "avg_price": 135.88999938964844,
+   "BAJAJ-AUTO": {
+    "shares": 0.2731847154557556,
+    "avg_price": 10401.0,
     "bought": "2026-12-28",
-    "rank": 144,
-    "last_price": 132.64999389648438,
-    "last_date": "2026-12-31",
-    "anchor_price": 133.27999877929688,
-    "anchor_date": "2026-12-30"
+    "rank": 90,
+    "last_price": 10845.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 10840.0,
+    "anchor_date": "2026-12-31"
    },
-   "JINDALSTEL": {
-    "shares": 2.6913158338795777,
-    "avg_price": 1086.699951171875,
+   "EXIDEIND": {
+    "shares": 7.302957739906338,
+    "avg_price": 412.72706045193047,
     "bought": "2026-12-28",
-    "rank": 145,
-    "last_price": 1093.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 1075.5999755859375,
-    "anchor_date": "2026-12-30"
+    "rank": 124,
+    "last_price": 407.6,
+    "last_date": "2027-01-01",
+    "anchor_price": 408.54998779296875,
+    "anchor_date": "2026-12-31"
    },
-   "BIOCON": {
-    "shares": 7.001802010519069,
-    "avg_price": 417.70001220703125,
+   "LICHSGFIN": {
+    "shares": 5.333806249520312,
+    "avg_price": 571.451413943264,
     "bought": "2026-12-28",
     "rank": 146,
-    "last_price": 431.1000061035156,
-    "last_date": "2026-12-31",
-    "anchor_price": 448.3999938964844,
-    "anchor_date": "2026-12-30"
+    "last_price": 551.35,
+    "last_date": "2027-01-01",
+    "anchor_price": 558.0,
+    "anchor_date": "2026-12-31"
    },
-   "NH": {
-    "shares": 1.4939991937779018,
-    "avg_price": 1957.5999755859377,
+   "POWERINDIA": {
+    "shares": 0.09767902423182125,
+    "avg_price": 30615.62576359295,
+    "bought": "2026-12-28",
+    "rank": 110,
+    "last_price": 30220.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 30400.0,
+    "anchor_date": "2026-12-31"
+   },
+   "CIPLA": {
+    "shares": 1.975887307073507,
+    "avg_price": 1538.1818460551438,
     "bought": "2026-12-28",
     "rank": 147,
-    "last_price": 2003.5999755859375,
-    "last_date": "2026-12-31",
-    "anchor_price": 1914.199951171875,
-    "anchor_date": "2026-12-30"
+    "last_price": 1482.1,
+    "last_date": "2027-01-01",
+    "anchor_price": 1508.300048828125,
+    "anchor_date": "2026-12-31"
    },
-   "DELHIVERY": {
-    "shares": 6.385704771321029,
-    "avg_price": 458.0,
+   "ABCAPITAL": {
+    "shares": 7.295734240658162,
+    "avg_price": 401.0010885306664,
     "bought": "2026-12-28",
-    "rank": 148,
-    "last_price": 464.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 461.6499938964844,
-    "anchor_date": "2026-12-30"
+    "rank": 120,
+    "last_price": 411.85,
+    "last_date": "2027-01-01",
+    "anchor_price": 408.20001220703125,
+    "anchor_date": "2026-12-31"
    },
-   "HDFCBANK": {
-    "shares": 3.400759052633757,
-    "avg_price": 860.0,
+   "M&M": {
+    "shares": 0.8527152967983124,
+    "avg_price": 3455.036452151344,
     "bought": "2026-12-28",
-    "rank": 149,
-    "last_price": 847.9000244140625,
-    "last_date": "2026-12-31",
-    "anchor_price": 831.7999877929688,
-    "anchor_date": "2026-12-30"
+    "rank": 121,
+    "last_price": 3467.3,
+    "last_date": "2027-01-01",
+    "anchor_price": 3480.300048828125,
+    "anchor_date": "2026-12-31"
    },
-   "LT": {
-    "shares": 0.6922255113053328,
-    "avg_price": 4225.0,
+   "ADANIPORTS": {
+    "shares": 1.6019953993170226,
+    "avg_price": 1801.800048828125,
     "bought": "2026-12-28",
-    "rank": 150,
-    "last_price": 4200.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 4187.5,
-    "anchor_date": "2026-12-30"
+    "rank": 111,
+    "last_price": 1817.9,
+    "last_date": "2027-01-01",
+    "anchor_price": 1858.0,
+    "anchor_date": "2026-12-31"
    },
-   "BHARATFORG": {
-    "shares": 1.568178437139427,
-    "avg_price": 1864.9999999999998,
+   "AXISBANK": {
+    "shares": 2.116799344900388,
+    "avg_price": 1386.7258631541383,
     "bought": "2026-12-28",
-    "rank": 151,
-    "last_price": 1829.4000244140625,
-    "last_date": "2026-12-31",
-    "anchor_price": 1770.0,
-    "anchor_date": "2026-12-30"
+    "rank": 118,
+    "last_price": 1423.2,
+    "last_date": "2027-01-01",
+    "anchor_price": 1401.699951171875,
+    "anchor_date": "2026-12-31"
    },
-   "MAXHEALTH": {
-    "shares": 2.663860752554302,
-    "avg_price": 1097.9000244140625,
+   "ENDURANCE": {
+    "shares": 0.9380030924277232,
+    "avg_price": 2856.0,
+    "bought": "2026-12-28",
+    "rank": 89,
+    "last_price": 3151.3,
+    "last_date": "2027-01-01",
+    "anchor_price": 3148.60009765625,
+    "anchor_date": "2026-12-31"
+   },
+   "SIEMENS": {
+    "shares": 0.7807549622700153,
+    "avg_price": 3712.5,
+    "bought": "2026-12-28",
+    "rank": 108,
+    "last_price": 3739.7,
+    "last_date": "2027-01-01",
+    "anchor_price": 3781.300048828125,
+    "anchor_date": "2026-12-31"
+   },
+   "JSWINFRA": {
+    "shares": 9.022614455419452,
+    "avg_price": 322.5,
+    "bought": "2026-12-28",
+    "rank": 127,
+    "last_price": 332.35,
+    "last_date": "2027-01-01",
+    "anchor_price": 329.3999938964844,
+    "anchor_date": "2026-12-31"
+   },
+   "ITCHOTELS": {
+    "shares": 14.75566355049843,
+    "avg_price": 196.0,
+    "bought": "2026-12-28",
+    "rank": 122,
+    "last_price": 203.69,
+    "last_date": "2027-01-01",
+    "anchor_price": 201.0500030517578,
+    "anchor_date": "2026-12-31"
+   },
+   "INDIANB": {
+    "shares": 3.51258399538325,
+    "avg_price": 867.7838931764334,
+    "bought": "2026-12-28",
+    "rank": 136,
+    "last_price": 834.5,
+    "last_date": "2027-01-01",
+    "anchor_price": 845.0,
+    "anchor_date": "2026-12-31"
+   },
+   "ULTRACEMCO": {
+    "shares": 0.2554454482183689,
+    "avg_price": 11789.7184823296,
+    "bought": "2026-12-28",
+    "rank": 138,
+    "last_price": 11529.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 11590.0,
+    "anchor_date": "2026-12-31"
+   },
+   "NAUKRI": {
+    "shares": 2.571598471997002,
+    "avg_price": 1173.3543707442586,
+    "bought": "2026-12-28",
+    "rank": 135,
+    "last_price": 1150.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 1150.0,
+    "anchor_date": "2026-12-31"
+   },
+   "BANKBARODA": {
+    "shares": 10.280121696592895,
+    "avg_price": 291.77570521069026,
+    "bought": "2026-12-28",
+    "rank": 141,
+    "last_price": 286.8,
+    "last_date": "2027-01-01",
+    "anchor_price": 289.54998779296875,
+    "anchor_date": "2026-12-31"
+   },
+   "ZENSARTECH": {
+    "shares": 5.325622611772853,
+    "avg_price": 544.5999755859375,
+    "bought": "2026-12-28",
+    "rank": 116,
+    "last_price": 562.55,
+    "last_date": "2027-01-01",
+    "anchor_price": 557.4500122070312,
+    "anchor_date": "2026-12-31"
+   },
+   "INDIGO": {
+    "shares": 0.5524049666583337,
+    "avg_price": 5300.043321737947,
     "bought": "2026-12-28",
     "rank": 152,
-    "last_price": 1115.8,
-    "last_date": "2026-12-31",
-    "anchor_price": 1102.0999755859375,
-    "anchor_date": "2026-12-30"
+    "last_price": 5300.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 5385.0,
+    "anchor_date": "2026-12-31"
    },
-   "NETWEB": {
-    "shares": 0.6871672935689599,
-    "avg_price": 4256.10009765625,
+   "TCS": {
+    "shares": 1.1754561461841277,
+    "avg_price": 2472.0,
     "bought": "2026-12-28",
-    "rank": 153,
-    "last_price": 3983.89990234375,
-    "last_date": "2026-12-31",
-    "anchor_price": 3940.39990234375,
-    "anchor_date": "2026-12-30"
+    "rank": 126,
+    "last_price": 2506.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 2518.89990234375,
+    "anchor_date": "2026-12-31"
    },
-   "BEL": {
-    "shares": 7.091786684165523,
-    "avg_price": 412.3999938964844,
-    "bought": "2026-12-28",
-    "rank": 154,
-    "last_price": 406.29998779296875,
-    "last_date": "2026-12-31",
-    "anchor_price": 401.20001220703125,
-    "anchor_date": "2026-12-30"
-   },
-   "SAIL": {
-    "shares": 19.178051050918235,
-    "avg_price": 152.5,
-    "bought": "2026-12-28",
-    "rank": 155,
-    "last_price": 145.89999389648438,
-    "last_date": "2026-12-31",
-    "anchor_price": 140.5,
-    "anchor_date": "2026-12-30"
-   },
-   "FINCABLES": {
-    "shares": 2.9188151549551207,
-    "avg_price": 1002.0,
-    "bought": "2026-12-28",
-    "rank": 156,
-    "last_price": 969.5999755859375,
-    "last_date": "2026-12-31",
-    "anchor_price": 935.4000244140625,
-    "anchor_date": "2026-12-30"
-   },
-   "TATACONSUM": {
-    "shares": 2.5654848993552903,
-    "avg_price": 1140.0,
-    "bought": "2026-12-28",
-    "rank": 157,
-    "last_price": 1083.1,
-    "last_date": "2026-12-31",
-    "anchor_price": 1057.199951171875,
-    "anchor_date": "2026-12-30"
-   },
-   "TMCV": {
-    "shares": 7.328120121617979,
-    "avg_price": 399.1000061035156,
-    "bought": "2026-12-28",
-    "rank": 158,
-    "last_price": 388.5,
-    "last_date": "2026-12-31",
-    "anchor_price": 382.20001220703125,
-    "anchor_date": "2026-12-30"
-   },
-   "CHOLAFIN": {
-    "shares": 1.6731423256664937,
-    "avg_price": 1748.0,
+   "OBEROIRLTY": {
+    "shares": 1.7234621922554825,
+    "avg_price": 1753.5747211607854,
     "bought": "2026-12-28",
     "rank": 159,
-    "last_price": 1732.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 1712.0,
-    "anchor_date": "2026-12-30"
+    "last_price": 1702.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 1727.800048828125,
+    "anchor_date": "2026-12-31"
    },
-   "CHOICEIN": {
-    "shares": 7.991946133917461,
-    "avg_price": 365.95001220703125,
+   "PRESTIGE": {
+    "shares": 1.782715967928798,
+    "avg_price": 1655.4954878149613,
     "bought": "2026-12-28",
-    "rank": 160,
-    "last_price": 363.85,
-    "last_date": "2026-12-31",
-    "anchor_price": 364.1499938964844,
-    "anchor_date": "2026-12-30"
+    "rank": 140,
+    "last_price": 1672.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 1670.0,
+    "anchor_date": "2026-12-31"
    },
-   "HEROMOTOCO": {
-    "shares": 0.5587796685642016,
-    "avg_price": 5234.0,
+   "GRASIM": {
+    "shares": 0.9419260373917443,
+    "avg_price": 3086.89990234375,
     "bought": "2026-12-28",
-    "rank": 161,
-    "last_price": 5330.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 5208.0,
-    "anchor_date": "2026-12-30"
+    "rank": 130,
+    "last_price": 3132.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 3120.199951171875,
+    "anchor_date": "2026-12-31"
    },
-   "ADANIPOWER": {
-    "shares": 15.344452736673263,
-    "avg_price": 190.60000610351562,
+   "LGEINDIA": {
+    "shares": 1.7741400642947447,
+    "avg_price": 1658.6267949371536,
     "bought": "2026-12-28",
-    "rank": 162,
-    "last_price": 186.64999389648438,
-    "last_date": "2026-12-31",
-    "anchor_price": 181.10000610351562,
-    "anchor_date": "2026-12-30"
+    "rank": 125,
+    "last_price": 1654.4,
+    "last_date": "2027-01-01",
+    "anchor_price": 1668.4000244140625,
+    "anchor_date": "2026-12-31"
    },
-   "MRPL": {
-    "shares": 19.58910063954347,
-    "avg_price": 149.3000030517578,
+   "PIDILITIND": {
+    "shares": 1.8780362361057676,
+    "avg_price": 1579.3804944332178,
     "bought": "2026-12-28",
-    "rank": 163,
-    "last_price": 143.69000244140625,
-    "last_date": "2026-12-31",
-    "anchor_price": 142.00999450683594,
-    "anchor_date": "2026-12-30"
+    "rank": 139,
+    "last_price": 1585.6,
+    "last_date": "2027-01-01",
+    "anchor_price": 1589.0999755859375,
+    "anchor_date": "2026-12-31"
    },
-   "BALKRISIND": {
-    "shares": 1.2859573154263495,
-    "avg_price": 2274.300048828125,
+   "PWL": {
+    "shares": 20.982824314928955,
+    "avg_price": 143.03533162082104,
     "bought": "2026-12-28",
-    "rank": 164,
-    "last_price": 2224.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 2225.39990234375,
-    "anchor_date": "2026-12-30"
+    "rank": 129,
+    "last_price": 143.97,
+    "last_date": "2027-01-01",
+    "anchor_price": 141.86000061035156,
+    "anchor_date": "2026-12-31"
    },
-   "NHPC": {
-    "shares": 38.3963877585784,
-    "avg_price": 76.16999816894531,
+   "CGCL": {
+    "shares": 12.657749911717193,
+    "avg_price": 214.9199981689453,
     "bought": "2026-12-28",
-    "rank": 165,
-    "last_price": 77.5,
-    "last_date": "2026-12-31",
-    "anchor_price": 78.52999877929688,
-    "anchor_date": "2026-12-30"
+    "rank": 117,
+    "last_price": 234.4,
+    "last_date": "2027-01-01",
+    "anchor_price": 232.77999877929688,
+    "anchor_date": "2026-12-31"
    },
-   "ADANIENSOL": {
-    "shares": 2.3176580780423026,
-    "avg_price": 1261.9000244140625,
-    "bought": "2026-12-28",
-    "rank": 166,
-    "last_price": 1231.300048828125,
-    "last_date": "2026-12-31",
-    "anchor_price": 1204.0,
-    "anchor_date": "2026-12-30"
-   },
-   "LLOYDSME": {
-    "shares": 1.8629547995303752,
-    "avg_price": 1569.9000244140625,
-    "bought": "2026-12-28",
-    "rank": 167,
-    "last_price": 1490.6,
-    "last_date": "2026-12-31",
-    "anchor_price": 1445.9000244140625,
-    "anchor_date": "2026-12-30"
-   },
-   "HDFCAMC": {
-    "shares": 1.1158537906390809,
-    "avg_price": 2621.0,
-    "bought": "2026-12-28",
-    "rank": 168,
-    "last_price": 2686.3,
-    "last_date": "2026-12-31",
-    "anchor_price": 2639.0,
-    "anchor_date": "2026-12-30"
-   },
-   "HINDALCO": {
-    "shares": 3.185896280245132,
-    "avg_price": 918.0,
-    "bought": "2026-12-28",
-    "rank": 169,
-    "last_price": 908.9500122070312,
-    "last_date": "2026-12-31",
-    "anchor_price": 875.0499877929688,
-    "anchor_date": "2026-12-30"
-   },
-   "IDFCFIRSTB": {
-    "shares": 36.75110226151989,
-    "avg_price": 79.58000183105469,
-    "bought": "2026-12-28",
-    "rank": 170,
-    "last_price": 80.80000305175781,
-    "last_date": "2026-12-31",
-    "anchor_price": 80.7699966430664,
-    "anchor_date": "2026-12-30"
-   },
-   "CUB": {
-    "shares": 14.84595322469559,
-    "avg_price": 197.0,
-    "bought": "2026-12-28",
-    "rank": 171,
-    "last_price": 192.11000061035156,
-    "last_date": "2026-12-31",
-    "anchor_price": 190.5800018310547,
-    "anchor_date": "2026-12-30"
-   },
-   "BHARTIARTL": {
-    "shares": 1.509186618721118,
-    "avg_price": 1937.9000244140625,
-    "bought": "2026-12-28",
-    "rank": 172,
-    "last_price": 1962.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 1957.0,
-    "anchor_date": "2026-12-30"
-   },
-   "DIXON": {
-    "shares": 0.23616382309956646,
-    "avg_price": 12384.0,
+   "OFSS": {
+    "shares": 0.324219222738699,
+    "avg_price": 9315.766855593343,
     "bought": "2026-12-28",
     "rank": 173,
-    "last_price": 11699.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 11400.0,
-    "anchor_date": "2026-12-30"
+    "last_price": 9059.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 9164.0,
+    "anchor_date": "2026-12-31"
    },
-   "IOC": {
-    "shares": 20.33775825661733,
-    "avg_price": 143.80408835440025,
+   "DRREDDY": {
+    "shares": 2.2443290178930178,
+    "avg_price": 1302.0,
     "bought": "2026-12-28",
-    "rank": 174,
-    "last_price": 147.3000030517578,
-    "last_date": "2026-12-31",
-    "anchor_price": 146.57000732421875,
-    "anchor_date": "2026-12-30"
+    "rank": 164,
+    "last_price": 1313.8,
+    "last_date": "2027-01-01",
+    "anchor_price": 1314.800048828125,
+    "anchor_date": "2026-12-31"
    },
-   "COROMANDEL": {
-    "shares": 1.418150955738437,
-    "avg_price": 2062.300048828125,
+   "ANURAS": {
+    "shares": 2.314398279669094,
+    "avg_price": 1328.975244905856,
     "bought": "2026-12-28",
-    "rank": 175,
-    "last_price": 1984.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 1986.800048828125,
-    "anchor_date": "2026-12-30"
+    "rank": 172,
+    "last_price": 1306.2,
+    "last_date": "2027-01-01",
+    "anchor_price": 1274.300048828125,
+    "anchor_date": "2026-12-31"
    },
-   "HINDPETRO": {
-    "shares": 7.458946033509914,
-    "avg_price": 392.1000061035156,
+   "KFINTECH": {
+    "shares": 2.995324798905747,
+    "avg_price": 964.3499755859375,
     "bought": "2026-12-28",
-    "rank": 176,
-    "last_price": 396.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 394.95001220703125,
-    "anchor_date": "2026-12-30"
+    "rank": 134,
+    "last_price": 999.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 995.0,
+    "anchor_date": "2026-12-31"
    },
-   "TATACAP": {
-    "shares": 8.68622714354614,
-    "avg_price": 336.70001220703125,
+   "OIL": {
+    "shares": 6.882190172433312,
+    "avg_price": 416.45001220703125,
     "bought": "2026-12-28",
-    "rank": 177,
-    "last_price": 343.85,
-    "last_date": "2026-12-31",
-    "anchor_price": 342.0,
-    "anchor_date": "2026-12-30"
+    "rank": 131,
+    "last_price": 417.6,
+    "last_date": "2027-01-01",
+    "anchor_price": 427.8999938964844,
+    "anchor_date": "2026-12-31"
    },
-   "CDSL": {
-    "shares": 2.1330704086805814,
-    "avg_price": 1371.0999755859375,
+   "J&KBANK": {
+    "shares": 22.368422493723735,
+    "avg_price": 135.73905460638645,
     "bought": "2026-12-28",
-    "rank": 178,
-    "last_price": 1340.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 1304.5,
-    "anchor_date": "2026-12-30"
+    "rank": 150,
+    "last_price": 131.25,
+    "last_date": "2027-01-01",
+    "anchor_price": 132.64999389648438,
+    "anchor_date": "2026-12-31"
    },
-   "HSCL": {
-    "shares": 5.300204512440727,
-    "avg_price": 551.7999877929688,
+   "JINDALSTEL": {
+    "shares": 2.726797529502921,
+    "avg_price": 1086.6387943624234,
     "bought": "2026-12-28",
-    "rank": 179,
-    "last_price": 566.9500122070312,
-    "last_date": "2026-12-31",
-    "anchor_price": 537.7000122070312,
-    "anchor_date": "2026-12-30"
+    "rank": 133,
+    "last_price": 1084.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 1093.0,
+    "anchor_date": "2026-12-31"
    },
-   "GVT&D": {
-    "shares": 0.7239239567487701,
-    "avg_price": 4040.0,
+   "BIOCON": {
+    "shares": 6.871771111964971,
+    "avg_price": 417.70001220703125,
     "bought": "2026-12-28",
-    "rank": 180,
-    "last_price": 3934.89990234375,
-    "last_date": "2026-12-31",
-    "anchor_price": 3854.699951171875,
-    "anchor_date": "2026-12-30"
+    "rank": 132,
+    "last_price": 427.45,
+    "last_date": "2027-01-01",
+    "anchor_price": 431.1000061035156,
+    "anchor_date": "2026-12-31"
    },
-   "APOLLOTYRE": {
-    "shares": 6.643163623543511,
-    "avg_price": 440.25,
+   "NH": {
+    "shares": 1.4811219512661449,
+    "avg_price": 1957.5999755859377,
     "bought": "2026-12-28",
-    "rank": 181,
-    "last_price": 429.8500061035156,
-    "last_date": "2026-12-31",
-    "anchor_price": 424.95001220703125,
-    "anchor_date": "2026-12-30"
+    "rank": 143,
+    "last_price": 1967.3,
+    "last_date": "2027-01-01",
+    "anchor_price": 2003.5999755859375,
+    "anchor_date": "2026-12-31"
    },
-   "GODREJIND": {
-    "shares": 2.7742865876761935,
-    "avg_price": 1054.199951171875,
+   "DELHIVERY": {
+    "shares": 6.406242377422996,
+    "avg_price": 458.0081749787902,
     "bought": "2026-12-28",
-    "rank": 182,
-    "last_price": 1031.6,
-    "last_date": "2026-12-31",
-    "anchor_price": 1031.199951171875,
-    "anchor_date": "2026-12-30"
+    "rank": 142,
+    "last_price": 430.15,
+    "last_date": "2027-01-01",
+    "anchor_price": 464.0,
+    "anchor_date": "2026-12-31"
    },
-   "BAJAJFINSV": {
-    "shares": 1.6114677094730054,
-    "avg_price": 1814.9000244140625,
+   "HDFCBANK": {
+    "shares": 3.4957285864006646,
+    "avg_price": 859.5653230785188,
     "bought": "2026-12-28",
-    "rank": 183,
-    "last_price": 1822.7,
-    "last_date": "2026-12-31",
-    "anchor_price": 1819.699951171875,
-    "anchor_date": "2026-12-30"
+    "rank": 170,
+    "last_price": 842.5,
+    "last_date": "2027-01-01",
+    "anchor_price": 847.9000244140625,
+    "anchor_date": "2026-12-31"
    },
-   "HINDZINC": {
-    "shares": 5.5385907638950505,
-    "avg_price": 528.0499877929688,
+   "LT": {
+    "shares": 0.7066814196220744,
+    "avg_price": 4223.977197651208,
     "bought": "2026-12-28",
-    "rank": 184,
-    "last_price": 527.5,
-    "last_date": "2026-12-31",
-    "anchor_price": 522.0,
-    "anchor_date": "2026-12-30"
+    "rank": 148,
+    "last_price": 4193.5,
+    "last_date": "2027-01-01",
+    "anchor_price": 4200.0,
+    "anchor_date": "2026-12-31"
    },
-   "UNITDSPR": {
-    "shares": 2.1945320720491615,
-    "avg_price": 1332.699951171875,
+   "BHARATFORG": {
+    "shares": 1.6300524458133485,
+    "avg_price": 1862.9122938738526,
     "bought": "2026-12-28",
-    "rank": 185,
-    "last_price": 1340.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 1309.5,
-    "anchor_date": "2026-12-30"
+    "rank": 153,
+    "last_price": 1833.3,
+    "last_date": "2027-01-01",
+    "anchor_price": 1829.4000244140625,
+    "anchor_date": "2026-12-31"
    },
-   "ENRIN": {
-    "shares": 0.8782741096891985,
-    "avg_price": 3330.0,
+   "MAXHEALTH": {
+    "shares": 2.6652167361537136,
+    "avg_price": 1097.9046542130136,
     "bought": "2026-12-28",
-    "rank": 186,
-    "last_price": 3318.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 3307.89990234375,
-    "anchor_date": "2026-12-30"
+    "rank": 157,
+    "last_price": 1100.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 1115.800048828125,
+    "anchor_date": "2026-12-31"
    },
-   "PIRAMALFIN": {
-    "shares": 1.62661445231648,
-    "avg_price": 1798.0,
+   "NETWEB": {
+    "shares": 0.7405795644775623,
+    "avg_price": 4236.468411805426,
     "bought": "2026-12-28",
-    "rank": 187,
-    "last_price": 1794.5,
-    "last_date": "2026-12-31",
-    "anchor_price": 1776.4000244140625,
-    "anchor_date": "2026-12-30"
+    "rank": 158,
+    "last_price": 4027.7,
+    "last_date": "2027-01-01",
+    "anchor_price": 3983.89990234375,
+    "anchor_date": "2026-12-31"
    },
-   "FORTIS": {
-    "shares": 3.2224028910720324,
-    "avg_price": 907.5999755859375,
+   "BEL": {
+    "shares": 7.313819848592368,
+    "avg_price": 412.1267718092541,
+    "bought": "2026-12-28",
+    "rank": 161,
+    "last_price": 404.75,
+    "last_date": "2027-01-01",
+    "anchor_price": 406.29998779296875,
+    "anchor_date": "2026-12-31"
+   },
+   "SAIL": {
+    "shares": 20.34895459633189,
+    "avg_price": 152.06786548496,
     "bought": "2026-12-28",
     "rank": 188,
-    "last_price": 910.25,
-    "last_date": "2026-12-31",
-    "anchor_price": 908.5499877929688,
-    "anchor_date": "2026-12-30"
+    "last_price": 143.9,
+    "last_date": "2027-01-01",
+    "anchor_price": 145.89999389648438,
+    "anchor_date": "2026-12-31"
    },
-   "POWERGRID": {
-    "shares": 10.945556331033993,
-    "avg_price": 267.20001220703125,
+   "FINCABLES": {
+    "shares": 3.0701299967972533,
+    "avg_price": 999.9792684602935,
     "bought": "2026-12-28",
-    "rank": 189,
-    "last_price": 272.8999938964844,
-    "last_date": "2026-12-31",
-    "anchor_price": 273.70001220703125,
-    "anchor_date": "2026-12-30"
+    "rank": 165,
+    "last_price": 969.1,
+    "last_date": "2027-01-01",
+    "anchor_price": 969.5999755859375,
+    "anchor_date": "2026-12-31"
    },
-   "HINDUNILVR": {
-    "shares": 1.376307193065897,
-    "avg_price": 2125.0,
+   "TATACONSUM": {
+    "shares": 2.726545538233214,
+    "avg_price": 1136.5797706804212,
     "bought": "2026-12-28",
-    "rank": 190,
-    "last_price": 2122.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 2103.60009765625,
-    "anchor_date": "2026-12-30"
+    "rank": 185,
+    "last_price": 1088.1,
+    "last_date": "2027-01-01",
+    "anchor_price": 1083.0999755859375,
+    "anchor_date": "2026-12-31"
    },
-   "CARBORUNIV": {
-    "shares": 2.8885459607555863,
-    "avg_price": 1012.5,
-    "bought": "2026-12-28",
-    "rank": 191,
-    "last_price": 1041.2,
-    "last_date": "2026-12-31",
-    "anchor_price": 1001.2000122070312,
-    "anchor_date": "2026-12-30"
-   },
-   "NAM-INDIA": {
-    "shares": 2.9965704767059744,
-    "avg_price": 976.0,
-    "bought": "2026-12-28",
-    "rank": 192,
-    "last_price": 981.2,
-    "last_date": "2026-12-31",
-    "anchor_price": 970.1500244140625,
-    "anchor_date": "2026-12-30"
-   },
-   "KIRLOSENG": {
-    "shares": 1.7899827049172419,
-    "avg_price": 1633.9000244140625,
-    "bought": "2026-12-28",
-    "rank": 193,
-    "last_price": 1571.2,
-    "last_date": "2026-12-31",
-    "anchor_price": 1581.300048828125,
-    "anchor_date": "2026-12-30"
-   },
-   "PGEL": {
-    "shares": 5.317550518663693,
-    "avg_price": 550.0,
-    "bought": "2026-12-28",
-    "rank": 194,
-    "last_price": 517.95,
-    "last_date": "2026-12-31",
-    "anchor_price": 521.1500244140625,
-    "anchor_date": "2026-12-30"
-   },
-   "JSL": {
-    "shares": 4.190347065138382,
-    "avg_price": 697.9500122070312,
-    "bought": "2026-12-28",
-    "rank": 195,
-    "last_price": 699.25,
-    "last_date": "2026-12-31",
-    "anchor_price": 687.2000122070312,
-    "anchor_date": "2026-12-30"
-   },
-   "GODREJPROP": {
-    "shares": 1.6430633625084443,
-    "avg_price": 1780.0000000000002,
-    "bought": "2026-12-28",
-    "rank": 196,
-    "last_price": 1767.9,
-    "last_date": "2026-12-31",
-    "anchor_price": 1761.699951171875,
-    "anchor_date": "2026-12-30"
-   },
-   "NATCOPHARM": {
-    "shares": 3.3879557315552056,
-    "avg_price": 863.25,
-    "bought": "2026-12-28",
-    "rank": 197,
-    "last_price": 872.0999755859375,
-    "last_date": "2026-12-31",
-    "anchor_price": 851.2000122070312,
-    "anchor_date": "2026-12-30"
-   },
-   "TRENT": {
-    "shares": 0.9139539953953222,
-    "avg_price": 3200.0,
-    "bought": "2026-12-28",
-    "rank": 198,
-    "last_price": 3378.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 3309.5,
-    "anchor_date": "2026-12-30"
-   },
-   "NESTLEIND": {
-    "shares": 2.2742245608592775,
-    "avg_price": 1286.0,
-    "bought": "2026-12-28",
-    "rank": 199,
-    "last_price": 1283.8,
-    "last_date": "2026-12-31",
-    "anchor_price": 1290.0999755859375,
-    "anchor_date": "2026-12-30"
-   },
-   "COALINDIA": {
-    "shares": 7.611328003292209,
-    "avg_price": 384.25,
-    "bought": "2026-12-28",
-    "rank": 200,
-    "last_price": 387.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 385.0,
-    "anchor_date": "2026-12-30"
-   },
-   "SHRIRAMFIN": {
-    "shares": 3.3501177379897262,
-    "avg_price": 873.0,
-    "bought": "2026-12-28",
-    "rank": 201,
-    "last_price": 841.7999877929688,
-    "last_date": "2026-12-31",
-    "anchor_price": 818.0,
-    "anchor_date": "2026-12-30"
-   },
-   "EMMVEE": {
-    "shares": 12.332502047382036,
-    "avg_price": 237.1499938964844,
-    "bought": "2026-12-28",
-    "rank": 202,
-    "last_price": 224.8000030517578,
-    "last_date": "2026-12-31",
-    "anchor_price": 225.64999389648438,
-    "anchor_date": "2026-12-30"
-   },
-   "MPHASIS": {
-    "shares": 1.2900982731649895,
-    "avg_price": 2267.0,
-    "bought": "2026-12-28",
-    "rank": 203,
-    "last_price": 2279.5,
-    "last_date": "2026-12-31",
-    "anchor_price": 2250.60009765625,
-    "anchor_date": "2026-12-30"
-   },
-   "ALKEM": {
-    "shares": 0.5518212802386852,
-    "avg_price": 5300.0,
-    "bought": "2026-12-28",
-    "rank": 204,
-    "last_price": 5304.5,
-    "last_date": "2026-12-31",
-    "anchor_price": 5242.0,
-    "anchor_date": "2026-12-30"
-   },
-   "CGPOWER": {
-    "shares": 3.7596769423782535,
-    "avg_price": 777.9000244140625,
+   "TMCV": {
+    "shares": 7.661373479413557,
+    "avg_price": 398.4910357856357,
     "bought": "2026-12-28",
     "rank": 205,
-    "last_price": 762.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 734.7999877929688,
-    "anchor_date": "2026-12-30"
+    "last_price": 400.7,
+    "last_date": "2027-01-01",
+    "anchor_price": 388.5,
+    "anchor_date": "2026-12-31"
    },
-   "BLUESTARCO": {
-    "shares": 1.8177964701878515,
-    "avg_price": 1608.9000244140625,
+   "CHOLAFIN": {
+    "shares": 1.706713094766102,
+    "avg_price": 1747.6203721377603,
     "bought": "2026-12-28",
-    "rank": 206,
-    "last_price": 1567.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 1598.199951171875,
-    "anchor_date": "2026-12-30"
+    "rank": 154,
+    "last_price": 1742.7,
+    "last_date": "2027-01-01",
+    "anchor_price": 1732.0,
+    "anchor_date": "2026-12-31"
    },
-   "PINELABS": {
-    "shares": 18.529224867720977,
-    "avg_price": 157.83999633789062,
+   "CHOICEIN": {
+    "shares": 8.143513461005135,
+    "avg_price": 365.88207806574127,
     "bought": "2026-12-28",
-    "rank": 207,
-    "last_price": 155.55999755859375,
-    "last_date": "2026-12-31",
-    "anchor_price": 156.07000732421875,
-    "anchor_date": "2026-12-30"
+    "rank": 200,
+    "last_price": 360.4,
+    "last_date": "2027-01-01",
+    "anchor_price": 363.8500061035156,
+    "anchor_date": "2026-12-31"
    },
-   "NATIONALUM": {
-    "shares": 10.105918614190267,
-    "avg_price": 289.3999938964844,
+   "HEROMOTOCO": {
+    "shares": 0.55562992974052,
+    "avg_price": 5234.0,
     "bought": "2026-12-28",
-    "rank": 208,
-    "last_price": 283.6000061035156,
-    "last_date": "2026-12-31",
-    "anchor_price": 271.45001220703125,
-    "anchor_date": "2026-12-30"
+    "rank": 128,
+    "last_price": 5260.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 5330.0,
+    "anchor_date": "2026-12-31"
    },
-   "LTM": {
-    "shares": 0.7119407948551683,
-    "avg_price": 4108.0,
+   "ADANIPOWER": {
+    "shares": 15.864044127982368,
+    "avg_price": 190.44868810541777,
     "bought": "2026-12-28",
-    "rank": 209,
-    "last_price": 4104.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 4100.0,
-    "anchor_date": "2026-12-30"
+    "rank": 155,
+    "last_price": 187.09,
+    "last_date": "2027-01-01",
+    "anchor_price": 186.64999389648438,
+    "anchor_date": "2026-12-31"
    },
-   "AUBANK": {
-    "shares": 3.0708239293298445,
-    "avg_price": 952.4000244140625,
+   "MRPL": {
+    "shares": 20.632132356099024,
+    "avg_price": 148.98151425554585,
+    "bought": "2026-12-28",
+    "rank": 167,
+    "last_price": 144.11,
+    "last_date": "2027-01-01",
+    "anchor_price": 143.69000244140625,
+    "anchor_date": "2026-12-31"
+   },
+   "BALKRISIND": {
+    "shares": 1.3252458909051612,
+    "avg_price": 2272.877027218088,
+    "bought": "2026-12-28",
+    "rank": 163,
+    "last_price": 2193.6,
+    "last_date": "2027-01-01",
+    "anchor_price": 2224.0,
+    "anchor_date": "2026-12-31"
+   },
+   "NHPC": {
+    "shares": 38.29195232864583,
+    "avg_price": 76.16999816894531,
+    "bought": "2026-12-28",
+    "rank": 183,
+    "last_price": 76.73,
+    "last_date": "2027-01-01",
+    "anchor_price": 77.5,
+    "anchor_date": "2026-12-31"
+   },
+   "ADANIENSOL": {
+    "shares": 2.3961625330318856,
+    "avg_price": 1260.8974888155049,
+    "bought": "2026-12-28",
+    "rank": 174,
+    "last_price": 1236.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 1231.300048828125,
+    "anchor_date": "2026-12-31"
+   },
+   "LLOYDSME": {
+    "shares": 2.00298365710941,
+    "avg_price": 1563.1257306399118,
     "bought": "2026-12-28",
     "rank": 210,
-    "last_price": 965.5,
-    "last_date": "2026-12-31",
-    "anchor_price": 978.7999877929688,
-    "anchor_date": "2026-12-30"
+    "last_price": 1453.1,
+    "last_date": "2027-01-01",
+    "anchor_price": 1490.5999755859375,
+    "anchor_date": "2026-12-31"
    },
-   "INFY": {
-    "shares": 2.683167692903698,
-    "avg_price": 1090.0,
+   "HDFCAMC": {
+    "shares": 1.1002367716744335,
+    "avg_price": 2621.0,
     "bought": "2026-12-28",
-    "rank": 211,
-    "last_price": 1086.4000244140625,
-    "last_date": "2026-12-31",
-    "anchor_price": 1088.0,
-    "anchor_date": "2026-12-30"
+    "rank": 151,
+    "last_price": 2677.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 2686.300048828125,
+    "anchor_date": "2026-12-31"
    },
-   "SIGNATURE": {
-    "shares": 3.610682450944483,
-    "avg_price": 810.0,
+   "HINDALCO": {
+    "shares": 3.2491547017478783,
+    "avg_price": 917.8062815249721,
     "bought": "2026-12-28",
-    "rank": 212,
-    "last_price": 813.5,
-    "last_date": "2026-12-31",
-    "anchor_price": 803.6500244140625,
-    "anchor_date": "2026-12-30"
+    "rank": 166,
+    "last_price": 906.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 908.9500122070312,
+    "anchor_date": "2026-12-31"
    },
-   "LICI": {
-    "shares": 7.28431577899136,
-    "avg_price": 401.5,
+   "IDFCFIRSTB": {
+    "shares": 36.5193084159198,
+    "avg_price": 79.58000183105469,
     "bought": "2026-12-28",
-    "rank": 213,
-    "last_price": 390.25,
-    "last_date": "2026-12-31",
-    "anchor_price": 388.5,
-    "anchor_date": "2026-12-30"
+    "rank": 168,
+    "last_price": 82.18,
+    "last_date": "2027-01-01",
+    "anchor_price": 80.80000305175781,
+    "anchor_date": "2026-12-31"
    },
-   "ONGC": {
-    "shares": 13.513158454180841,
-    "avg_price": 216.42999267578125,
+   "CUB": {
+    "shares": 15.500656335621313,
+    "avg_price": 196.71870076825422,
     "bought": "2026-12-28",
-    "rank": 214,
-    "last_price": 217.3300018310547,
-    "last_date": "2026-12-31",
-    "anchor_price": 219.5500030517578,
-    "anchor_date": "2026-12-30"
+    "rank": 209,
+    "last_price": 192.8,
+    "last_date": "2027-01-01",
+    "anchor_price": 192.11000061035156,
+    "anchor_date": "2026-12-31"
    },
-   "TATATECH": {
-    "shares": 4.4654595476830705,
-    "avg_price": 654.9500122070312,
+   "BHARTIARTL": {
+    "shares": 1.509153415305453,
+    "avg_price": 1937.9000244140625,
+    "bought": "2026-12-28",
+    "rank": 149,
+    "last_price": 1963.1,
+    "last_date": "2027-01-01",
+    "anchor_price": 1962.0,
+    "anchor_date": "2026-12-31"
+   },
+   "DIXON": {
+    "shares": 0.2546956946583357,
+    "avg_price": 12325.79133154605,
+    "bought": "2026-12-28",
+    "rank": 191,
+    "last_price": 11670.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 11699.0,
+    "anchor_date": "2026-12-31"
+   },
+   "IOC": {
+    "shares": 20.27623480806928,
+    "avg_price": 143.80408835440025,
+    "bought": "2026-12-28",
+    "rank": 144,
+    "last_price": 144.71,
+    "last_date": "2027-01-01",
+    "anchor_price": 147.3000030517578,
+    "anchor_date": "2026-12-31"
+   },
+   "COROMANDEL": {
+    "shares": 1.4977384267841822,
+    "avg_price": 2057.390055147504,
     "bought": "2026-12-28",
     "rank": 215,
-    "last_price": 657.9000244140625,
-    "last_date": "2026-12-31",
-    "anchor_price": 638.2999877929688,
-    "anchor_date": "2026-12-30"
+    "last_price": 1953.6,
+    "last_date": "2027-01-01",
+    "anchor_price": 1984.0,
+    "anchor_date": "2026-12-31"
    },
-   "AVANTIFEED": {
-    "shares": 3.6883192385920966,
-    "avg_price": 792.9500122070312,
+   "HINDPETRO": {
+    "shares": 7.543837706269907,
+    "avg_price": 392.08875291989705,
     "bought": "2026-12-28",
-    "rank": 216,
-    "last_price": 731.3499755859375,
-    "last_date": "2026-12-31",
-    "anchor_price": 720.4500122070312,
-    "anchor_date": "2026-12-30"
+    "rank": 169,
+    "last_price": 387.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 396.0,
+    "anchor_date": "2026-12-31"
    },
-   "CARTRADE": {
-    "shares": 1.2507602635216835,
-    "avg_price": 2338.300048828125,
+   "TATACAP": {
+    "shares": 8.675080643699385,
+    "avg_price": 336.70001220703125,
     "bought": "2026-12-28",
-    "rank": 217,
-    "last_price": 2342.6,
-    "last_date": "2026-12-31",
-    "anchor_price": 2317.39990234375,
-    "anchor_date": "2026-12-30"
+    "rank": 180,
+    "last_price": 342.65,
+    "last_date": "2027-01-01",
+    "anchor_price": 343.8500061035156,
+    "anchor_date": "2026-12-31"
    },
-   "LUPIN": {
-    "shares": 1.3802042403327188,
-    "avg_price": 2119.0,
+   "CDSL": {
+    "shares": 2.2343013456434386,
+    "avg_price": 1368.8074097470233,
     "bought": "2026-12-28",
-    "rank": 218,
-    "last_price": 2114.199951171875,
-    "last_date": "2026-12-31",
-    "anchor_price": 2157.10009765625,
-    "anchor_date": "2026-12-30"
+    "rank": 178,
+    "last_price": 1341.3,
+    "last_date": "2027-01-01",
+    "anchor_price": 1340.0,
+    "anchor_date": "2026-12-31"
    },
-   "CAMS": {
-    "shares": 4.073899827001791,
-    "avg_price": 717.9000244140625,
+   "HSCL": {
+    "shares": 5.2770433320017185,
+    "avg_price": 551.7999877929688,
     "bought": "2026-12-28",
-    "rank": 219,
-    "last_price": 699.0999755859375,
-    "last_date": "2026-12-31",
-    "anchor_price": 683.5,
-    "anchor_date": "2026-12-30"
+    "rank": 184,
+    "last_price": 563.95,
+    "last_date": "2027-01-01",
+    "anchor_price": 566.9500122070312,
+    "anchor_date": "2026-12-31"
    },
-   "WIPRO": {
-    "shares": 16.07481997372686,
-    "avg_price": 181.94000244140625,
+   "GVT&D": {
+    "shares": 0.7515780840947016,
+    "avg_price": 4035.790680655377,
     "bought": "2026-12-28",
-    "rank": 220,
-    "last_price": 185.25999450683594,
-    "last_date": "2026-12-31",
-    "anchor_price": 187.94000244140625,
-    "anchor_date": "2026-12-30"
+    "rank": 171,
+    "last_price": 3935.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 3934.89990234375,
+    "anchor_date": "2026-12-31"
    },
-   "BHARTIHEXA": {
-    "shares": 1.9977136511373164,
-    "avg_price": 1464.0,
+   "APOLLOTYRE": {
+    "shares": 6.877377452033009,
+    "avg_price": 439.86687349736377,
     "bought": "2026-12-28",
-    "rank": 221,
-    "last_price": 1442.9,
-    "last_date": "2026-12-31",
-    "anchor_price": 1437.800048828125,
-    "anchor_date": "2026-12-30"
+    "rank": 208,
+    "last_price": 433.2,
+    "last_date": "2027-01-01",
+    "anchor_price": 429.8500061035156,
+    "anchor_date": "2026-12-31"
    },
-   "HBLENGINE": {
-    "shares": 4.039575670255568,
-    "avg_price": 724.0,
+   "BAJAJFINSV": {
+    "shares": 1.6291523616356491,
+    "avg_price": 1814.8576891624234,
     "bought": "2026-12-28",
-    "rank": 222,
-    "last_price": 738.4000244140625,
-    "last_date": "2026-12-31",
-    "anchor_price": 761.0,
-    "anchor_date": "2026-12-30"
+    "rank": 192,
+    "last_price": 1804.9,
+    "last_date": "2027-01-01",
+    "anchor_price": 1822.699951171875,
+    "anchor_date": "2026-12-31"
    },
-   "ASHOKLEY": {
-    "shares": 20.81455340974157,
-    "avg_price": 140.50999450683594,
+   "HINDZINC": {
+    "shares": 5.611249385549945,
+    "avg_price": 528.0208532811079,
     "bought": "2026-12-28",
-    "rank": 223,
-    "last_price": 133.44000244140625,
-    "last_date": "2026-12-31",
-    "anchor_price": 130.89999389648438,
-    "anchor_date": "2026-12-30"
+    "rank": 195,
+    "last_price": 527.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 527.5,
+    "anchor_date": "2026-12-31"
    },
-   "APLAPOLLO": {
-    "shares": 1.8256259583427161,
-    "avg_price": 1602.0,
+   "UNITDSPR": {
+    "shares": 2.2170085113632108,
+    "avg_price": 1332.680689118078,
     "bought": "2026-12-28",
-    "rank": 224,
-    "last_price": 1570.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 1575.0,
-    "anchor_date": "2026-12-30"
+    "rank": 181,
+    "last_price": 1346.7,
+    "last_date": "2027-01-01",
+    "anchor_price": 1340.0,
+    "anchor_date": "2026-12-31"
    },
-   "INDUSTOWER": {
-    "shares": 8.05689472524802,
-    "avg_price": 363.0,
+   "ENRIN": {
+    "shares": 0.8907390414280593,
+    "avg_price": 3329.752307599065,
     "bought": "2026-12-28",
-    "rank": 225,
-    "last_price": 358.1000061035156,
-    "last_date": "2026-12-31",
-    "anchor_price": 357.25,
-    "anchor_date": "2026-12-30"
+    "rank": 145,
+    "last_price": 3326.7,
+    "last_date": "2027-01-01",
+    "anchor_price": 3318.0,
+    "anchor_date": "2026-12-31"
    },
-   "CANBK": {
-    "shares": 23.874716614408417,
-    "avg_price": 122.5,
+   "PIRAMALFIN": {
+    "shares": 1.6441320294913127,
+    "avg_price": 1797.962708882856,
     "bought": "2026-12-28",
-    "rank": 226,
-    "last_price": 120.47000122070312,
-    "last_date": "2026-12-31",
-    "anchor_price": 121.48999786376953,
-    "anchor_date": "2026-12-30"
+    "rank": 203,
+    "last_price": 1844.4,
+    "last_date": "2027-01-01",
+    "anchor_price": 1794.5,
+    "anchor_date": "2026-12-31"
    },
-   "HINDCOPPER": {
-    "shares": 7.798034609934364,
-    "avg_price": 375.04998779296875,
+   "FORTIS": {
+    "shares": 3.2386332897059944,
+    "avg_price": 907.6170147955883,
     "bought": "2026-12-28",
-    "rank": 227,
-    "last_price": 372.1000061035156,
-    "last_date": "2026-12-31",
-    "anchor_price": 348.04998779296875,
-    "anchor_date": "2026-12-30"
+    "rank": 189,
+    "last_price": 913.2,
+    "last_date": "2027-01-01",
+    "anchor_price": 910.25,
+    "anchor_date": "2026-12-31"
    },
-   "LTF": {
-    "shares": 11.076133006899196,
-    "avg_price": 264.04998779296875,
+   "POWERGRID": {
+    "shares": 10.877031988653128,
+    "avg_price": 267.20001220703125,
     "bought": "2026-12-28",
-    "rank": 228,
-    "last_price": 261.75,
-    "last_date": "2026-12-31",
-    "anchor_price": 255.1999969482422,
-    "anchor_date": "2026-12-30"
+    "rank": 160,
+    "last_price": 272.25,
+    "last_date": "2027-01-01",
+    "anchor_price": 272.8999938964844,
+    "anchor_date": "2026-12-31"
    },
-   "MARUTI": {
-    "shares": 0.2204955356804155,
-    "avg_price": 13264.0,
+   "HINDUNILVR": {
+    "shares": 1.4042144243121035,
+    "avg_price": 2124.5250135483325,
     "bought": "2026-12-28",
-    "rank": 229,
-    "last_price": 12878.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 12802.0,
-    "anchor_date": "2026-12-30"
+    "rank": 176,
+    "last_price": 2134.8,
+    "last_date": "2027-01-01",
+    "anchor_price": 2122.0,
+    "anchor_date": "2026-12-31"
    },
-   "IIFL": {
-    "shares": 6.155867707203949,
-    "avg_price": 475.1000061035156,
+   "NAM-INDIA": {
+    "shares": 3.0210883953739103,
+    "avg_price": 976.0048693547741,
     "bought": "2026-12-28",
-    "rank": 230,
-    "last_price": 464.1000061035156,
-    "last_date": "2026-12-31",
-    "anchor_price": 442.1499938964844,
-    "anchor_date": "2026-12-30"
+    "rank": 194,
+    "last_price": 983.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 981.2000122070312,
+    "anchor_date": "2026-12-31"
    },
-   "ITC": {
-    "shares": 9.892280891739293,
-    "avg_price": 295.6499938964844,
+   "KIRLOSENG": {
+    "shares": 1.8777971785400718,
+    "avg_price": 1630.9678815271825,
     "bought": "2026-12-28",
-    "rank": 231,
-    "last_price": 296.29998779296875,
-    "last_date": "2026-12-31",
-    "anchor_price": 293.1000061035156,
-    "anchor_date": "2026-12-30"
+    "rank": 214,
+    "last_price": 1570.2,
+    "last_date": "2027-01-01",
+    "anchor_price": 1571.199951171875,
+    "anchor_date": "2026-12-31"
    },
-   "IREDA": {
-    "shares": 25.420710192848155,
-    "avg_price": 115.05000305175781,
+   "PGEL": {
+    "shares": 5.706760013389093,
+    "avg_price": 547.7493510685916,
     "bought": "2026-12-28",
-    "rank": 232,
-    "last_price": 114.16000366210938,
-    "last_date": "2026-12-31",
-    "anchor_price": 113.91999816894531,
-    "anchor_date": "2026-12-30"
+    "rank": 196,
+    "last_price": 511.2,
+    "last_date": "2027-01-01",
+    "anchor_price": 517.9500122070312,
+    "anchor_date": "2026-12-31"
    },
-   "VEDL": {
-    "shares": 13.212797400589634,
-    "avg_price": 221.35000610351562,
+   "JSL": {
+    "shares": 4.219370649870806,
+    "avg_price": 697.9589543713944,
     "bought": "2026-12-28",
-    "rank": 233,
-    "last_price": 229.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 217.38999938964844,
-    "anchor_date": "2026-12-30"
+    "rank": 190,
+    "last_price": 698.65,
+    "last_date": "2027-01-01",
+    "anchor_price": 699.25,
+    "anchor_date": "2026-12-31"
    },
-   "SBILIFE": {
-    "shares": 1.6793871864858059,
-    "avg_price": 1741.5,
+   "GODREJPROP": {
+    "shares": 1.6859399582412347,
+    "avg_price": 1779.2370440799532,
     "bought": "2026-12-28",
-    "rank": 234,
-    "last_price": 1725.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 1732.0,
-    "anchor_date": "2026-12-30"
+    "rank": 212,
+    "last_price": 1765.8,
+    "last_date": "2027-01-01",
+    "anchor_price": 1767.9000244140625,
+    "anchor_date": "2026-12-31"
    },
-   "NTPC": {
-    "shares": 9.255230333117186,
-    "avg_price": 316.0,
+   "NATCOPHARM": {
+    "shares": 3.3873650136878997,
+    "avg_price": 863.25,
     "bought": "2026-12-28",
-    "rank": 235,
-    "last_price": 316.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 312.29998779296875,
-    "anchor_date": "2026-12-30"
+    "rank": 201,
+    "last_price": 881.35,
+    "last_date": "2027-01-01",
+    "anchor_price": 872.0999755859375,
+    "anchor_date": "2026-12-31"
    },
-   "JUBLFOOD": {
-    "shares": 7.09092665463903,
-    "avg_price": 412.45001220703125,
+   "TRENT": {
+    "shares": 0.8778324685873731,
+    "avg_price": 3200.0,
     "bought": "2026-12-28",
-    "rank": 236,
-    "last_price": 404.54998779296875,
-    "last_date": "2026-12-31",
-    "anchor_price": 402.3500061035156,
-    "anchor_date": "2026-12-30"
+    "rank": 187,
+    "last_price": 3423.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 3378.0,
+    "anchor_date": "2026-12-31"
    },
-   "TATACHEM": {
-    "shares": 4.582658616929448,
-    "avg_price": 638.2000122070312,
+   "NESTLEIND": {
+    "shares": 2.3086032292035688,
+    "avg_price": 1285.8808676418384,
     "bought": "2026-12-28",
-    "rank": 237,
-    "last_price": 638.25,
-    "last_date": "2026-12-31",
-    "anchor_price": 622.25,
-    "anchor_date": "2026-12-30"
+    "rank": 199,
+    "last_price": 1310.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 1283.800048828125,
+    "anchor_date": "2026-12-31"
    },
-   "JSWENERGY": {
-    "shares": 6.144873852829844,
-    "avg_price": 475.95001220703125,
+   "COALINDIA": {
+    "shares": 7.663363446551068,
+    "avg_price": 384.25509261797595,
     "bought": "2026-12-28",
-    "rank": 238,
-    "last_price": 487.6000061035156,
-    "last_date": "2026-12-31",
-    "anchor_price": 477.79998779296875,
-    "anchor_date": "2026-12-30"
+    "rank": 182,
+    "last_price": 390.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 387.0,
+    "anchor_date": "2026-12-31"
    },
-   "BPCL": {
-    "shares": 10.022799546311372,
-    "avg_price": 291.79998779296875,
-    "bought": "2026-12-28",
-    "rank": 239,
-    "last_price": 295.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 296.0,
-    "anchor_date": "2026-12-30"
-   },
-   "BANDHANBNK": {
-    "shares": 19.22848565354154,
-    "avg_price": 152.10000610351562,
-    "bought": "2026-12-28",
-    "rank": 240,
-    "last_price": 148.5,
-    "last_date": "2026-12-31",
-    "anchor_price": 149.0,
-    "anchor_date": "2026-12-30"
-   },
-   "TATACOMM": {
-    "shares": 1.7037474233137755,
-    "avg_price": 1716.5999755859375,
-    "bought": "2026-12-28",
-    "rank": 241,
-    "last_price": 1661.9000244140625,
-    "last_date": "2026-12-31",
-    "anchor_price": 1645.9000244140625,
-    "anchor_date": "2026-12-30"
-   },
-   "HEGAM": {
-    "shares": 8.998931646969327,
-    "avg_price": 325.0,
-    "bought": "2026-12-28",
-    "rank": 242,
-    "last_price": 331.45001220703125,
-    "last_date": "2026-12-31",
-    "anchor_price": 325.8500061035156,
-    "anchor_date": "2026-12-30"
-   },
-   "SCHAEFFLER": {
-    "shares": 0.7922238599961635,
-    "avg_price": 3691.699951171875,
-    "bought": "2026-12-28",
-    "rank": 243,
-    "last_price": 3656.8,
-    "last_date": "2026-12-31",
-    "anchor_price": 3599.699951171875,
-    "anchor_date": "2026-12-30"
-   },
-   "ASIANPAINT": {
-    "shares": 1.186471718160256,
-    "avg_price": 2465.0,
-    "bought": "2026-12-28",
-    "rank": 244,
-    "last_price": 2451.1,
-    "last_date": "2026-12-31",
-    "anchor_price": 2419.89990234375,
-    "anchor_date": "2026-12-30"
-   },
-   "ONESOURCE": {
-    "shares": 2.206785390109287,
-    "avg_price": 1325.300048828125,
-    "bought": "2026-12-28",
-    "rank": 245,
-    "last_price": 1378.2,
-    "last_date": "2026-12-31",
-    "anchor_price": 1317.800048828125,
-    "anchor_date": "2026-12-30"
-   },
-   "ADANIENT": {
-    "shares": 1.2767507083452108,
-    "avg_price": 2290.699951171875,
-    "bought": "2026-12-28",
-    "rank": 246,
-    "last_price": 2248.5,
-    "last_date": "2026-12-31",
-    "anchor_price": 2256.5,
-    "anchor_date": "2026-12-30"
-   },
-   "HEXT": {
-    "shares": 6.2359334440619,
-    "avg_price": 469.0,
-    "bought": "2026-12-28",
-    "rank": 247,
-    "last_price": 453.55,
-    "last_date": "2026-12-31",
-    "anchor_price": 452.54998779296875,
-    "anchor_date": "2026-12-30"
-   },
-   "MANAPPURAM": {
-    "shares": 11.379971927101288,
-    "avg_price": 257.0,
+   "SHRIRAMFIN": {
+    "shares": 3.54614774870452,
+    "avg_price": 870.7335319877062,
     "bought": "2026-12-28",
     "rank": 248,
-    "last_price": 238.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 235.10000610351562,
-    "anchor_date": "2026-12-30"
+    "last_price": 845.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 841.7999877929688,
+    "anchor_date": "2026-12-31"
    },
-   "SCI": {
-    "shares": 13.47704188422945,
-    "avg_price": 217.00999450683597,
+   "EMMVEE": {
+    "shares": 13.165528455699068,
+    "avg_price": 236.32427774078826,
     "bought": "2026-12-28",
-    "rank": 249,
-    "last_price": 213.02000427246094,
-    "last_date": "2026-12-31",
-    "anchor_price": 209.86000061035156,
-    "anchor_date": "2026-12-30"
+    "rank": 224,
+    "last_price": 223.79,
+    "last_date": "2027-01-01",
+    "anchor_price": 224.8000030517578,
+    "anchor_date": "2026-12-31"
    },
-   "HYUNDAI": {
-    "shares": 1.6007951752955836,
-    "avg_price": 1827.0,
+   "MPHASIS": {
+    "shares": 1.293919360986826,
+    "avg_price": 2267.0389810685033,
     "bought": "2026-12-28",
-    "rank": 250,
-    "last_price": 1818.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 1810.0,
-    "anchor_date": "2026-12-30"
+    "rank": 179,
+    "last_price": 2276.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 2279.5,
+    "anchor_date": "2026-12-31"
    },
-   "ADANIGREEN": {
-    "shares": 2.721619999730906,
-    "avg_price": 1074.5999755859375,
+   "ALKEM": {
+    "shares": 0.5566782880985208,
+    "avg_price": 5300.000000000001,
     "bought": "2026-12-28",
-    "rank": 251,
-    "last_price": 1061.4000244140625,
-    "last_date": "2026-12-31",
-    "anchor_price": 1036.0,
-    "anchor_date": "2026-12-30"
+    "rank": 206,
+    "last_price": 5275.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 5304.5,
+    "anchor_date": "2026-12-31"
    },
-   "GRSE": {
-    "shares": 1.3603036210535029,
-    "avg_price": 2150.0,
+   "CGPOWER": {
+    "shares": 3.9059971230848753,
+    "avg_price": 777.0552916753454,
     "bought": "2026-12-28",
-    "rank": 252,
-    "last_price": 2110.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 2117.699951171875,
-    "anchor_date": "2026-12-30"
+    "rank": 211,
+    "last_price": 749.9,
+    "last_date": "2027-01-01",
+    "anchor_price": 762.0,
+    "anchor_date": "2026-12-31"
    },
-   "M&MFIN": {
-    "shares": 11.44902258839176,
-    "avg_price": 255.44999694824222,
+   "BLUESTARCO": {
+    "shares": 1.905324460395325,
+    "avg_price": 1606.1253302056293,
     "bought": "2026-12-28",
-    "rank": 253,
-    "last_price": 263.04998779296875,
-    "last_date": "2026-12-31",
-    "anchor_price": 265.5,
-    "anchor_date": "2026-12-30"
+    "rank": 204,
+    "last_price": 1549.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 1567.0,
+    "anchor_date": "2026-12-31"
    },
-   "HDFCLIFE": {
-    "shares": 5.01526650573952,
-    "avg_price": 583.1500244140625,
+   "PINELABS": {
+    "shares": 19.059398752727137,
+    "avg_price": 157.75543298467187,
     "bought": "2026-12-28",
-    "rank": 254,
-    "last_price": 581.85,
-    "last_date": "2026-12-31",
-    "anchor_price": 578.0499877929688,
-    "anchor_date": "2026-12-30"
+    "rank": 221,
+    "last_price": 157.04,
+    "last_date": "2027-01-01",
+    "anchor_price": 155.55999755859375,
+    "anchor_date": "2026-12-31"
    },
-   "TATAELXSI": {
-    "shares": 0.780948674303079,
-    "avg_price": 3745.0,
+   "NATIONALUM": {
+    "shares": 10.4958908819714,
+    "avg_price": 289.0916096460401,
     "bought": "2026-12-28",
-    "rank": 255,
-    "last_price": 3676.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 3648.89990234375,
-    "anchor_date": "2026-12-30"
+    "rank": 213,
+    "last_price": 280.3,
+    "last_date": "2027-01-01",
+    "anchor_price": 283.6000061035156,
+    "anchor_date": "2026-12-31"
    },
-   "GMRAIRPORT": {
-    "shares": 31.703553227805216,
-    "avg_price": 92.25,
+   "LTM": {
+    "shares": 0.7178576464530805,
+    "avg_price": 4108.016484749106,
     "bought": "2026-12-28",
-    "rank": 256,
-    "last_price": 91.8,
-    "last_date": "2026-12-31",
-    "anchor_price": 91.22000122070312,
-    "anchor_date": "2026-12-30"
+    "rank": 175,
+    "last_price": 4078.1,
+    "last_date": "2027-01-01",
+    "anchor_price": 4104.0,
+    "anchor_date": "2026-12-31"
    },
-   "IFCI": {
-    "shares": 58.2136283350993,
-    "avg_price": 50.2400016784668,
+   "AUBANK": {
+    "shares": 3.0829623060837625,
+    "avg_price": 952.4181356431912,
     "bought": "2026-12-28",
-    "rank": 257,
-    "last_price": 47.09000015258789,
-    "last_date": "2026-12-31",
-    "anchor_price": 46.290000915527344,
-    "anchor_date": "2026-12-30"
+    "rank": 198,
+    "last_price": 968.8,
+    "last_date": "2027-01-01",
+    "anchor_price": 965.5,
+    "anchor_date": "2026-12-31"
    },
-   "TENNIND": {
-    "shares": 6.396178863346159,
-    "avg_price": 457.25,
+   "INFY": {
+    "shares": 2.7065360305679858,
+    "avg_price": 1090.0008634039007,
     "bought": "2026-12-28",
-    "rank": 258,
-    "last_price": 522.6,
-    "last_date": "2026-12-31",
-    "anchor_price": 519.3499755859375,
-    "anchor_date": "2026-12-30"
+    "rank": 202,
+    "last_price": 1074.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 1086.4000244140625,
+    "anchor_date": "2026-12-31"
    },
-   "RRKABEL": {
-    "shares": 1.8831065811855727,
-    "avg_price": 1553.0999755859375,
+   "LICI": {
+    "shares": 7.5651151972363095,
+    "avg_price": 401.0731468423645,
     "bought": "2026-12-28",
-    "rank": 259,
-    "last_price": 1573.5,
-    "last_date": "2026-12-31",
-    "anchor_price": 1491.5999755859375,
-    "anchor_date": "2026-12-30"
+    "rank": 234,
+    "last_price": 390.9,
+    "last_date": "2027-01-01",
+    "anchor_price": 390.25,
+    "anchor_date": "2026-12-31"
    },
-   "ICICIGI": {
-    "shares": 1.7586607247534762,
-    "avg_price": 1663.0,
+   "ONGC": {
+    "shares": 13.575644995730734,
+    "avg_price": 216.434135266802,
     "bought": "2026-12-28",
-    "rank": 260,
-    "last_price": 1733.300048828125,
-    "last_date": "2026-12-31",
-    "anchor_price": 1683.0999755859375,
-    "anchor_date": "2026-12-30"
+    "rank": 193,
+    "last_price": 216.65,
+    "last_date": "2027-01-01",
+    "anchor_price": 217.3300018310547,
+    "anchor_date": "2026-12-31"
    },
-   "GICRE": {
-    "shares": 9.125281701294949,
-    "avg_price": 320.5,
+   "TATATECH": {
+    "shares": 4.498238949416315,
+    "avg_price": 654.9569349232002,
     "bought": "2026-12-28",
-    "rank": 261,
-    "last_price": 313.6499938964844,
-    "last_date": "2026-12-31",
-    "anchor_price": 313.29998779296875,
-    "anchor_date": "2026-12-30"
+    "rank": 177,
+    "last_price": 658.1,
+    "last_date": "2027-01-01",
+    "anchor_price": 657.9000244140625,
+    "anchor_date": "2026-12-31"
    },
-   "KAYNES": {
-    "shares": 1.0851338818084313,
-    "avg_price": 2695.199951171875,
+   "AVANTIFEED": {
+    "shares": 4.034176422946825,
+    "avg_price": 787.668932614935,
     "bought": "2026-12-28",
-    "rank": 262,
-    "last_price": 2311.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 2328.0,
-    "anchor_date": "2026-12-30"
+    "rank": 236,
+    "last_price": 756.25,
+    "last_date": "2027-01-01",
+    "anchor_price": 731.3499755859375,
+    "anchor_date": "2026-12-31"
    },
-   "TITAGARH": {
-    "shares": 4.107370037783618,
-    "avg_price": 712.0499877929688,
+   "CARTRADE": {
+    "shares": 1.2594531404943912,
+    "avg_price": 2338.3297275397217,
     "bought": "2026-12-28",
-    "rank": 263,
-    "last_price": 722.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 690.5999755859375,
-    "anchor_date": "2026-12-30"
+    "rank": 225,
+    "last_price": 2373.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 2342.60009765625,
+    "anchor_date": "2026-12-31"
    },
-   "SRF": {
-    "shares": 1.2035608169814942,
-    "avg_price": 2430.0,
+   "LUPIN": {
+    "shares": 1.394062997033718,
+    "avg_price": 2118.974152697906,
     "bought": "2026-12-28",
-    "rank": 264,
-    "last_price": 2480.199951171875,
-    "last_date": "2026-12-31",
-    "anchor_price": 2457.0,
-    "anchor_date": "2026-12-30"
+    "rank": 238,
+    "last_price": 2111.2,
+    "last_date": "2027-01-01",
+    "anchor_price": 2114.199951171875,
+    "anchor_date": "2026-12-31"
    },
-   "RELIANCE": {
-    "shares": 2.3816390759487223,
-    "avg_price": 1228.0,
+   "CAMS": {
+    "shares": 4.245172556722533,
+    "avg_price": 716.9761162243102,
+    "bought": "2026-12-28",
+    "rank": 230,
+    "last_price": 701.45,
+    "last_date": "2027-01-01",
+    "anchor_price": 699.0999755859375,
+    "anchor_date": "2026-12-31"
+   },
+   "WIPRO": {
+    "shares": 15.910240114981454,
+    "avg_price": 181.94000244140625,
+    "bought": "2026-12-28",
+    "rank": 207,
+    "last_price": 184.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 185.25999450683594,
+    "anchor_date": "2026-12-31"
+   },
+   "BHARTIHEXA": {
+    "shares": 2.0632132356099024,
+    "avg_price": 1462.9206225349706,
+    "bought": "2026-12-28",
+    "rank": 223,
+    "last_price": 1449.7,
+    "last_date": "2027-01-01",
+    "anchor_price": 1442.9000244140625,
+    "anchor_date": "2026-12-31"
+   },
+   "HBLENGINE": {
+    "shares": 4.016875325966182,
+    "avg_price": 724.0,
+    "bought": "2026-12-28",
+    "rank": 217,
+    "last_price": 743.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 738.4000244140625,
+    "anchor_date": "2026-12-31"
+   },
+   "ASHOKLEY": {
+    "shares": 22.267131523940837,
+    "avg_price": 139.98746906600957,
     "bought": "2026-12-28",
     "rank": 265,
-    "last_price": 1231.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 1220.699951171875,
-    "anchor_date": "2026-12-30"
+    "last_price": 134.47,
+    "last_date": "2027-01-01",
+    "anchor_price": 133.44000244140625,
+    "anchor_date": "2026-12-31"
    },
-   "TATAINVEST": {
-    "shares": 5.076641050523282,
-    "avg_price": 576.0999755859375,
+   "APLAPOLLO": {
+    "shares": 1.8864417691318163,
+    "avg_price": 1600.7749418785136,
+    "bought": "2026-12-28",
+    "rank": 235,
+    "last_price": 1538.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 1570.0,
+    "anchor_date": "2026-12-31"
+   },
+   "INDUSTOWER": {
+    "shares": 8.230980407092094,
+    "avg_price": 362.90376725332646,
+    "bought": "2026-12-28",
+    "rank": 220,
+    "last_price": 355.3,
+    "last_date": "2027-01-01",
+    "anchor_price": 358.1000061035156,
+    "anchor_date": "2026-12-31"
+   },
+   "CANBK": {
+    "shares": 24.586624391018006,
+    "avg_price": 122.42761228978738,
+    "bought": "2026-12-28",
+    "rank": 229,
+    "last_price": 120.53,
+    "last_date": "2027-01-01",
+    "anchor_price": 120.47000122070312,
+    "anchor_date": "2026-12-31"
+   },
+   "HINDCOPPER": {
+    "shares": 7.9536188891283475,
+    "avg_price": 374.9697861068728,
+    "bought": "2026-12-28",
+    "rank": 240,
+    "last_price": 373.95,
+    "last_date": "2027-01-01",
+    "anchor_price": 372.1000061035156,
+    "anchor_date": "2026-12-31"
+   },
+   "LTF": {
+    "shares": 11.371728375109505,
+    "avg_price": 263.93041625198805,
+    "bought": "2026-12-28",
+    "rank": 250,
+    "last_price": 264.8,
+    "last_date": "2027-01-01",
+    "anchor_price": 261.75,
+    "anchor_date": "2026-12-31"
+   },
+   "MARUTI": {
+    "shares": 0.22910350418715333,
+    "avg_price": 13249.497053589865,
     "bought": "2026-12-28",
     "rank": 266,
-    "last_price": 557.2999877929688,
-    "last_date": "2026-12-31",
-    "anchor_price": 551.5999755859375,
-    "anchor_date": "2026-12-30"
+    "last_price": 13000.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 12878.0,
+    "anchor_date": "2026-12-31"
    },
-   "LEMONTREE": {
-    "shares": 25.927772217550974,
-    "avg_price": 112.8000030517578,
+   "IIFL": {
+    "shares": 6.411811207045878,
+    "avg_price": 474.50323917429176,
     "bought": "2026-12-28",
-    "rank": 267,
-    "last_price": 113.05999755859375,
-    "last_date": "2026-12-31",
-    "anchor_price": 113.8499984741211,
-    "anchor_date": "2026-12-30"
+    "rank": 219,
+    "last_price": 452.55,
+    "last_date": "2027-01-01",
+    "anchor_price": 464.1000061035156,
+    "anchor_date": "2026-12-31"
    },
-   "TATASTEEL": {
-    "shares": 18.462551086756832,
-    "avg_price": 158.41000366210938,
+   "ITC": {
+    "shares": 10.001338735329359,
+    "avg_price": 295.642906152076,
     "bought": "2026-12-28",
-    "rank": 268,
-    "last_price": 156.8000030517578,
-    "last_date": "2026-12-31",
-    "anchor_price": 155.07000732421875,
-    "anchor_date": "2026-12-30"
+    "rank": 222,
+    "last_price": 297.25,
+    "last_date": "2027-01-01",
+    "anchor_price": 296.29998779296875,
+    "anchor_date": "2026-12-31"
    },
-   "BDL": {
-    "shares": 2.6227718135571214,
-    "avg_price": 1115.0999755859375,
+   "IREDA": {
+    "shares": 25.835332109651144,
+    "avg_price": 115.0363616596862,
     "bought": "2026-12-28",
-    "rank": 269,
-    "last_price": 1070.699951171875,
-    "last_date": "2026-12-31",
-    "anchor_price": 1076.699951171875,
-    "anchor_date": "2026-12-30"
+    "rank": 239,
+    "last_price": 113.87,
+    "last_date": "2027-01-01",
+    "anchor_price": 114.16000366210938,
+    "anchor_date": "2026-12-31"
    },
-   "VOLTAS": {
-    "shares": 2.5907101798345917,
-    "avg_price": 1128.9000244140625,
+   "VEDL": {
+    "shares": 13.036386209447512,
+    "avg_price": 221.35000610351562,
     "bought": "2026-12-28",
-    "rank": 270,
-    "last_price": 1074.4000244140625,
-    "last_date": "2026-12-31",
-    "anchor_price": 1109.800048828125,
-    "anchor_date": "2026-12-30"
+    "rank": 228,
+    "last_price": 225.06,
+    "last_date": "2027-01-01",
+    "anchor_price": 229.0,
+    "anchor_date": "2026-12-31"
    },
-   "POLICYBZR": {
-    "shares": 2.3937245607987796,
-    "avg_price": 1221.800048828125,
+   "SBILIFE": {
+    "shares": 1.7189436768364954,
+    "avg_price": 1740.9223964861783,
     "bought": "2026-12-28",
-    "rank": 271,
-    "last_price": 1266.5,
-    "last_date": "2026-12-31",
-    "anchor_price": 1272.0,
-    "anchor_date": "2026-12-30"
+    "rank": 231,
+    "last_price": 1677.7,
+    "last_date": "2027-01-01",
+    "anchor_price": 1725.0,
+    "anchor_date": "2026-12-31"
    },
-   "DABUR": {
-    "shares": 7.735130224949862,
-    "avg_price": 378.1000061035156,
+   "NTPC": {
+    "shares": 9.396162187650193,
+    "avg_price": 315.97000225161753,
     "bought": "2026-12-28",
-    "rank": 272,
-    "last_price": 376.95001220703125,
-    "last_date": "2026-12-31",
-    "anchor_price": 365.0,
-    "anchor_date": "2026-12-30"
+    "rank": 218,
+    "last_price": 315.9,
+    "last_date": "2027-01-01",
+    "anchor_price": 316.0,
+    "anchor_date": "2026-12-31"
    },
-   "VBL": {
-    "shares": 6.993430654940231,
-    "avg_price": 418.20001220703125,
+   "JUBLFOOD": {
+    "shares": 7.357593333970476,
+    "avg_price": 412.0350209734908,
     "bought": "2026-12-28",
-    "rank": 273,
-    "last_price": 415.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 410.04998779296875,
-    "anchor_date": "2026-12-30"
+    "rank": 245,
+    "last_price": 394.6,
+    "last_date": "2027-01-01",
+    "anchor_price": 404.54998779296875,
+    "anchor_date": "2026-12-31"
    },
-   "CROMPTON": {
-    "shares": 13.540059191041811,
-    "avg_price": 216.0,
+   "TATACHEM": {
+    "shares": 4.663550030699692,
+    "avg_price": 638.1037447003222,
     "bought": "2026-12-28",
-    "rank": 274,
-    "last_price": 213.1699981689453,
-    "last_date": "2026-12-31",
-    "anchor_price": 210.38999938964844,
-    "anchor_date": "2026-12-30"
+    "rank": 232,
+    "last_price": 626.35,
+    "last_date": "2027-01-01",
+    "anchor_price": 638.25,
+    "anchor_date": "2026-12-31"
    },
-   "TEJASNET": {
-    "shares": 7.470377484712723,
-    "avg_price": 391.5,
+   "JSWENERGY": {
+    "shares": 6.0707714545723475,
+    "avg_price": 475.95001220703125,
     "bought": "2026-12-28",
-    "rank": 275,
-    "last_price": 402.29998779296875,
-    "last_date": "2026-12-31",
-    "anchor_price": 386.20001220703125,
-    "anchor_date": "2026-12-30"
+    "rank": 227,
+    "last_price": 485.55,
+    "last_date": "2027-01-01",
+    "anchor_price": 487.6000061035156,
+    "anchor_date": "2026-12-31"
    },
-   "ANANTRAJ": {
-    "shares": 7.1072971695383504,
-    "avg_price": 411.5,
+   "BPCL": {
+    "shares": 10.07648540615492,
+    "avg_price": 291.8053156938215,
     "bought": "2026-12-28",
-    "rank": 276,
-    "last_price": 386.8999938964844,
-    "last_date": "2026-12-31",
-    "anchor_price": 387.75,
-    "anchor_date": "2026-12-30"
+    "rank": 226,
+    "last_price": 288.8,
+    "last_date": "2027-01-01",
+    "anchor_price": 295.0,
+    "anchor_date": "2026-12-31"
    },
-   "BSOFT": {
-    "shares": 11.026023695626884,
-    "avg_price": 265.25,
+   "BANDHANBNK": {
+    "shares": 20.029836571094098,
+    "avg_price": 151.90796812648784,
+    "bought": "2026-12-28",
+    "rank": 246,
+    "last_price": 148.05,
+    "last_date": "2027-01-01",
+    "anchor_price": 148.5,
+    "anchor_date": "2026-12-31"
+   },
+   "TATACOMM": {
+    "shares": 1.7915927416335686,
+    "avg_price": 1713.1775454032447,
+    "bought": "2026-12-28",
+    "rank": 244,
+    "last_price": 1675.8,
+    "last_date": "2027-01-01",
+    "anchor_price": 1661.9000244140625,
+    "anchor_date": "2026-12-31"
+   },
+   "ASIANPAINT": {
+    "shares": 1.2111637631043353,
+    "avg_price": 2464.408775819429,
+    "bought": "2026-12-28",
+    "rank": 243,
+    "last_price": 2451.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 2451.10009765625,
+    "anchor_date": "2026-12-31"
+   },
+   "ONESOURCE": {
+    "shares": 2.14589783033105,
+    "avg_price": 1325.300048828125,
+    "bought": "2026-12-28",
+    "rank": 249,
+    "last_price": 1382.2,
+    "last_date": "2027-01-01",
+    "anchor_price": 1378.199951171875,
+    "anchor_date": "2026-12-31"
+   },
+   "ADANIENT": {
+    "shares": 1.3131542313166105,
+    "avg_price": 2289.482947987621,
+    "bought": "2026-12-28",
+    "rank": 256,
+    "last_price": 2237.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 2248.5,
+    "anchor_date": "2026-12-31"
+   },
+   "HEXT": {
+    "shares": 6.518769171281839,
+    "avg_price": 468.28843838391424,
     "bought": "2026-12-28",
     "rank": 277,
-    "last_price": 261.3999938964844,
-    "last_date": "2026-12-31",
-    "anchor_price": 259.75,
-    "anchor_date": "2026-12-30"
+    "last_price": 456.9,
+    "last_date": "2027-01-01",
+    "anchor_price": 453.54998779296875,
+    "anchor_date": "2026-12-31"
    },
-   "MFSL": {
-    "shares": 2.0742218335212987,
-    "avg_price": 1410.0,
-    "bought": "2026-12-28",
-    "rank": 278,
-    "last_price": 1407.4,
-    "last_date": "2026-12-31",
-    "anchor_price": 1417.199951171875,
-    "anchor_date": "2026-12-30"
-   },
-   "IEX": {
-    "shares": 27.28729965420422,
-    "avg_price": 107.18000030517578,
-    "bought": "2026-12-28",
-    "rank": 279,
-    "last_price": 105.91,
-    "last_date": "2026-12-31",
-    "anchor_price": 104.2699966430664,
-    "anchor_date": "2026-12-30"
-   },
-   "TORNTPOWER": {
-    "shares": 2.5387610983203395,
-    "avg_price": 1152.0,
-    "bought": "2026-12-28",
-    "rank": 280,
-    "last_price": 1254.5,
-    "last_date": "2026-12-31",
-    "anchor_price": 1212.0,
-    "anchor_date": "2026-12-30"
-   },
-   "CUMMINSIND": {
-    "shares": 0.6930949237848494,
-    "avg_price": 4219.7001953125,
-    "bought": "2026-12-28",
-    "rank": 281,
-    "last_price": 4212.8,
-    "last_date": "2026-12-31",
-    "anchor_price": 4100.0,
-    "anchor_date": "2026-12-30"
-   },
-   "TRITURBINE": {
-    "shares": 5.936573270067997,
-    "avg_price": 492.6499938964844,
-    "bought": "2026-12-28",
-    "rank": 282,
-    "last_price": 472.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 471.29998779296875,
-    "anchor_date": "2026-12-30"
-   },
-   "JWL": {
-    "shares": 14.884486251219432,
-    "avg_price": 196.49000549316406,
-    "bought": "2026-12-28",
-    "rank": 283,
-    "last_price": 187.14999389648438,
-    "last_date": "2026-12-31",
-    "anchor_price": 182.2100067138672,
-    "anchor_date": "2026-12-30"
-   },
-   "SUPREMEIND": {
-    "shares": 1.0127265085924388,
-    "avg_price": 2887.89990234375,
+   "MANAPPURAM": {
+    "shares": 12.405478396006224,
+    "avg_price": 255.41530021000753,
     "bought": "2026-12-28",
     "rank": 284,
-    "last_price": 2896.4,
-    "last_date": "2026-12-31",
-    "anchor_price": 2887.60009765625,
-    "anchor_date": "2026-12-30"
+    "last_price": 242.95,
+    "last_date": "2027-01-01",
+    "anchor_price": 238.0,
+    "anchor_date": "2026-12-31"
    },
-   "NLCINDIA": {
-    "shares": 13.293876296659231,
-    "avg_price": 220.0,
+   "SCI": {
+    "shares": 13.887479062942626,
+    "avg_price": 216.8752262546679,
     "bought": "2026-12-28",
-    "rank": 285,
-    "last_price": 208.66000366210938,
-    "last_date": "2026-12-31",
-    "anchor_price": 206.25,
-    "anchor_date": "2026-12-30"
+    "rank": 242,
+    "last_price": 213.02,
+    "last_date": "2027-01-01",
+    "anchor_price": 213.02000427246094,
+    "anchor_date": "2026-12-31"
    },
-   "CONCOR": {
-    "shares": 7.3446828116731755,
-    "avg_price": 398.20001220703125,
+   "HYUNDAI": {
+    "shares": 1.6166547544778964,
+    "avg_price": 1826.9803797574732,
+    "bought": "2026-12-28",
+    "rank": 241,
+    "last_price": 1820.1,
+    "last_date": "2027-01-01",
+    "anchor_price": 1818.0,
+    "anchor_date": "2026-12-31"
+   },
+   "ADANIGREEN": {
+    "shares": 2.7963178152991763,
+    "avg_price": 1074.0790742878323,
+    "bought": "2026-12-28",
+    "rank": 247,
+    "last_price": 1063.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 1061.4000244140625,
+    "anchor_date": "2026-12-31"
+   },
+   "GRSE": {
+    "shares": 1.3982914345602657,
+    "avg_price": 2148.913307696297,
+    "bought": "2026-12-28",
+    "rank": 259,
+    "last_price": 2101.6,
+    "last_date": "2027-01-01",
+    "anchor_price": 2110.0,
+    "anchor_date": "2026-12-31"
+   },
+   "M&MFIN": {
+    "shares": 11.30419512230713,
+    "avg_price": 255.44999694824222,
+    "bought": "2026-12-28",
+    "rank": 274,
+    "last_price": 268.7,
+    "last_date": "2027-01-01",
+    "anchor_price": 263.04998779296875,
+    "anchor_date": "2026-12-31"
+   },
+   "HDFCLIFE": {
+    "shares": 5.079443792583559,
+    "avg_price": 583.1209642782294,
+    "bought": "2026-12-28",
+    "rank": 233,
+    "last_price": 575.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 581.8499755859375,
+    "anchor_date": "2026-12-31"
+   },
+   "TATAELXSI": {
+    "shares": 0.8017377518810219,
+    "avg_price": 3743.3145485672894,
+    "bought": "2026-12-28",
+    "rank": 252,
+    "last_price": 3676.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 3676.0,
+    "anchor_date": "2026-12-31"
+   },
+   "GMRAIRPORT": {
+    "shares": 32.421922273869896,
+    "avg_price": 92.22230388439046,
+    "bought": "2026-12-28",
+    "rank": 263,
+    "last_price": 90.5,
+    "last_date": "2027-01-01",
+    "anchor_price": 91.80000305175781,
+    "anchor_date": "2026-12-31"
+   },
+   "TENNIND": {
+    "shares": 5.673836397927232,
+    "avg_price": 457.25,
+    "bought": "2026-12-28",
+    "rank": 186,
+    "last_price": 516.35,
+    "last_date": "2027-01-01",
+    "anchor_price": 522.5999755859375,
+    "anchor_date": "2026-12-31"
+   },
+   "RRKABEL": {
+    "shares": 1.8770803708628074,
+    "avg_price": 1553.0999755859375,
+    "bought": "2026-12-28",
+    "rank": 262,
+    "last_price": 1565.4,
+    "last_date": "2027-01-01",
+    "anchor_price": 1573.5,
+    "anchor_date": "2026-12-31"
+   },
+   "ICICIGI": {
+    "shares": 1.6997320698940896,
+    "avg_price": 1663.0,
+    "bought": "2026-12-28",
+    "rank": 197,
+    "last_price": 1726.7,
+    "last_date": "2027-01-01",
+    "anchor_price": 1733.300048828125,
+    "anchor_date": "2026-12-31"
+   },
+   "KAYNES": {
+    "shares": 1.2744136006747704,
+    "avg_price": 2638.7463698064307,
     "bought": "2026-12-28",
     "rank": 286,
-    "last_price": 392.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 385.20001220703125,
-    "anchor_date": "2026-12-30"
+    "last_price": 2363.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 2311.0,
+    "anchor_date": "2026-12-31"
    },
-   "UBL": {
-    "shares": 2.413876563385246,
-    "avg_price": 1211.5999755859375,
+   "TITAGARH": {
+    "shares": 4.086419566374184,
+    "avg_price": 712.0499877929688,
+    "bought": "2026-12-28",
+    "rank": 251,
+    "last_price": 725.55,
+    "last_date": "2027-01-01",
+    "anchor_price": 722.0,
+    "anchor_date": "2026-12-31"
+   },
+   "SRF": {
+    "shares": 1.199347531269171,
+    "avg_price": 2430.0,
+    "bought": "2026-12-28",
+    "rank": 253,
+    "last_price": 2493.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 2480.199951171875,
+    "anchor_date": "2026-12-31"
+   },
+   "RELIANCE": {
+    "shares": 2.408485654630335,
+    "avg_price": 1227.966560010067,
+    "bought": "2026-12-28",
+    "rank": 261,
+    "last_price": 1230.7,
+    "last_date": "2027-01-01",
+    "anchor_price": 1231.0,
+    "anchor_date": "2026-12-31"
+   },
+   "TATAINVEST": {
+    "shares": 5.2969388275083675,
+    "avg_price": 575.3056144843518,
+    "bought": "2026-12-28",
+    "rank": 269,
+    "last_price": 559.15,
+    "last_date": "2027-01-01",
+    "anchor_price": 557.2999877929688,
+    "anchor_date": "2026-12-31"
+   },
+   "LEMONTREE": {
+    "shares": 26.249065186140218,
+    "avg_price": 112.79510694719055,
+    "bought": "2026-12-28",
+    "rank": 258,
+    "last_price": 113.86,
+    "last_date": "2027-01-01",
+    "anchor_price": 113.05999755859375,
+    "anchor_date": "2026-12-31"
+   },
+   "TATASTEEL": {
+    "shares": 18.912787993090774,
+    "avg_price": 158.35263123275215,
+    "bought": "2026-12-28",
+    "rank": 257,
+    "last_price": 155.2,
+    "last_date": "2027-01-01",
+    "anchor_price": 156.8000030517578,
+    "anchor_date": "2026-12-31"
+   },
+   "BDL": {
+    "shares": 2.781292351925114,
+    "avg_price": 1112.0051332342177,
+    "bought": "2026-12-28",
+    "rank": 280,
+    "last_price": 1067.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 1070.699951171875,
+    "anchor_date": "2026-12-31"
+   },
+   "VOLTAS": {
+    "shares": 2.747108870504805,
+    "avg_price": 1125.7744504594546,
+    "bought": "2026-12-28",
+    "rank": 270,
+    "last_price": 1076.3,
+    "last_date": "2027-01-01",
+    "anchor_price": 1074.4000244140625,
+    "anchor_date": "2026-12-31"
+   },
+   "POLICYBZR": {
+    "shares": 2.3358363763139587,
+    "avg_price": 1221.800048828125,
+    "bought": "2026-12-28",
+    "rank": 260,
+    "last_price": 1276.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 1266.5,
+    "anchor_date": "2026-12-31"
+   },
+   "DABUR": {
+    "shares": 7.929037696646494,
+    "avg_price": 377.9532737939708,
+    "bought": "2026-12-28",
+    "rank": 268,
+    "last_price": 372.2,
+    "last_date": "2027-01-01",
+    "anchor_price": 376.95001220703125,
+    "anchor_date": "2026-12-31"
+   },
+   "VBL": {
+    "shares": 7.143813382378113,
+    "avg_price": 418.09054797881765,
+    "bought": "2026-12-28",
+    "rank": 272,
+    "last_price": 404.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 415.0,
+    "anchor_date": "2026-12-31"
+   },
+   "CROMPTON": {
+    "shares": 13.858125537445563,
+    "avg_price": 215.9288499969792,
+    "bought": "2026-12-28",
+    "rank": 275,
+    "last_price": 220.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 213.1699981689453,
+    "anchor_date": "2026-12-31"
+   },
+   "TEJASNET": {
+    "shares": 7.4504922397024265,
+    "avg_price": 391.5,
+    "bought": "2026-12-28",
+    "rank": 255,
+    "last_price": 398.35,
+    "last_date": "2027-01-01",
+    "anchor_price": 402.29998779296875,
+    "anchor_date": "2026-12-31"
+   },
+   "ANANTRAJ": {
+    "shares": 7.648463841664706,
+    "avg_price": 409.67806005287713,
     "bought": "2026-12-28",
     "rank": 287,
-    "last_price": 1234.5999755859375,
-    "last_date": "2026-12-31",
-    "anchor_price": 1210.199951171875,
-    "anchor_date": "2026-12-30"
+    "last_price": 386.45,
+    "last_date": "2027-01-01",
+    "anchor_price": 386.8999938964844,
+    "anchor_date": "2026-12-31"
    },
-   "RECLTD": {
-    "shares": 10.450786926848275,
-    "avg_price": 279.8500061035156,
+   "BSOFT": {
+    "shares": 11.347672795854464,
+    "avg_price": 265.10118906699427,
     "bought": "2026-12-28",
-    "rank": 288,
-    "last_price": 277.5,
-    "last_date": "2026-12-31",
-    "anchor_price": 275.0,
-    "anchor_date": "2026-12-30"
+    "rank": 264,
+    "last_price": 260.6,
+    "last_date": "2027-01-01",
+    "anchor_price": 261.3999938964844,
+    "anchor_date": "2026-12-31"
    },
-   "POLYCAB": {
-    "shares": 0.41279502967749204,
-    "avg_price": 7085.0,
+   "MFSL": {
+    "shares": 2.122586278361267,
+    "avg_price": 1409.5442875954393,
     "bought": "2026-12-28",
-    "rank": 289,
-    "last_price": 7300.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 6749.5,
-    "anchor_date": "2026-12-30"
+    "rank": 254,
+    "last_price": 1393.3,
+    "last_date": "2027-01-01",
+    "anchor_price": 1407.4000244140625,
+    "anchor_date": "2026-12-31"
    },
-   "BAJAJHFL": {
-    "shares": 37.66455541266556,
-    "avg_price": 77.6500015258789,
+   "IEX": {
+    "shares": 28.09899930402058,
+    "avg_price": 107.11702633712925,
     "bought": "2026-12-28",
-    "rank": 290,
-    "last_price": 77.36000061035156,
-    "last_date": "2026-12-31",
-    "anchor_price": 77.91999816894531,
-    "anchor_date": "2026-12-30"
+    "rank": 276,
+    "last_price": 105.03,
+    "last_date": "2027-01-01",
+    "anchor_price": 105.91000366210938,
+    "anchor_date": "2026-12-31"
    },
-   "ATGL": {
-    "shares": 5.944416230213478,
-    "avg_price": 492.0,
+   "TORNTPOWER": {
+    "shares": 2.3569219738953193,
+    "avg_price": 1152.0,
     "bought": "2026-12-28",
-    "rank": 291,
-    "last_price": 454.20001220703125,
-    "last_date": "2026-12-31",
-    "anchor_price": 442.25,
-    "anchor_date": "2026-12-30"
+    "rank": 216,
+    "last_price": 1226.3,
+    "last_date": "2027-01-01",
+    "anchor_price": 1254.5,
+    "anchor_date": "2026-12-31"
    },
-   "BRITANNIA": {
-    "shares": 0.6241256477304804,
-    "avg_price": 4686.0,
+   "CUMMINSIND": {
+    "shares": 0.7003406112139576,
+    "avg_price": 4219.628806251757,
     "bought": "2026-12-28",
-    "rank": 292,
-    "last_price": 4594.4,
-    "last_date": "2026-12-31",
-    "anchor_price": 4519.89990234375,
-    "anchor_date": "2026-12-30"
+    "rank": 267,
+    "last_price": 4191.9,
+    "last_date": "2027-01-01",
+    "anchor_price": 4212.7998046875,
+    "anchor_date": "2026-12-31"
    },
-   "ICICILIFE": {
-    "shares": 6.542847394328929,
-    "avg_price": 447.0,
+   "TRITURBINE": {
+    "shares": 6.250836709580849,
+    "avg_price": 491.61180678500824,
     "bought": "2026-12-28",
-    "rank": 293,
-    "last_price": 435.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 436.0,
-    "anchor_date": "2026-12-30"
+    "rank": 281,
+    "last_price": 462.5,
+    "last_date": "2027-01-01",
+    "anchor_price": 472.0,
+    "anchor_date": "2026-12-31"
    },
-   "SWIGGY": {
-    "shares": 14.175323194270373,
-    "avg_price": 206.32000732421875,
+   "SUPREMEIND": {
+    "shares": 1.020897898588983,
+    "avg_price": 2887.9167117788597,
     "bought": "2026-12-28",
-    "rank": 294,
-    "last_price": 202.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 202.4600067138672,
-    "anchor_date": "2026-12-30"
+    "rank": 237,
+    "last_price": 2875.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 2896.39990234375,
+    "anchor_date": "2026-12-31"
    },
-   "PFC": {
-    "shares": 9.595317921244675,
-    "avg_price": 304.79998779296875,
+   "NLCINDIA": {
+    "shares": 14.253115588995945,
+    "avg_price": 219.1250957923891,
     "bought": "2026-12-28",
     "rank": 295,
-    "last_price": 308.6000061035156,
-    "last_date": "2026-12-31",
-    "anchor_price": 304.6000061035156,
-    "anchor_date": "2026-12-30"
+    "last_price": 209.82,
+    "last_date": "2027-01-01",
+    "anchor_price": 208.66000366210938,
+    "anchor_date": "2026-12-31"
    },
-   "OLECTRA": {
-    "shares": 2.9541947325909406,
-    "avg_price": 990.0,
+   "CONCOR": {
+    "shares": 7.63263465766954,
+    "avg_price": 397.76049915926285,
     "bought": "2026-12-28",
-    "rank": 296,
-    "last_price": 955.0999755859375,
-    "last_date": "2026-12-31",
-    "anchor_price": 962.5,
-    "anchor_date": "2026-12-30"
+    "rank": 292,
+    "last_price": 387.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 392.0,
+    "anchor_date": "2026-12-31"
    },
-   "FIRSTCRY": {
-    "shares": 17.017646775737717,
-    "avg_price": 171.86000061035156,
+   "UBL": {
+    "shares": 2.4065211475710937,
+    "avg_price": 1211.5999755859375,
     "bought": "2026-12-28",
-    "rank": 297,
-    "last_price": 161.97000122070312,
-    "last_date": "2026-12-31",
-    "anchor_price": 159.5500030517578,
-    "anchor_date": "2026-12-30"
+    "rank": 271,
+    "last_price": 1239.2,
+    "last_date": "2027-01-01",
+    "anchor_price": 1234.5999755859375,
+    "anchor_date": "2026-12-31"
    },
-   "NMDC": {
-    "shares": 44.92554306936973,
-    "avg_price": 65.0999984741211,
+   "RECLTD": {
+    "shares": 10.724808894664342,
+    "avg_price": 279.7286420743373,
     "bought": "2026-12-28",
-    "rank": 298,
-    "last_price": 63.790000915527344,
-    "last_date": "2026-12-31",
-    "anchor_price": 62.560001373291016,
-    "anchor_date": "2026-12-30"
+    "rank": 294,
+    "last_price": 279.3,
+    "last_date": "2027-01-01",
+    "anchor_price": 277.5,
+    "anchor_date": "2026-12-31"
    },
-   "GODFRYPHLP": {
-    "shares": 1.8109305171919696,
-    "avg_price": 1615.0,
+   "POLYCAB": {
+    "shares": 0.40864195663741837,
+    "avg_price": 7085.0,
     "bought": "2026-12-28",
-    "rank": 299,
-    "last_price": 1568.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 1570.9000244140625,
-    "anchor_date": "2026-12-30"
+    "rank": 273,
+    "last_price": 7195.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 7300.0,
+    "anchor_date": "2026-12-31"
    },
-   "DMART": {
-    "shares": 0.8526684505145863,
-    "avg_price": 3430.0,
+   "BAJAJHFL": {
+    "shares": 38.16811030947168,
+    "avg_price": 77.64538392807758,
     "bought": "2026-12-28",
-    "rank": 300,
-    "last_price": 3480.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 3520.0,
-    "anchor_date": "2026-12-30"
+    "rank": 288,
+    "last_price": 77.07,
+    "last_date": "2027-01-01",
+    "anchor_price": 77.36000061035156,
+    "anchor_date": "2026-12-31"
    },
-   "HAVELLS": {
-    "shares": 2.872375515814038,
-    "avg_price": 1018.2000122070312,
-    "bought": "2026-12-28",
-    "rank": 301,
-    "last_price": 1037.800048828125,
-    "last_date": "2026-12-31",
-    "anchor_price": 1015.0,
-    "anchor_date": "2026-12-30"
-   },
-   "MAZDOCK": {
-    "shares": 1.5612302936171907,
-    "avg_price": 1873.300048828125,
+   "ATGL": {
+    "shares": 6.531034702650051,
+    "avg_price": 488.3847392349651,
     "bought": "2026-12-28",
     "rank": 302,
-    "last_price": 1866.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 1876.5,
-    "anchor_date": "2026-12-30"
+    "last_price": 452.15,
+    "last_date": "2027-01-01",
+    "anchor_price": 454.20001220703125,
+    "anchor_date": "2026-12-31"
    },
-   "MUTHOOTFIN": {
-    "shares": 1.1840699535485957,
-    "avg_price": 2470.0,
+   "BRITANNIA": {
+    "shares": 0.6415854666468405,
+    "avg_price": 4683.621535629127,
     "bought": "2026-12-28",
-    "rank": 303,
-    "last_price": 2444.89990234375,
-    "last_date": "2026-12-31",
-    "anchor_price": 2420.0,
-    "anchor_date": "2026-12-30"
+    "rank": 291,
+    "last_price": 4599.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 4594.39990234375,
+    "anchor_date": "2026-12-31"
    },
-   "UPL": {
-    "shares": 6.024001617435697,
-    "avg_price": 485.5,
+   "ICICILIFE": {
+    "shares": 6.782517073384277,
+    "avg_price": 446.5759633013015,
     "bought": "2026-12-28",
-    "rank": 304,
-    "last_price": 473.2,
-    "last_date": "2026-12-31",
-    "anchor_price": 462.75,
-    "anchor_date": "2026-12-30"
+    "rank": 297,
+    "last_price": 434.6,
+    "last_date": "2027-01-01",
+    "anchor_price": 435.0,
+    "anchor_date": "2026-12-31"
    },
-   "SBICARD": {
-    "shares": 5.436157593429426,
-    "avg_price": 538.0,
+   "SWIGGY": {
+    "shares": 14.64579263798541,
+    "avg_price": 206.16356719882936,
     "bought": "2026-12-28",
-    "rank": 305,
-    "last_price": 522.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 520.7000122070312,
-    "anchor_date": "2026-12-30"
+    "rank": 285,
+    "last_price": 188.13,
+    "last_date": "2027-01-01",
+    "anchor_price": 202.0,
+    "anchor_date": "2026-12-31"
    },
-   "JIOFIN": {
-    "shares": 14.405027842433599,
-    "avg_price": 203.02999877929688,
+   "PFC": {
+    "shares": 9.622944967130335,
+    "avg_price": 304.80515554774735,
     "bought": "2026-12-28",
-    "rank": 306,
-    "last_price": 199.88999938964844,
-    "last_date": "2026-12-31",
-    "anchor_price": 197.36000061035156,
-    "anchor_date": "2026-12-30"
+    "rank": 279,
+    "last_price": 310.5,
+    "last_date": "2027-01-01",
+    "anchor_price": 308.6000061035156,
+    "anchor_date": "2026-12-31"
    },
-   "GODREJCP": {
-    "shares": 3.461127556526664,
-    "avg_price": 845.0,
+   "OLECTRA": {
+    "shares": 3.0968772193997696,
+    "avg_price": 988.2814763450644,
     "bought": "2026-12-28",
-    "rank": 307,
-    "last_price": 835.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 840.0,
-    "anchor_date": "2026-12-30"
+    "rank": 290,
+    "last_price": 980.35,
+    "last_date": "2027-01-01",
+    "anchor_price": 955.0999755859375,
+    "anchor_date": "2026-12-31"
    },
-   "ESCORTS": {
-    "shares": 1.2125426141231472,
-    "avg_price": 2412.0,
-    "bought": "2026-12-28",
-    "rank": 308,
-    "last_price": 2481.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 2440.60009765625,
-    "anchor_date": "2026-12-30"
-   },
-   "COLPAL": {
-    "shares": 1.8265381429249712,
-    "avg_price": 1601.199951171875,
+   "FIRSTCRY": {
+    "shares": 18.601569427666355,
+    "avg_price": 170.73176375988507,
     "bought": "2026-12-28",
     "rank": 309,
-    "last_price": 1595.8,
-    "last_date": "2026-12-31",
-    "anchor_price": 1577.4000244140625,
-    "anchor_date": "2026-12-30"
+    "last_price": 157.34,
+    "last_date": "2027-01-01",
+    "anchor_price": 161.97000122070312,
+    "anchor_date": "2026-12-31"
    },
-   "BERGEPAINT": {
-    "shares": 6.857333611406872,
-    "avg_price": 426.5,
+   "NMDC": {
+    "shares": 46.46291223499466,
+    "avg_price": 65.04705757565308,
+    "bought": "2026-12-28",
+    "rank": 303,
+    "last_price": 63.23,
+    "last_date": "2027-01-01",
+    "anchor_price": 63.790000915527344,
+    "anchor_date": "2026-12-31"
+   },
+   "GODFRYPHLP": {
+    "shares": 1.8912787993090774,
+    "avg_price": 1612.6634034505885,
+    "bought": "2026-12-28",
+    "rank": 298,
+    "last_price": 1580.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 1568.0,
+    "anchor_date": "2026-12-31"
+   },
+   "DMART": {
+    "shares": 0.8460641566076397,
+    "avg_price": 3430.0,
+    "bought": "2026-12-28",
+    "rank": 282,
+    "last_price": 3486.5,
+    "last_date": "2027-01-01",
+    "anchor_price": 3480.0,
+    "anchor_date": "2026-12-31"
+   },
+   "HAVELLS": {
+    "shares": 2.8683598356233335,
+    "avg_price": 1018.2000122070312,
+    "bought": "2026-12-28",
+    "rank": 283,
+    "last_price": 1029.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 1037.800048828125,
+    "anchor_date": "2026-12-31"
+   },
+   "MAZDOCK": {
+    "shares": 1.593085813672873,
+    "avg_price": 1872.8741306969057,
+    "bought": "2026-12-28",
+    "rank": 305,
+    "last_price": 1859.1,
+    "last_date": "2027-01-01",
+    "anchor_price": 1866.0,
+    "anchor_date": "2026-12-31"
+   },
+   "MUTHOOTFIN": {
+    "shares": 1.2067548476101928,
+    "avg_price": 2469.528163618258,
+    "bought": "2026-12-28",
+    "rank": 289,
+    "last_price": 2499.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 2444.89990234375,
+    "anchor_date": "2026-12-31"
+   },
+   "UPL": {
+    "shares": 6.277436014728001,
+    "avg_price": 484.87422967771965,
+    "bought": "2026-12-28",
+    "rank": 299,
+    "last_price": 473.05,
+    "last_date": "2027-01-01",
+    "anchor_price": 473.20001220703125,
+    "anchor_date": "2026-12-31"
+   },
+   "SBICARD": {
+    "shares": 5.665664766053117,
+    "avg_price": 537.3012296189002,
     "bought": "2026-12-28",
     "rank": 310,
-    "last_price": 419.35,
-    "last_date": "2026-12-31",
-    "anchor_price": 414.5,
-    "anchor_date": "2026-12-30"
+    "last_price": 519.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 522.0,
+    "anchor_date": "2026-12-31"
+   },
+   "JIOFIN": {
+    "shares": 14.900231942438062,
+    "avg_price": 202.86316084099306,
+    "bought": "2026-12-28",
+    "rank": 307,
+    "last_price": 201.34,
+    "last_date": "2027-01-01",
+    "anchor_price": 199.88999938964844,
+    "anchor_date": "2026-12-31"
+   },
+   "GODREJCP": {
+    "shares": 3.5334070981103722,
+    "avg_price": 844.7954395302415,
+    "bought": "2026-12-28",
+    "rank": 306,
+    "last_price": 841.9,
+    "last_date": "2027-01-01",
+    "anchor_price": 835.0,
+    "anchor_date": "2026-12-31"
+   },
+   "COLPAL": {
+    "shares": 1.8661574490336248,
+    "avg_price": 1600.7710977279853,
+    "bought": "2026-12-28",
+    "rank": 304,
+    "last_price": 1588.2,
+    "last_date": "2027-01-01",
+    "anchor_price": 1595.800048828125,
+    "anchor_date": "2026-12-31"
+   },
+   "BERGEPAINT": {
+    "shares": 7.097413824686459,
+    "avg_price": 426.1346744930666,
+    "bought": "2026-12-28",
+    "rank": 293,
+    "last_price": 423.1,
+    "last_date": "2027-01-01",
+    "anchor_price": 419.3500061035156,
+    "anchor_date": "2026-12-31"
    },
    "SAMMAANCAP": {
-    "shares": 24.676450118986125,
-    "avg_price": 118.5199966430664,
+    "shares": 25.026676791264403,
+    "avg_price": 118.51118038553098,
     "bought": "2026-12-28",
-    "rank": 311,
-    "last_price": 117.80000305175781,
-    "last_date": "2026-12-31",
-    "anchor_price": 118.91000366210938,
-    "anchor_date": "2026-12-30"
+    "rank": 301,
+    "last_price": 120.86,
+    "last_date": "2027-01-01",
+    "anchor_price": 117.80000305175781,
+    "anchor_date": "2026-12-31"
    },
    "THERMAX": {
-    "shares": 1.0893778963971064,
-    "avg_price": 2684.699951171875,
+    "shares": 1.1369537290644165,
+    "avg_price": 2680.9464564094005,
     "bought": "2026-12-28",
     "rank": 312,
-    "last_price": 2606.89990234375,
-    "last_date": "2026-12-31",
-    "anchor_price": 2521.800048828125,
-    "anchor_date": "2026-12-30"
+    "last_price": 2572.6,
+    "last_date": "2027-01-01",
+    "anchor_price": 2606.89990234375,
+    "anchor_date": "2026-12-31"
    },
    "COCHINSHIP": {
-    "shares": 2.7461528500141137,
-    "avg_price": 1065.0,
-    "bought": "2026-12-28",
-    "rank": 313,
-    "last_price": 1046.699951171875,
-    "last_date": "2026-12-31",
-    "anchor_price": 1060.300048828125,
-    "anchor_date": "2026-12-30"
-   },
-   "KEI": {
-    "shares": 0.8353764025321425,
-    "avg_price": 3501.0,
-    "bought": "2026-12-28",
-    "rank": 314,
-    "last_price": 3718.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 3454.300048828125,
-    "anchor_date": "2026-12-30"
-   },
-   "ASTRAL": {
-    "shares": 2.5813352032348025,
-    "avg_price": 1133.0,
-    "bought": "2026-12-28",
-    "rank": 315,
-    "last_price": 1105.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 1125.0,
-    "anchor_date": "2026-12-30"
-   },
-   "IRFC": {
-    "shares": 37.962782327480085,
-    "avg_price": 77.04000091552734,
-    "bought": "2026-12-28",
-    "rank": 316,
-    "last_price": 74.69999694824219,
-    "last_date": "2026-12-31",
-    "anchor_price": 74.5999984741211,
-    "anchor_date": "2026-12-30"
-   },
-   "RVNL": {
-    "shares": 16.030960177155855,
-    "avg_price": 182.43777995485672,
+    "shares": 2.831473058466565,
+    "avg_price": 1064.3069456237492,
     "bought": "2026-12-28",
     "rank": 317,
-    "last_price": 173.89999389648438,
-    "last_date": "2026-12-31",
-    "anchor_price": 171.75,
-    "anchor_date": "2026-12-30"
+    "last_price": 1044.5,
+    "last_date": "2027-01-01",
+    "anchor_price": 1046.699951171875,
+    "anchor_date": "2026-12-31"
    },
-   "CESC": {
-    "shares": 22.981712526880376,
-    "avg_price": 127.26000213623047,
+   "KEI": {
+    "shares": 0.8053486903022139,
+    "avg_price": 3501.0,
     "bought": "2026-12-28",
-    "rank": 318,
-    "last_price": 122.94999694824219,
-    "last_date": "2026-12-31",
-    "anchor_price": 121.94999694824219,
-    "anchor_date": "2026-12-30"
+    "rank": 296,
+    "last_price": 3696.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 3718.0,
+    "anchor_date": "2026-12-31"
    },
-   "FIVESTAR": {
-    "shares": 8.376493874813383,
-    "avg_price": 349.1499938964844,
+   "ASTRAL": {
+    "shares": 2.67974107804011,
+    "avg_price": 1131.8248909495117,
     "bought": "2026-12-28",
-    "rank": 319,
-    "last_price": 344.8,
-    "last_date": "2026-12-31",
-    "anchor_price": 336.25,
-    "anchor_date": "2026-12-30"
+    "rank": 278,
+    "last_price": 1087.6,
+    "last_date": "2027-01-01",
+    "anchor_price": 1105.0,
+    "anchor_date": "2026-12-31"
    },
-   "TATAPOWER": {
-    "shares": 9.283138862353903,
-    "avg_price": 315.04998779296875,
+   "IRFC": {
+    "shares": 39.67717760788275,
+    "avg_price": 76.92420182904841,
     "bought": "2026-12-28",
-    "rank": 320,
-    "last_price": 321.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 326.0,
-    "anchor_date": "2026-12-30"
+    "rank": 308,
+    "last_price": 75.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 74.69999694824219,
+    "anchor_date": "2026-12-31"
    },
-   "PREMIERENE": {
-    "shares": 4.160245782738309,
-    "avg_price": 703.0,
-    "bought": "2026-12-28",
-    "rank": 321,
-    "last_price": 694.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 692.4000244140625,
-    "anchor_date": "2026-12-30"
-   },
-   "ZEEL": {
-    "shares": 49.07959016237758,
-    "avg_price": 59.59000015258789,
-    "bought": "2026-12-28",
-    "rank": 322,
-    "last_price": 53.959999084472656,
-    "last_date": "2026-12-31",
-    "anchor_price": 53.83000183105469,
-    "anchor_date": "2026-12-30"
-   },
-   "KPITTECH": {
-    "shares": 5.3569973804780595,
-    "avg_price": 545.9500122070312,
-    "bought": "2026-12-28",
-    "rank": 323,
-    "last_price": 528.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 531.8499755859375,
-    "anchor_date": "2026-12-30"
-   },
-   "TMPV": {
-    "shares": 11.769226500060487,
-    "avg_price": 248.5,
-    "bought": "2026-12-28",
-    "rank": 324,
-    "last_price": 246.39999389648438,
-    "last_date": "2026-12-31",
-    "anchor_price": 249.4499969482422,
-    "anchor_date": "2026-12-30"
-   },
-   "CREDITACC": {
-    "shares": 3.359546064298564,
-    "avg_price": 870.5499877929688,
-    "bought": "2026-12-28",
-    "rank": 325,
-    "last_price": 879.6,
-    "last_date": "2026-12-31",
-    "anchor_price": 864.5,
-    "anchor_date": "2026-12-30"
-   },
-   "DALBHARAT": {
-    "shares": 2.2412849494567864,
-    "avg_price": 1304.9000244140625,
+   "RVNL": {
+    "shares": 17.136521617715985,
+    "avg_price": 181.77535488100096,
     "bought": "2026-12-28",
     "rank": 326,
-    "last_price": 1321.2,
-    "last_date": "2026-12-31",
-    "anchor_price": 1353.9000244140625,
-    "anchor_date": "2026-12-30"
+    "last_price": 173.5,
+    "last_date": "2027-01-01",
+    "anchor_price": 173.89999389648438,
+    "anchor_date": "2026-12-31"
    },
-   "HUDCO": {
-    "shares": 19.96077463816135,
-    "avg_price": 146.52000427246094,
+   "CESC": {
+    "shares": 24.075030003444805,
+    "avg_price": 127.04610717329751,
+    "bought": "2026-12-28",
+    "rank": 320,
+    "last_price": 122.94,
+    "last_date": "2027-01-01",
+    "anchor_price": 122.94999694824219,
+    "anchor_date": "2026-12-31"
+   },
+   "FIVESTAR": {
+    "shares": 8.657262109513383,
+    "avg_price": 348.87919083930353,
+    "bought": "2026-12-28",
+    "rank": 314,
+    "last_price": 360.1,
+    "last_date": "2027-01-01",
+    "anchor_price": 344.79998779296875,
+    "anchor_date": "2026-12-31"
+   },
+   "TATAPOWER": {
+    "shares": 9.219984146631752,
+    "avg_price": 315.04998779296875,
+    "bought": "2026-12-28",
+    "rank": 300,
+    "last_price": 324.75,
+    "last_date": "2027-01-01",
+    "anchor_price": 321.0,
+    "anchor_date": "2026-12-31"
+   },
+   "PREMIERENE": {
+    "shares": 4.252515028714559,
+    "avg_price": 702.8003823485044,
+    "bought": "2026-12-28",
+    "rank": 315,
+    "last_price": 682.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 694.0,
+    "anchor_date": "2026-12-31"
+   },
+   "ZEEL": {
+    "shares": 54.677444902189784,
+    "avg_price": 59.013603009384056,
+    "bought": "2026-12-28",
+    "rank": 318,
+    "last_price": 54.55,
+    "last_date": "2027-01-01",
+    "anchor_price": 53.959999084472656,
+    "anchor_date": "2026-12-31"
+   },
+   "KPITTECH": {
+    "shares": 5.5688843467764455,
+    "avg_price": 545.3355305839374,
+    "bought": "2026-12-28",
+    "rank": 313,
+    "last_price": 530.85,
+    "last_date": "2027-01-01",
+    "anchor_price": 528.0,
+    "anchor_date": "2026-12-31"
+   },
+   "TMPV": {
+    "shares": 12.042428273151677,
+    "avg_price": 248.42059689423678,
+    "bought": "2026-12-28",
+    "rank": 321,
+    "last_price": 247.75,
+    "last_date": "2027-01-01",
+    "anchor_price": 246.39999389648438,
+    "anchor_date": "2026-12-31"
+   },
+   "CREDITACC": {
+    "shares": 3.3565357530400006,
+    "avg_price": 870.5499877929688,
     "bought": "2026-12-28",
     "rank": 327,
-    "last_price": 148.8300018310547,
-    "last_date": "2026-12-31",
-    "anchor_price": 147.6199951171875,
-    "anchor_date": "2026-12-30"
+    "last_price": 892.85,
+    "last_date": "2027-01-01",
+    "anchor_price": 879.5999755859375,
+    "anchor_date": "2026-12-31"
+   },
+   "DALBHARAT": {
+    "shares": 2.2305851114554778,
+    "avg_price": 1304.9000244140625,
+    "bought": "2026-12-28",
+    "rank": 316,
+    "last_price": 1323.4,
+    "last_date": "2027-01-01",
+    "anchor_price": 1321.199951171875,
+    "anchor_date": "2026-12-31"
+   },
+   "HUDCO": {
+    "shares": 19.768140213883825,
+    "avg_price": 146.52000427246094,
+    "bought": "2026-12-28",
+    "rank": 311,
+    "last_price": 148.61,
+    "last_date": "2027-01-01",
+    "anchor_price": 148.8300018310547,
+    "anchor_date": "2026-12-31"
    },
    "PATANJALI": {
-    "shares": 9.880583734003483,
-    "avg_price": 296.0,
+    "shares": 11.707916376675241,
+    "avg_price": 289.13262636230155,
     "bought": "2026-12-28",
-    "rank": 328,
-    "last_price": 254.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 228.4499969482422,
-    "anchor_date": "2026-12-30"
+    "rank": 325,
+    "last_price": 271.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 254.0,
+    "anchor_date": "2026-12-31"
    },
    "AMBUJACEM": {
-    "shares": 8.89357680092123,
-    "avg_price": 328.8500061035156,
+    "shares": 9.219984146631752,
+    "avg_price": 328.53669677935306,
     "bought": "2026-12-28",
-    "rank": 329,
-    "last_price": 320.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 320.70001220703125,
-    "anchor_date": "2026-12-30"
+    "rank": 328,
+    "last_price": 321.85,
+    "last_date": "2027-01-01",
+    "anchor_price": 320.0,
+    "anchor_date": "2026-12-31"
    },
    "TIINDIA": {
-    "shares": 1.4696747664648397,
-    "avg_price": 1990.0,
+    "shares": 1.5043057803100806,
+    "avg_price": 1989.3392898502632,
     "bought": "2026-12-28",
-    "rank": 330,
-    "last_price": 1961.300048828125,
-    "last_date": "2026-12-31",
-    "anchor_price": 1961.0,
-    "anchor_date": "2026-12-30"
+    "rank": 319,
+    "last_price": 1969.7,
+    "last_date": "2027-01-01",
+    "anchor_price": 1961.300048828125,
+    "anchor_date": "2026-12-31"
    },
    "WAAREEENER": {
-    "shares": 1.5153641374430213,
-    "avg_price": 1930.0,
+    "shares": 1.61347201516032,
+    "avg_price": 1923.8343282641033,
     "bought": "2026-12-28",
     "rank": 331,
-    "last_price": 1826.0,
-    "last_date": "2026-12-31",
-    "anchor_price": 1862.9000244140625,
-    "anchor_date": "2026-12-30"
+    "last_price": 1881.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 1826.0,
+    "anchor_date": "2026-12-31"
    },
    "VMM": {
-    "shares": 35.33042798251987,
+    "shares": 35.194977059789586,
     "avg_price": 82.77999877929688,
     "bought": "2026-12-28",
-    "rank": 332,
-    "last_price": 84.9000015258789,
-    "last_date": "2026-12-31",
-    "anchor_price": 84.0999984741211,
-    "anchor_date": "2026-12-30"
+    "rank": 322,
+    "last_price": 83.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 84.9000015258789,
+    "anchor_date": "2026-12-31"
    },
    "INTELLECT": {
-    "shares": 6.086686337700377,
-    "avg_price": 480.49999999999994,
+    "shares": 6.185314312205788,
+    "avg_price": 480.4441907244571,
     "bought": "2026-12-28",
-    "rank": 333,
-    "last_price": 477.79998779296875,
-    "last_date": "2026-12-31",
-    "anchor_price": 472.3999938964844,
-    "anchor_date": "2026-12-30"
+    "rank": 324,
+    "last_price": 484.6,
+    "last_date": "2027-01-01",
+    "anchor_price": 477.79998779296875,
+    "anchor_date": "2026-12-31"
    },
    "NBCC": {
-    "shares": 40.62017757312543,
-    "avg_price": 72.0,
+    "shares": 42.88364719363606,
+    "avg_price": 71.83109872271524,
     "bought": "2026-12-28",
-    "rank": 334,
-    "last_price": 69.44999694824219,
-    "last_date": "2026-12-31",
-    "anchor_price": 68.19999694824219,
-    "anchor_date": "2026-12-30"
+    "rank": 330,
+    "last_price": 69.66,
+    "last_date": "2027-01-01",
+    "anchor_price": 69.44999694824219,
+    "anchor_date": "2026-12-31"
    },
    "AIAENG": {
-    "shares": 0.934811958695519,
-    "avg_price": 3128.60009765625,
+    "shares": 0.9553768949297846,
+    "avg_price": 3127.7304665854463,
     "bought": "2026-12-28",
-    "rank": 335,
-    "last_price": 3111.2,
-    "last_date": "2026-12-31",
-    "anchor_price": 3034.60009765625,
-    "anchor_date": "2026-12-30"
+    "rank": 329,
+    "last_price": 3089.2,
+    "last_date": "2027-01-01",
+    "anchor_price": 3111.199951171875,
+    "anchor_date": "2026-12-31"
    },
    "APTUS": {
-    "shares": 17.692998979251563,
-    "avg_price": 165.3000030517578,
+    "shares": 18.10058237375559,
+    "avg_price": 165.2482122843754,
     "bought": "2026-12-28",
-    "rank": 336,
-    "last_price": 162.69,
-    "last_date": "2026-12-31",
-    "anchor_price": 159.77000427246094,
-    "anchor_date": "2026-12-30"
+    "rank": 332,
+    "last_price": 164.24,
+    "last_date": "2027-01-01",
+    "anchor_price": 162.69000244140625,
+    "anchor_date": "2026-12-31"
    },
    "IRCTC": {
-    "shares": 7.056913859257269,
+    "shares": 6.909589992791945,
     "avg_price": 414.437931877044,
     "bought": "2026-12-28",
-    "rank": 337,
-    "last_price": 431.8,
-    "last_date": "2026-12-31",
-    "anchor_price": 422.8416748046875,
-    "anchor_date": "2026-12-30"
-   },
-   "INOXWIND": {
-    "shares": 55.40164301086024,
-    "avg_price": 52.790000915527344,
-    "bought": "2026-12-28",
-    "rank": 338,
-    "last_price": 46.529998779296875,
-    "last_date": "2026-12-31",
-    "anchor_price": 46.459999084472656,
-    "anchor_date": "2026-12-30"
+    "rank": 323,
+    "last_price": 426.95,
+    "last_date": "2027-01-01",
+    "anchor_price": 425.79998779296875,
+    "anchor_date": "2026-12-31"
    },
    "HDBFS": {
-    "shares": 5.883429389168031,
-    "avg_price": 497.10000610351557,
+    "shares": 6.195054964665954,
+    "avg_price": 496.05120263232743,
     "bought": "2026-12-28",
-    "rank": 339,
+    "rank": 334,
     "last_price": 476.15,
-    "last_date": "2026-12-31",
-    "anchor_price": 480.1000061035156,
-    "anchor_date": "2026-12-30"
-   },
-   "AFCONS": {
-    "shares": 15.55666375140974,
-    "avg_price": 188.0,
-    "bought": "2026-12-28",
-    "rank": 340,
-    "last_price": 170.89,
-    "last_date": "2026-12-31",
-    "anchor_price": 169.3300018310547,
-    "anchor_date": "2026-12-30"
+    "last_date": "2027-01-01",
+    "anchor_price": 476.1499938964844,
+    "anchor_date": "2026-12-31"
    },
    "KEC": {
-    "shares": 9.428280690437505,
-    "avg_price": 310.20001220703125,
+    "shares": 9.77599379364533,
+    "avg_price": 309.9012400951474,
     "bought": "2026-12-28",
-    "rank": 341,
-    "last_price": 302.55,
-    "last_date": "2026-12-31",
-    "anchor_price": 295.04998779296875,
-    "anchor_date": "2026-12-30"
+    "rank": 333,
+    "last_price": 303.65,
+    "last_date": "2027-01-01",
+    "anchor_price": 302.54998779296875,
+    "anchor_date": "2026-12-31"
    },
    "PIIND": {
-    "shares": 1.3052372505958325,
-    "avg_price": 1284.0,
+    "shares": 2.343629300915212,
+    "avg_price": 1272.8789406870626,
     "bought": "2026-12-28",
-    "rank": 342,
-    "last_price": 1259.9000244140625,
-    "last_date": "2026-12-31",
-    "anchor_price": 1250.0,
-    "anchor_date": "2026-12-30"
+    "rank": 335,
+    "last_price": 1266.0,
+    "last_date": "2027-01-01",
+    "anchor_price": 1259.9000244140625,
+    "anchor_date": "2026-12-31"
+   },
+   "GLAND": {
+    "shares": 0.873932146600166,
+    "avg_price": 3376.0,
+    "bought": "2027-01-01",
+    "rank": 12,
+    "last_price": 3378.3,
+    "last_date": "2027-01-01",
+    "anchor_price": 3378.3,
+    "anchor_date": "2027-01-01"
+   },
+   "GABRIEL": {
+    "shares": 1.9283626973347456,
+    "avg_price": 1530.0,
+    "bought": "2027-01-01",
+    "rank": 73,
+    "last_price": 1545.6,
+    "last_date": "2027-01-01",
+    "anchor_price": 1545.6,
+    "anchor_date": "2027-01-01"
+   },
+   "GLAXO": {
+    "shares": 1.0212512727317966,
+    "avg_price": 2889.0,
+    "bought": "2027-01-01",
+    "rank": 80,
+    "last_price": 2876.2,
+    "last_date": "2027-01-01",
+    "anchor_price": 2876.2,
+    "anchor_date": "2027-01-01"
+   },
+   "BLS": {
+    "shares": 10.614840535787591,
+    "avg_price": 277.95,
+    "bought": "2027-01-01",
+    "rank": 156,
+    "last_price": 270.9,
+    "last_date": "2027-01-01",
+    "anchor_price": 270.9,
+    "anchor_date": "2027-01-01"
+   },
+   "ICICIAMC": {
+    "shares": 0.9630390589002499,
+    "avg_price": 2962.0,
+    "bought": "2027-01-01",
+    "rank": 162,
+    "last_price": 2971.8,
+    "last_date": "2027-01-01",
+    "anchor_price": 2971.8,
+    "anchor_date": "2027-01-01"
    }
   },
-  "plan": {
-   "cash": false,
-   "want": {
-    "DIVISLAB": 1,
-    "LAURUSLABS": 2,
-    "ATHERENERG": 3,
-    "SAILIFE": 4,
-    "SONACOMS": 5,
-    "WELCORP": 6,
-    "ANANDRATHI": 7,
-    "AETHER": 8,
-    "GLENMARK": 9,
-    "PVRINOX": 10,
-    "HONASA": 11,
-    "WELSPUNLIV": 13,
-    "RKFORGE": 14,
-    "INOXINDIA": 15,
-    "ACUTAAS": 16,
-    "ETERNAL": 17,
-    "PPLPHARMA": 18,
-    "ANTHEM": 19,
-    "LENSKART": 20,
-    "AEGISLOG": 21,
-    "FLUOROCHEM": 22,
-    "MCX": 23,
-    "AUROPHARMA": 24,
-    "CYIENT": 25,
-    "SYRMA": 26,
-    "KALYANKJIL": 27,
-    "BOSCHLTD": 28,
-    "URBANCO": 29,
-    "KOTAKBANK": 30,
-    "NYKAA": 31,
-    "MOTILALOFS": 32,
-    "ENGINERSIN": 33,
-    "MTARTECH": 34,
-    "COFORGE": 35,
-    "INDHOTEL": 36,
-    "EMCURE": 37,
-    "ACE": 38,
-    "BELRISE": 39,
-    "LALPATHLAB": 40,
-    "PNB": 41,
-    "JYOTICNC": 42,
-    "ZYDUSLIFE": 43,
-    "PAYTM": 44,
-    "TORNTPHARM": 45,
-    "APOLLOHOSP": 46,
-    "PHOENIXLTD": 47,
-    "IGIL": 48,
-    "MEESHO": 49,
-    "MEDANTA": 50,
-    "BALRAMCHIN": 51,
-    "TECHM": 52,
-    "DATAPATTNS": 53,
-    "ICICIBANK": 54,
-    "ACMESOLAR": 55,
-    "BBOX": 56,
-    "GROWW": 57,
-    "BEML": 58,
-    "HAL": 59,
-    "HFCL": 60,
-    "MARICO": 61,
-    "SUNPHARMA": 62,
-    "STARHEALTH": 63,
-    "AZAD": 64,
-    "DLF": 65,
-    "ANGELONE": 66,
-    "PETRONET": 67,
-    "ABDL": 68,
-    "TVSMOTOR": 69,
-    "ABB": 70,
-    "ASTERDM": 71,
-    "EICHERMOT": 72,
-    "GRAPHITE": 74,
-    "PERSISTENT": 75,
-    "BHEL": 76,
-    "LODHA": 77,
-    "UNIONBANK": 78,
-    "WOCKPHARMA": 79,
-    "UNOMINDA": 81,
-    "MANKIND": 82,
-    "RBLBANK": 83,
-    "BSE": 84,
-    "LTTS": 85,
-    "CUPID": 86,
-    "RADICO": 87,
-    "360ONE": 88,
-    "ENDURANCE": 89,
-    "BAJAJ-AUTO": 90,
-    "MOTHERSON": 91,
-    "HCLTECH": 92,
-    "IPCALAB": 93,
-    "TITAN": 94,
-    "GRANULES": 95,
-    "FEDERALBNK": 96,
-    "JSWSTEEL": 97,
-    "GESHIP": 98,
-    "COHANCE": 99,
-    "MAHABANK": 100,
-    "POONAWALLA": 101,
-    "BANKINDIA": 102,
-    "APARINDS": 103,
-    "INDUSINDBK": 104,
-    "REDINGTON": 105,
-    "PNBHOUSING": 106,
-    "GAIL": 107,
-    "SIEMENS": 108,
-    "KPRMILL": 109,
-    "POWERINDIA": 110,
-    "ADANIPORTS": 111,
-    "ZENTEC": 112,
-    "CHENNPETRO": 113,
-    "SBIN": 114,
-    "BAJFINANCE": 115,
-    "ZENSARTECH": 116,
-    "CGCL": 117,
-    "AXISBANK": 118,
-    "TDPOWERSYS": 119,
-    "ABCAPITAL": 120,
-    "M&M": 121,
-    "ITCHOTELS": 122,
-    "KARURVYSYA": 123,
-    "EXIDEIND": 124,
-    "LGEINDIA": 125,
-    "TCS": 126,
-    "JSWINFRA": 127,
-    "HEROMOTOCO": 128,
-    "PWL": 129,
-    "GRASIM": 130,
-    "OIL": 131,
-    "BIOCON": 132,
-    "JINDALSTEL": 133,
-    "KFINTECH": 134,
-    "NAUKRI": 135,
-    "INDIANB": 136,
-    "PFOCUS": 137,
-    "ULTRACEMCO": 138,
-    "PIDILITIND": 139,
-    "PRESTIGE": 140,
-    "BANKBARODA": 141,
-    "DELHIVERY": 142,
-    "NH": 143,
-    "IOC": 144,
-    "ENRIN": 145,
-    "LICHSGFIN": 146,
-    "CIPLA": 147,
-    "LT": 148,
-    "BHARTIARTL": 149,
-    "J&KBANK": 150,
-    "HDFCAMC": 151,
-    "INDIGO": 152,
-    "BHARATFORG": 153,
-    "CHOLAFIN": 154,
-    "ADANIPOWER": 155,
-    "MAXHEALTH": 157,
-    "NETWEB": 158,
-    "OBEROIRLTY": 159,
-    "POWERGRID": 160,
-    "BEL": 161,
-    "BALKRISIND": 163,
-    "DRREDDY": 164,
-    "FINCABLES": 165,
-    "HINDALCO": 166,
-    "MRPL": 167,
-    "IDFCFIRSTB": 168,
-    "HINDPETRO": 169,
-    "HDFCBANK": 170,
-    "GVT&D": 171,
-    "ANURAS": 172,
-    "OFSS": 173,
-    "ADANIENSOL": 174,
-    "LTM": 175,
-    "HINDUNILVR": 176,
-    "TATATECH": 177,
-    "CDSL": 178,
-    "MPHASIS": 179,
-    "TATACAP": 180,
-    "UNITDSPR": 181,
-    "COALINDIA": 182,
-    "NHPC": 183,
-    "HSCL": 184,
-    "TATACONSUM": 185,
-    "TENNIND": 186,
-    "TRENT": 187,
-    "SAIL": 188,
-    "FORTIS": 189,
-    "JSL": 190,
-    "DIXON": 191,
-    "BAJAJFINSV": 192,
-    "ONGC": 193,
-    "NAM-INDIA": 194,
-    "HINDZINC": 195,
-    "PGEL": 196,
-    "ICICIGI": 197,
-    "AUBANK": 198,
-    "NESTLEIND": 199,
-    "CHOICEIN": 200,
-    "NATCOPHARM": 201,
-    "INFY": 202,
-    "PIRAMALFIN": 203,
-    "BLUESTARCO": 204,
-    "TMCV": 205,
-    "ALKEM": 206,
-    "WIPRO": 207,
-    "APOLLOTYRE": 208,
-    "CUB": 209,
-    "LLOYDSME": 210,
-    "CGPOWER": 211,
-    "GODREJPROP": 212,
-    "NATIONALUM": 213,
-    "KIRLOSENG": 214,
-    "COROMANDEL": 215,
-    "TORNTPOWER": 216,
-    "HBLENGINE": 217,
-    "NTPC": 218,
-    "IIFL": 219,
-    "INDUSTOWER": 220,
-    "PINELABS": 221,
-    "ITC": 222,
-    "BHARTIHEXA": 223,
-    "EMMVEE": 224,
-    "CARTRADE": 225,
-    "BPCL": 226,
-    "JSWENERGY": 227,
-    "VEDL": 228,
-    "CANBK": 229,
-    "CAMS": 230,
-    "SBILIFE": 231,
-    "TATACHEM": 232,
-    "HDFCLIFE": 233,
-    "LICI": 234,
-    "APLAPOLLO": 235,
-    "AVANTIFEED": 236,
-    "SUPREMEIND": 237,
-    "LUPIN": 238,
-    "IREDA": 239,
-    "HINDCOPPER": 240,
-    "HYUNDAI": 241,
-    "SCI": 242,
-    "ASIANPAINT": 243,
-    "TATACOMM": 244,
-    "JUBLFOOD": 245,
-    "BANDHANBNK": 246,
-    "ADANIGREEN": 247,
-    "SHRIRAMFIN": 248,
-    "ONESOURCE": 249,
-    "LTF": 250,
-    "TITAGARH": 251,
-    "TATAELXSI": 252,
-    "SRF": 253,
-    "MFSL": 254,
-    "TEJASNET": 255,
-    "ADANIENT": 256,
-    "TATASTEEL": 257,
-    "LEMONTREE": 258,
-    "GRSE": 259,
-    "POLICYBZR": 260,
-    "RELIANCE": 261,
-    "RRKABEL": 262,
-    "GMRAIRPORT": 263,
-    "BSOFT": 264,
-    "ASHOKLEY": 265,
-    "MARUTI": 266,
-    "CUMMINSIND": 267,
-    "DABUR": 268,
-    "TATAINVEST": 269,
-    "VOLTAS": 270,
-    "UBL": 271,
-    "VBL": 272,
-    "POLYCAB": 273,
-    "M&MFIN": 274,
-    "CROMPTON": 275,
-    "IEX": 276,
-    "HEXT": 277,
-    "ASTRAL": 278,
-    "PFC": 279,
-    "BDL": 280,
-    "TRITURBINE": 281,
-    "DMART": 282,
-    "HAVELLS": 283,
-    "MANAPPURAM": 284,
-    "SWIGGY": 285,
-    "KAYNES": 286,
-    "ANANTRAJ": 287,
-    "BAJAJHFL": 288,
-    "MUTHOOTFIN": 289,
-    "OLECTRA": 290,
-    "BRITANNIA": 291,
-    "CONCOR": 292,
-    "BERGEPAINT": 293,
-    "RECLTD": 294,
-    "NLCINDIA": 295,
-    "KEI": 296,
-    "ICICILIFE": 297,
-    "GODFRYPHLP": 298,
-    "UPL": 299,
-    "TATAPOWER": 300,
-    "SAMMAANCAP": 301,
-    "ATGL": 302,
-    "NMDC": 303,
-    "COLPAL": 304,
-    "MAZDOCK": 305,
-    "GODREJCP": 306,
-    "JIOFIN": 307,
-    "IRFC": 308,
-    "FIRSTCRY": 309,
-    "SBICARD": 310,
-    "HUDCO": 311,
-    "THERMAX": 312,
-    "KPITTECH": 313,
-    "FIVESTAR": 314,
-    "PREMIERENE": 315,
-    "DALBHARAT": 316,
-    "COCHINSHIP": 317,
-    "ZEEL": 318,
-    "TIINDIA": 319,
-    "CESC": 320,
-    "TMPV": 321,
-    "VMM": 322,
-    "IRCTC": 323,
-    "INTELLECT": 324,
-    "PATANJALI": 325,
-    "RVNL": 326,
-    "CREDITACC": 327,
-    "AMBUJACEM": 328,
-    "AIAENG": 329,
-    "NBCC": 330,
-    "WAAREEENER": 331,
-    "APTUS": 332,
-    "KEC": 333,
-    "HDBFS": 334,
-    "PIIND": 335,
-    "GLAND": 12,
-    "GABRIEL": 73,
-    "GLAXO": 80,
-    "BLS": 156,
-    "ICICIAMC": 162
+  "plan": null,
+  "closed": [
+   {
+    "symbol": "SOLARINDS",
+    "bought": "2026-12-28",
+    "avg_price": 19400.0,
+    "sold": "2027-01-01",
+    "sell_price": 20145.0,
+    "pnl_pct": 3.840206185567019
+   },
+   {
+    "symbol": "GODREJIND",
+    "bought": "2026-12-28",
+    "avg_price": 1054.199951171875,
+    "sold": "2027-01-01",
+    "sell_price": 1025.1,
+    "pnl_pct": -2.760382519419291
+   },
+   {
+    "symbol": "CARBORUNIV",
+    "bought": "2026-12-28",
+    "avg_price": 1012.5,
+    "sold": "2027-01-01",
+    "sell_price": 1040.9,
+    "pnl_pct": 2.804938271604951
+   },
+   {
+    "symbol": "SIGNATURE",
+    "bought": "2026-12-28",
+    "avg_price": 810.0,
+    "sold": "2027-01-01",
+    "sell_price": 810.0,
+    "pnl_pct": 0.0
+   },
+   {
+    "symbol": "HEGAM",
+    "bought": "2026-12-28",
+    "avg_price": 325.0,
+    "sold": "2027-01-01",
+    "sell_price": 331.45001220703125,
+    "pnl_pct": 1.9846191406249991
+   },
+   {
+    "symbol": "SCHAEFFLER",
+    "bought": "2026-12-28",
+    "avg_price": 3691.699951171875,
+    "sold": "2027-01-01",
+    "sell_price": 3664.6,
+    "pnl_pct": -0.7340778375900414
+   },
+   {
+    "symbol": "IFCI",
+    "bought": "2026-12-28",
+    "avg_price": 50.2400016784668,
+    "sold": "2027-01-01",
+    "sell_price": 46.7,
+    "pnl_pct": -7.0461814494406365
+   },
+   {
+    "symbol": "GICRE",
+    "bought": "2026-12-28",
+    "avg_price": 320.5,
+    "sold": "2027-01-01",
+    "sell_price": 314.9,
+    "pnl_pct": -1.747269890795644
+   },
+   {
+    "symbol": "JWL",
+    "bought": "2026-12-28",
+    "avg_price": 196.49000549316406,
+    "sold": "2027-01-01",
+    "sell_price": 186.9,
+    "pnl_pct": -4.880658163296603
+   },
+   {
+    "symbol": "ESCORTS",
+    "bought": "2026-12-28",
+    "avg_price": 2412.0,
+    "sold": "2027-01-01",
+    "sell_price": 2470.0,
+    "pnl_pct": 2.4046434494195745
+   },
+   {
+    "symbol": "INOXWIND",
+    "bought": "2026-12-28",
+    "avg_price": 52.790000915527344,
+    "sold": "2027-01-01",
+    "sell_price": 46.53,
+    "pnl_pct": -11.858308026067988
+   },
+   {
+    "symbol": "AFCONS",
+    "bought": "2026-12-28",
+    "avg_price": 188.0,
+    "sold": "2027-01-01",
+    "sell_price": 169.7,
+    "pnl_pct": -9.734042553191491
    }
-  },
-  "closed": []
+  ]
  },
  "values": [
   {
@@ -4148,6 +3811,14 @@
    "nifty50": 25309.9,
    "nifty500": 23642.85,
    "rebalanced": false
+  },
+  {
+   "date": "2027-01-01",
+   "main": 986837.85,
+   "equal_weight": 992550.03,
+   "nifty50": 25275.5,
+   "nifty500": 23613.1,
+   "rebalanced": true
   }
  ],
  "rebalances": [
@@ -4157,6 +3828,13 @@
    "in_cash": false,
    "holdings": 30,
    "turnover_pct": 99.9
+  },
+  {
+   "date": "2027-01-01",
+   "signal": "2026-12-31",
+   "in_cash": false,
+   "holdings": 30,
+   "turnover_pct": 7.7
   }
  ]
 }
