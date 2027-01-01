@@ -118,7 +118,7 @@ def screen_lines(sc: dict | None, limit: int = 10) -> list[str]:
     e = html.escape
     if "passed" not in sc:
         return [f"\n🔎 Breakout screen failed: {e(sc.get('error', '')[:150])}"]
-    out = [f"\n🔎 <b>Breakout screen: {len(sc['passed'])} passed</b> (info only)",
+    out = [f"\n🔎 <b>Breakout screen: {len(sc['passed'])} passed</b> (info only, not trade picks)",
            f"   {sc['breakouts']} volume breakouts · {sc['above_200dma']} above 200 DMA · "
            f"ROE &gt; {sc['roe_min_pct']:g}%"]
     for p in sc["passed"][:limit]:
