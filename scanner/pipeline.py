@@ -31,10 +31,79 @@ def market_symbols(cfg: dict) -> list[str]:
     return list(mk["benchmarks"].values()) + ([mk["vix_symbol"]] if mk.get("vix_symbol") else [])
 
 
+def apply_nse_official(cfg: dict, prices: dict, symbols: list[str], session):
+    """Swaps in NSE's official benchmarks and latest-session bars (light MCP use, see
+    scanner/nse_official.py). Mutates prices. Returns (budget or None, stats)."""
+    ncfg = cfg.get("data", {}).get("nse_mcp", {})
+    if not ncfg.get("enabled"):
+        return None, {"enabled": False}
+    from . import nse_official as NO
+    b = NO.Budget(cfg)
+    stats: dict = {"enabled": True}
+    try:
+        if ncfg.get("benchmarks", True):
+            got = NO.benchmarks(b, market_symbols(cfg), cfg["data"]["period"])
+            prices.update(got)
+            stats["benchmarks_from_nse"] = sorted(got)
+        if ncfg.get("official_close", True) and not b.blocked:
+            bars = NO.official_bars(b, [s for s in symbols if s in prices],
+                                    chunk=int(ncfg.get("bulk_chunk", 50)))
+            stats["official_close"] = NO.patch_last_bar(
+                prices, bars,
+                pd.Timestamp(session).date() if session is not None else None,
+                float(ncfg.get("close_tolerance_pct", 0.5)),
+                verify=lambda s, d: NO.is_price_reset(b, s, d),
+                verify_gap_pct=float(ncfg.get("verify_gap_pct", 8)))
+    except Exception as e:      # never let NSE break the scan; yfinance data stays in place
+        log.exception("NSE MCP step failed")
+        stats["error"] = f"{type(e).__name__}: {e}"
+    stats.update({"calls": b.calls, "blocked": b.blocked})
+    oc = stats.get("official_close", {})
+    log.info("NSE MCP: %d calls, benchmarks %s, close checked %s, corrected %d, appended %d%s",
+             b.calls, stats.get("benchmarks_from_nse"), oc.get("checked"),
+             len(oc.get("corrected", [])), len(oc.get("appended", [])),
+             " (BLOCKED)" if b.blocked else "")
+    return (None if b.blocked else b), stats
+
+
 def price_args(cfg: dict) -> dict:
     """Extra download_prices() arguments for markets other than NSE."""
     sfx = cfg["data"].get("symbol_suffix", ".NS")
     return {} if sfx == ".NS" else {"suffix": sfx}
+
+
+MIN_COVERAGE = 0.8      # share of stocks that must have a session's prices before it is scanned
+
+
+def last_complete_session(cfg: dict, prices: dict, symbols: list[str], cutoff):
+    """Newest session up to `cutoff` that at least MIN_COVERAGE of the stocks and the main index have.
+
+    Yahoo publishes a session stock by stock over several hours. Scanning a half-published one would skip
+    the missing stocks and still mark the session as done.
+    """
+    mk = cfg["market"]
+    main = prices.get(mk["benchmarks"].get(mk.get("primary_benchmark", "nifty50")))
+    stocks = [prices[s] for s in symbols if s in prices and len(prices[s])]
+    cut = pd.Timestamp(cutoff)
+    for _ in range(10):
+        lasts = [f.index[f.index <= cut][-1] for f in stocks if (f.index <= cut).any()]
+        if not lasts:
+            break
+        newest = max(lasts)
+        share = sum(t == newest for t in lasts) / len(lasts)
+        if share >= MIN_COVERAGE and (main is None or newest in main.index):
+            return newest.date()
+        log.warning("Session %s is incomplete (%.0f%% of stocks, main index %s); using the one before",
+                    newest.date(), share * 100, "ok" if main is not None and newest in main.index else "missing")
+        cut = newest - pd.Timedelta(days=1)
+    return pd.Timestamp(cutoff).date()
+
+
+def latest_prices(cfg: dict, symbols: list[str], expected):
+    """Prices for a live run: Yahoo plus NSE's official latest session. Returns (prices, cutoff, budget, stats)."""
+    prices = download_prices(symbols + market_symbols(cfg), period=cfg["data"]["period"], **price_args(cfg))
+    budget, stats = apply_nse_official(cfg, prices, symbols, expected)
+    return prices, last_complete_session(cfg, prices, symbols, expected), budget, stats
 
 
 def load_market_data(cfg: dict, symbols: list[str], period: str, prices: dict | None = None,
@@ -134,9 +203,10 @@ def run(cfg: dict, with_news: bool = True, limit: int | None = None, force: bool
     log.info("Universe: %d stocks (%d on the exclusion list)", len(symbols), len(excluded))
 
     expected = expected_session(cfg)     # last session that is complete right now
-    feats, benchmarks, vix = load_market_data(cfg, symbols, cfg["data"]["period"],
+    prices, cutoff, nse_budget, nse_stats = latest_prices(cfg, symbols, expected)
+    feats, benchmarks, vix = load_market_data(cfg, symbols, cfg["data"]["period"], prices,
                                               liquidity=liquidity_requirements(universe, cfg),
-                                              cutoff=expected)
+                                              cutoff=cutoff)
     if not feats:
         raise RuntimeError("No usable price data")
     last_ts = max(f.index[-1] for f in feats.values())
@@ -158,9 +228,9 @@ def run(cfg: dict, with_news: bool = True, limit: int | None = None, force: bool
         return regime_at(_bench_at(benchmarks, ts), breadth.get(ts, math.nan), _vix_at(vix, ts),
                          cfg)["allow_new_longs"]
     if wide:
-        T.update(wide, tracker_prices(wide, feats, cfg), wide_cfg, cutoff=expected, can_buy=can_buy)
+        T.update(wide, tracker_prices(wide, feats, cfg), wide_cfg, cutoff=cutoff, can_buy=can_buy)
     if trades:
-        T.update(trades, tracker_prices(trades, feats, cfg), cfg, cutoff=expected, can_buy=can_buy)
+        T.update(trades, tracker_prices(trades, feats, cfg), cfg, cutoff=cutoff, can_buy=can_buy)
     dip = D7.run_all(cfg, feats, benchmarks, universe) if cfg.get("double7") else None      # US only
     stale = pd.Timestamp(session).date() < expected
 
@@ -238,7 +308,9 @@ def run(cfg: dict, with_news: bool = True, limit: int | None = None, force: bool
     for p in passed:
         p["events"] = upcoming_events(p["symbol"], ref,
                                       max(ecfg["earnings_window_days"], ecfg["dividend_flag_days"]),
-                                      *price_args(cfg).values())
+                                      *price_args(cfg).values(),
+                                      **({"nse": nse_budget, "need_earnings": nse_cal is None}
+                                         if nse_budget and cfg["data"]["nse_mcp"].get("dividends", True) else {}))
         if nse_cal is not None:
             p["events"] = [e for e in p["events"] if e["type"] != "earnings"] + [
                 {"type": "earnings", "date": d, "source": "nse"}
@@ -352,6 +424,7 @@ def run(cfg: dict, with_news: bool = True, limit: int | None = None, force: bool
         notes.append("Same session as the previous run; picks were not added to the journal again.")
 
     result = {"session": session, "regime": regime, "picks": picks, "watchlist": watchlist,
+              "nse_mcp": nse_stats,
               "rejected": rejected, "universe_size": len(symbols), "evaluated": len(current),
               "passed_gates": len(passed), "min_score": cfg["selection"]["min_score"],
               "currency": cfg["market"].get("currency", "₹"),

@@ -99,3 +99,28 @@ def test_stock_that_left_the_index_is_sold(tmp_path, monkeypatch):
     st = rotation.load(cfg)
     assert s not in st["main"]["held"] and s in {c["symbol"] for c in st["main"]["closed"]}
     assert all(np.isfinite(v["main"]) for v in st["values"])
+
+
+def test_dividend_counts_when_the_ex_date_bar_came_early(tmp_path):
+    """On the ex-date NSE's bar is appended to Yahoo's history before Yahoo adjusts it for the dividend."""
+    cfg, raw, bench, uni = _setup(tmp_path, regime=False)
+    plain = _feats(raw, bench, cfg)
+    days = next(iter(plain.values())).index
+    for d in days[400:404]:
+        _step(cfg, plain, bench, uni, d)
+    s, ex = next(iter(rotation.load(cfg)["main"]["held"])), days[404]
+    px = ["Open", "High", "Low", "Close"]
+    early, late = raw[s].copy(), raw[s].copy()
+    early.loc[early.index >= ex, px] *= 0.95          # a 5% dividend: the price falls, older prices not adjusted yet
+    late[px] *= 0.95                                  # the next day Yahoo has adjusted the older prices too
+    twin = copy.deepcopy(cfg)
+    twin["rotation"]["path"] = str(tmp_path / "twin")
+    rotation.save(rotation.load(cfg), {}, twin)
+    _step(twin, _feats({**raw, s: early}, bench, cfg), bench, uni, ex)
+    for d in (ex, ex, days[405]):                     # repeat runs must not credit it twice
+        _step(twin, _feats({**raw, s: late}, bench, cfg), bench, uni, d)
+    for d in (ex, days[405]):
+        _step(cfg, plain, bench, uni, d)
+    x, y = rotation.load(cfg), rotation.load(twin)
+    assert y["values"][-1]["main"] == pytest.approx(x["values"][-1]["main"], rel=1e-4)
+    assert y["main"]["held"][s]["shares"] == pytest.approx(x["main"]["held"][s]["shares"] / 0.95, rel=1e-3)

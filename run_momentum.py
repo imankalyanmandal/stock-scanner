@@ -10,7 +10,7 @@ from scanner import double7, rotation
 from scanner.config import load_config
 from scanner.filters import liquidity_requirements
 from scanner.market_calendar import expected_session
-from scanner.pipeline import load_market_data
+from scanner.pipeline import latest_prices, load_market_data
 from scanner.universe import load_universe
 
 
@@ -20,8 +20,9 @@ def main() -> None:
     cfg = load_config(ap.parse_args().config)
     setup_logging(cfg["output"]["log_dir"])
     uni = load_universe(cfg["universe"]["indexes"], cfg["output"]["data_dir"])
-    done = expected_session(cfg)
-    feats, benchmarks, _ = load_market_data(cfg, uni["symbol"].tolist(), "2y", cutoff=done,
+    symbols = uni["symbol"].tolist()
+    prices, done, _, _ = latest_prices(cfg, symbols, expected_session(cfg))
+    feats, benchmarks, _ = load_market_data(cfg, symbols, cfg["data"]["period"], prices, cutoff=done,
                                             liquidity=liquidity_requirements(uni, cfg))
     r = rotation.run(cfg, feats, benchmarks, uni, cutoff=done)
     s = r["summary"]

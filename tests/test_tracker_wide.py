@@ -24,6 +24,7 @@ def test_scan_tracks_picks_with_both_exits(monkeypatch, tmp_path):
     cfg["tracker"]["path"], cfg["tracker_wide"]["path"] = str(tmp_path / "a"), str(tmp_path / "b")
     for k in ("macro", "news", "results", "ownership", "deals"):
         cfg[k]["enabled"] = False
+    cfg["data"]["nse_mcp"]["enabled"] = False
     for _ in range(2):                                          # the second run is a duplicate: nothing is added twice
         res = pipeline.run(cfg, with_news=False)
     assert res["session"] == END and res["picks"]

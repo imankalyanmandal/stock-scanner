@@ -20,3 +20,11 @@ def live_files_stay_untouched():
     after = _snapshot()
     changed = sorted(k for k in before.keys() | after.keys() if before.get(k) != after.get(k))
     assert not changed, f"a test wrote to live files: {changed}"
+
+
+@pytest.fixture(autouse=True)
+def no_live_nse_calls(monkeypatch):
+    """NSE blocks heavy users, so tests must never reach its MCP server."""
+    def blocked(*a, **k):
+        raise AssertionError("a test called NSE's MCP server")
+    monkeypatch.setattr("requests.Session.post", blocked)

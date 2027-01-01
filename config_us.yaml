@@ -13,6 +13,7 @@ universe:
 data:
   symbol_suffix: ""                 # Yahoo uses plain tickers for US stocks (India: .NS)
   delivery: false                   # NSE-only data
+  nse_mcp: {enabled: false}         # NSE-only data
 
 market:
   region: US                        # news edition, prompts and keywords

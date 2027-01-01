@@ -134,10 +134,18 @@ def replay(state: dict, feats: dict, extra: dict, benchmarks: dict, cfg: dict) -
         seen = pd.Timestamp(state["last_session"])
         for name in books:
             for s, h in state[name]["held"].items():
-                old, new = h.get("last_price"), last.at[seen, s] if s in last and seen in last.index else math.nan
+                # Compare the session before the last one: on an ex-date Yahoo revises only the days before it
+                old, at = h.get("anchor_price"), h.get("anchor_date")
+                if not old:
+                    old, at = h.get("last_price"), state["last_session"]
+                at = pd.Timestamp(at)
+                new = last.at[at, s] if s in last and at in last.index and seen in last.index else math.nan
                 if old and new > 0 and abs(new / old - 1) > 1e-9:
                     h["shares"] *= old / new
                     h["avg_price"] *= new / old
+                    h["anchor_price"], h["anchor_date"] = float(new), at.date().isoformat()   # a repeat run must not redo it
+                    if last.at[seen, s] > 0:
+                        h["last_price"] = float(last.at[seen, s])
         todo = days[days > seen]
     else:
         todo = days[-1:]
@@ -175,6 +183,8 @@ def replay(state: dict, feats: dict, extra: dict, benchmarks: dict, cfg: dict) -
             for name in books:
                 for s, h in state[name]["held"].items():
                     h["last_price"], h["last_date"] = float(last.at[ts, s]), day
+                    k = i if h["bought"] == day or i == 0 else i - 1
+                    h["anchor_price"], h["anchor_date"] = float(last[s].iloc[k]), days[k].date().isoformat()
             row = {"date": day, **{n: round(_value(state[n]), 2) for n in books},
                    **{k: round(float(m[ts]), 2) for k, m in marks.items()}, "rebalanced": due}
             state["values"].append(row)
