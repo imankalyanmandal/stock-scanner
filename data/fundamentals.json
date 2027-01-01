@@ -9,6 +9,11 @@
   "source": "yahoo_info",
   "fetched": "2027-01-01"
  },
+ "AFFLE": {
+  "roe_pct": 13.28,
+  "source": "yahoo_info",
+  "fetched": "2027-01-01"
+ },
  "BAJFINANCE": {
   "roe_pct": 19.03,
   "source": "yahoo_info",
@@ -29,6 +34,11 @@
   "source": "yahoo_info",
   "fetched": "2027-01-01"
  },
+ "EICHERMOT": {
+  "roe_pct": 24.89,
+  "source": "yahoo_info",
+  "fetched": "2027-01-01"
+ },
  "GLENMARK": {
   "roe_pct": 13.96,
   "source": "yahoo_info",
@@ -36,6 +46,11 @@
  },
  "ICICIGI": {
   "roe_pct": 13.63,
+  "source": "yahoo_info",
+  "fetched": "2027-01-01"
+ },
+ "MEESHO": {
+  "roe_pct": -36.48,
   "source": "yahoo_info",
   "fetched": "2027-01-01"
  },
