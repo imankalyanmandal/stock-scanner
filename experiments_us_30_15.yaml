@@ -1,0 +1,14 @@
+# US market: +30% target with a wider -15% stoploss (1:2), against the current +30% / -10%.
+#   python experiments.py --config config_us.yaml --spec experiments_us_30_15.yaml
+name: exits_30_15
+period: 10y
+
+breakout_variants:
+  A_breakout_30_10: {}
+  E_breakout_30_15:
+    exits: {target_pct: 30, stoploss_pct: 15}
+  D_retest_30_10:
+    entry: {mode: retest}
+  F_retest_30_15:
+    entry: {mode: retest}
+    exits: {target_pct: 30, stoploss_pct: 15}

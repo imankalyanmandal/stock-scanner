@@ -39,7 +39,8 @@ def features(df: pd.DataFrame, cfg: dict, bench_close: pd.Series | None = None) 
     f["vol_avg20"] = vprev.rolling(20).mean()
     f["vol_avg50"] = vprev.rolling(50).mean()
     f["vol_ratio"] = v / f["vol_avg50"]
-    f["turnover_med20_cr"] = (c * v).shift(1).rolling(20).median() / 1e7
+    f["turnover_med20_cr"] = (c * v).shift(1).rolling(20).median() \
+        / float(cfg["market"].get("turnover_unit", 1e7))      # crore, or the unit set in the config
     # per-stock liquidity requirements (stricter for small caps; set by set_liquidity())
     f["req_turnover_cr"] = float(cfg["gates"]["min_median_turnover_cr"])
     f["req_avg_volume"] = float(cfg["gates"]["min_avg_volume"])

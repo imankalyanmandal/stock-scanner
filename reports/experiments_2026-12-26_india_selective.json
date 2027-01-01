@@ -1,0 +1,553 @@
+{
+  "run_date": "2026-12-26",
+  "period_setting": "12y",
+  "symbols": 984,
+  "breakout": {},
+  "momentum": {},
+  "dips": {
+    "A_all_dips": {
+      "overall": {
+        "trades": 2623,
+        "win_rate_pct": 65.9,
+        "avg_pct": 0.53,
+        "avg_win_pct": 3.59,
+        "avg_loss_pct": -5.38,
+        "worst_pct": -62.3,
+        "avg_bars": 9.2,
+        "exits": {
+          "signal": 2623
+        }
+      },
+      "first_half": {
+        "trades": 1317,
+        "win_rate_pct": 66.4,
+        "avg_pct": 0.48,
+        "avg_win_pct": 3.51,
+        "avg_loss_pct": -5.52,
+        "worst_pct": -62.3,
+        "avg_bars": 9.2,
+        "exits": {
+          "signal": 1317
+        }
+      },
+      "second_half": {
+        "trades": 1306,
+        "win_rate_pct": 65.3,
+        "avg_pct": 0.58,
+        "avg_win_pct": 3.67,
+        "avg_loss_pct": -5.24,
+        "worst_pct": -60.7,
+        "avg_bars": 9.2,
+        "exits": {
+          "signal": 1306
+        }
+      },
+      "open_at_end": 10,
+      "account": {
+        "cagr_pct": 12.5,
+        "vol_pct": 21.2,
+        "max_drawdown_pct": -44.4,
+        "return_over_vol": 0.59,
+        "total_return_pct": 225.1,
+        "worst_year_pct": -17.1,
+        "yearly_pct": {
+          "2016": 3.8,
+          "2017": 26.1,
+          "2018": -17.1,
+          "2019": 15.6,
+          "2020": 7.6,
+          "2021": 29.1,
+          "2022": 3.0,
+          "2023": 58.0,
+          "2024": 32.2,
+          "2025": -8.9,
+          "2026": -5.0
+        }
+      },
+      "invested_pct": 94.9,
+      "period": [
+        "2016-12-26",
+        "2026-12-24"
+      ],
+      "cost_pct": 0.25,
+      "settings": {
+        "rule": "double7",
+        "slots": 10,
+        "max_hold": 10,
+        "min_rs_rank": 0,
+        "cost_pct": 0.25,
+        "members_only": true
+      }
+    },
+    "B_market_filter": {
+      "overall": {
+        "trades": 2167,
+        "win_rate_pct": 65.3,
+        "avg_pct": 0.35,
+        "avg_win_pct": 3.39,
+        "avg_loss_pct": -5.37,
+        "worst_pct": -62.3,
+        "avg_bars": 9.3,
+        "exits": {
+          "signal": 2167
+        }
+      },
+      "first_half": {
+        "trades": 1154,
+        "win_rate_pct": 65.7,
+        "avg_pct": 0.23,
+        "avg_win_pct": 3.3,
+        "avg_loss_pct": -5.64,
+        "worst_pct": -62.3,
+        "avg_bars": 9.3,
+        "exits": {
+          "signal": 1154
+        }
+      },
+      "second_half": {
+        "trades": 1013,
+        "win_rate_pct": 65.0,
+        "avg_pct": 0.5,
+        "avg_win_pct": 3.5,
+        "avg_loss_pct": -5.06,
+        "worst_pct": -35.0,
+        "avg_bars": 9.2,
+        "exits": {
+          "signal": 1013
+        }
+      },
+      "open_at_end": 10,
+      "account": {
+        "cagr_pct": 7.0,
+        "vol_pct": 18.5,
+        "max_drawdown_pct": -43.2,
+        "return_over_vol": 0.38,
+        "total_return_pct": 96.6,
+        "worst_year_pct": -20.9,
+        "yearly_pct": {
+          "2016": 0.1,
+          "2017": 24.8,
+          "2018": -20.9,
+          "2019": 6.8,
+          "2020": -8.3,
+          "2021": 29.1,
+          "2022": -8.4,
+          "2023": 55.3,
+          "2024": 31.9,
+          "2025": -7.6,
+          "2026": -9.4
+        }
+      },
+      "invested_pct": 79.2,
+      "period": [
+        "2016-12-26",
+        "2026-12-24"
+      ],
+      "cost_pct": 0.25,
+      "settings": {
+        "rule": "double7",
+        "slots": 10,
+        "max_hold": 10,
+        "min_rs_rank": 0,
+        "cost_pct": 0.25,
+        "members_only": true,
+        "market_filter": true
+      }
+    },
+    "C_top50_momentum": {
+      "overall": {
+        "trades": 2486,
+        "win_rate_pct": 67.4,
+        "avg_pct": 0.8,
+        "avg_win_pct": 3.91,
+        "avg_loss_pct": -5.63,
+        "worst_pct": -60.7,
+        "avg_bars": 8.9,
+        "exits": {
+          "signal": 2486
+        }
+      },
+      "first_half": {
+        "trades": 1264,
+        "win_rate_pct": 69.4,
+        "avg_pct": 0.93,
+        "avg_win_pct": 3.78,
+        "avg_loss_pct": -5.53,
+        "worst_pct": -57.0,
+        "avg_bars": 8.8,
+        "exits": {
+          "signal": 1264
+        }
+      },
+      "second_half": {
+        "trades": 1222,
+        "win_rate_pct": 65.4,
+        "avg_pct": 0.67,
+        "avg_win_pct": 4.06,
+        "avg_loss_pct": -5.72,
+        "worst_pct": -60.7,
+        "avg_bars": 9.0,
+        "exits": {
+          "signal": 1222
+        }
+      },
+      "open_at_end": 7,
+      "account": {
+        "cagr_pct": 20.6,
+        "vol_pct": 22.7,
+        "max_drawdown_pct": -39.9,
+        "return_over_vol": 0.91,
+        "total_return_pct": 550.6,
+        "worst_year_pct": -5.1,
+        "yearly_pct": {
+          "2016": 4.0,
+          "2017": 43.0,
+          "2018": -5.1,
+          "2019": 29.3,
+          "2020": 16.7,
+          "2021": 46.7,
+          "2022": 0.7,
+          "2023": 52.8,
+          "2024": 15.5,
+          "2025": 11.0,
+          "2026": 5.6
+        }
+      },
+      "invested_pct": 87.0,
+      "period": [
+        "2016-12-26",
+        "2026-12-24"
+      ],
+      "cost_pct": 0.25,
+      "settings": {
+        "rule": "double7",
+        "slots": 10,
+        "max_hold": 10,
+        "min_rs_rank": 0,
+        "cost_pct": 0.25,
+        "members_only": true,
+        "top_momentum": 50
+      }
+    },
+    "D_top50_and_market": {
+      "overall": {
+        "trades": 2011,
+        "win_rate_pct": 66.3,
+        "avg_pct": 0.59,
+        "avg_win_pct": 3.74,
+        "avg_loss_pct": -5.63,
+        "worst_pct": -57.0,
+        "avg_bars": 9.0,
+        "exits": {
+          "signal": 2011
+        }
+      },
+      "first_half": {
+        "trades": 1098,
+        "win_rate_pct": 67.8,
+        "avg_pct": 0.65,
+        "avg_win_pct": 3.62,
+        "avg_loss_pct": -5.58,
+        "worst_pct": -57.0,
+        "avg_bars": 8.9,
+        "exits": {
+          "signal": 1098
+        }
+      },
+      "second_half": {
+        "trades": 913,
+        "win_rate_pct": 64.6,
+        "avg_pct": 0.51,
+        "avg_win_pct": 3.9,
+        "avg_loss_pct": -5.69,
+        "worst_pct": -51.1,
+        "avg_bars": 9.2,
+        "exits": {
+          "signal": 913
+        }
+      },
+      "open_at_end": 7,
+      "account": {
+        "cagr_pct": 12.4,
+        "vol_pct": 20.0,
+        "max_drawdown_pct": -32.7,
+        "return_over_vol": 0.62,
+        "total_return_pct": 222.7,
+        "worst_year_pct": -14.2,
+        "yearly_pct": {
+          "2016": 0.1,
+          "2017": 40.5,
+          "2018": -10.9,
+          "2019": 18.1,
+          "2020": -6.3,
+          "2021": 46.7,
+          "2022": -14.2,
+          "2023": 46.8,
+          "2024": 14.6,
+          "2025": 8.9,
+          "2026": 0.9
+        }
+      },
+      "invested_pct": 71.6,
+      "period": [
+        "2016-12-26",
+        "2026-12-24"
+      ],
+      "cost_pct": 0.25,
+      "settings": {
+        "rule": "double7",
+        "slots": 10,
+        "max_hold": 10,
+        "min_rs_rank": 0,
+        "cost_pct": 0.25,
+        "members_only": true,
+        "top_momentum": 50,
+        "market_filter": true
+      }
+    },
+    "E_D_plus_deep_dip": {
+      "overall": {
+        "trades": 1223,
+        "win_rate_pct": 67.3,
+        "avg_pct": 0.96,
+        "avg_win_pct": 4.26,
+        "avg_loss_pct": -5.83,
+        "worst_pct": -52.3,
+        "avg_bars": 9.4,
+        "exits": {
+          "signal": 1223
+        }
+      },
+      "first_half": {
+        "trades": 689,
+        "win_rate_pct": 68.2,
+        "avg_pct": 0.92,
+        "avg_win_pct": 4.29,
+        "avg_loss_pct": -6.32,
+        "worst_pct": -52.3,
+        "avg_bars": 9.5,
+        "exits": {
+          "signal": 689
+        }
+      },
+      "second_half": {
+        "trades": 534,
+        "win_rate_pct": 66.1,
+        "avg_pct": 1.01,
+        "avg_win_pct": 4.21,
+        "avg_loss_pct": -5.23,
+        "worst_pct": -51.1,
+        "avg_bars": 9.2,
+        "exits": {
+          "signal": 534
+        }
+      },
+      "open_at_end": 2,
+      "account": {
+        "cagr_pct": 14.7,
+        "vol_pct": 15.5,
+        "max_drawdown_pct": -33.9,
+        "return_over_vol": 0.95,
+        "total_return_pct": 293.8,
+        "worst_year_pct": -8.3,
+        "yearly_pct": {
+          "2016": 0.1,
+          "2017": 34.0,
+          "2018": -8.3,
+          "2019": 15.2,
+          "2020": -5.8,
+          "2021": 48.9,
+          "2022": -8.3,
+          "2023": 24.0,
+          "2024": 36.1,
+          "2025": 20.9,
+          "2026": 6.0
+        }
+      },
+      "invested_pct": 45.1,
+      "period": [
+        "2016-12-26",
+        "2026-12-24"
+      ],
+      "cost_pct": 0.25,
+      "settings": {
+        "rule": "double7",
+        "slots": 10,
+        "max_hold": 10,
+        "min_rs_rank": 0,
+        "cost_pct": 0.25,
+        "members_only": true,
+        "top_momentum": 50,
+        "market_filter": true,
+        "max_rsi2": 5
+      }
+    },
+    "D_top50_and_market_cost_0.5": {
+      "overall": {
+        "trades": 2011,
+        "win_rate_pct": 63.9,
+        "avg_pct": 0.34,
+        "avg_win_pct": 3.62,
+        "avg_loss_pct": -5.48,
+        "worst_pct": -57.1,
+        "avg_bars": 9.0,
+        "exits": {
+          "signal": 2011
+        }
+      },
+      "first_half": {
+        "trades": 1098,
+        "win_rate_pct": 65.2,
+        "avg_pct": 0.4,
+        "avg_win_pct": 3.5,
+        "avg_loss_pct": -5.4,
+        "worst_pct": -57.1,
+        "avg_bars": 8.9,
+        "exits": {
+          "signal": 1098
+        }
+      },
+      "second_half": {
+        "trades": 913,
+        "win_rate_pct": 62.3,
+        "avg_pct": 0.26,
+        "avg_win_pct": 3.78,
+        "avg_loss_pct": -5.57,
+        "worst_pct": -51.2,
+        "avg_bars": 9.2,
+        "exits": {
+          "signal": 913
+        }
+      },
+      "open_at_end": 7,
+      "account": {
+        "cagr_pct": 6.9,
+        "vol_pct": 20.0,
+        "max_drawdown_pct": -33.9,
+        "return_over_vol": 0.35,
+        "total_return_pct": 95.3,
+        "worst_year_pct": -17.7,
+        "yearly_pct": {
+          "2016": 0.1,
+          "2017": 31.6,
+          "2018": -15.0,
+          "2019": 11.5,
+          "2020": -10.2,
+          "2021": 37.7,
+          "2022": -17.7,
+          "2023": 37.9,
+          "2024": 8.3,
+          "2025": 3.9,
+          "2026": -1.0
+        }
+      },
+      "invested_pct": 71.6,
+      "period": [
+        "2016-12-26",
+        "2026-12-24"
+      ],
+      "cost_pct": 0.5,
+      "settings": {
+        "rule": "double7",
+        "slots": 10,
+        "max_hold": 10,
+        "min_rs_rank": 0,
+        "cost_pct": 0.5,
+        "members_only": true,
+        "top_momentum": 50,
+        "market_filter": true
+      }
+    },
+    "E_D_plus_deep_dip_cost_0.5": {
+      "overall": {
+        "trades": 1223,
+        "win_rate_pct": 65.2,
+        "avg_pct": 0.71,
+        "avg_win_pct": 4.13,
+        "avg_loss_pct": -5.7,
+        "worst_pct": -52.5,
+        "avg_bars": 9.4,
+        "exits": {
+          "signal": 1223
+        }
+      },
+      "first_half": {
+        "trades": 689,
+        "win_rate_pct": 66.2,
+        "avg_pct": 0.67,
+        "avg_win_pct": 4.16,
+        "avg_loss_pct": -6.17,
+        "worst_pct": -52.5,
+        "avg_bars": 9.5,
+        "exits": {
+          "signal": 689
+        }
+      },
+      "second_half": {
+        "trades": 534,
+        "win_rate_pct": 63.9,
+        "avg_pct": 0.76,
+        "avg_win_pct": 4.09,
+        "avg_loss_pct": -5.13,
+        "worst_pct": -51.3,
+        "avg_bars": 9.2,
+        "exits": {
+          "signal": 534
+        }
+      },
+      "open_at_end": 2,
+      "account": {
+        "cagr_pct": 11.2,
+        "vol_pct": 15.5,
+        "max_drawdown_pct": -34.1,
+        "return_over_vol": 0.73,
+        "total_return_pct": 190.0,
+        "worst_year_pct": -11.0,
+        "yearly_pct": {
+          "2016": 0.1,
+          "2017": 29.0,
+          "2018": -11.0,
+          "2019": 11.3,
+          "2020": -8.2,
+          "2021": 42.6,
+          "2022": -10.5,
+          "2023": 20.2,
+          "2024": 30.9,
+          "2025": 17.0,
+          "2026": 5.2
+        }
+      },
+      "invested_pct": 45.1,
+      "period": [
+        "2016-12-26",
+        "2026-12-24"
+      ],
+      "cost_pct": 0.5,
+      "settings": {
+        "rule": "double7",
+        "slots": 10,
+        "max_hold": 10,
+        "min_rs_rank": 0,
+        "cost_pct": 0.5,
+        "members_only": true,
+        "top_momentum": 50,
+        "market_filter": true,
+        "max_rsi2": 5
+      }
+    }
+  },
+  "member_price_coverage_pct": {
+    "2016": 87.1,
+    "2017": 89.1,
+    "2018": 91.1,
+    "2019": 93.2,
+    "2020": 95.7,
+    "2021": 95.9,
+    "2022": 96.8,
+    "2023": 98.3,
+    "2024": 98.7,
+    "2025": 99.1,
+    "2026": 99.2
+  },
+  "errors": {}
+}

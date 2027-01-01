@@ -20,6 +20,19 @@ schedule:
 
 data:
   period: 2y                  # 200 DMA, 52-week high and 12-month RS need > 1 year
+  # NSE's official MCP server, used lightly (~20-30 calls per scan; see scanner/nse_official.py).
+  # yfinance still supplies the bulk adjusted history: NSE's firewall blocks heavy use.
+  # NSE labels MCP data informational/educational: personal use only.
+  nse_mcp:
+    enabled: true
+    benchmarks: true          # Nifty 50 / Nifty 500 / India VIX history from NSE
+    official_close: true      # latest session's OHLCV from NSE: corrects Yahoo, or appends if Yahoo is late
+    verify_gap_pct: 8         # bigger move than this on an appended bar: first rule out a split or bonus
+    close_tolerance_pct: 0.5  # replace Yahoo's last bar only when it differs by more than this
+    dividends: true           # ex-dividend dates for survivors from NSE's corporate actions
+    bulk_chunk: 50            # symbols per bulk-quote call
+    request_delay_sec: 1.0    # pause between calls
+    max_calls: 60             # hard cap per run; a 403 also stops all further calls
 
 market:
   benchmarks:
@@ -40,7 +53,10 @@ market:
   # Update each December from NSE's circular for the next year.
   holidays: [2026-01-15, 2026-01-26, 2026-03-03, 2026-03-26, 2026-03-31, 2026-04-03,
              2026-04-14, 2026-05-01, 2026-05-28, 2026-06-26, 2026-09-14, 2026-10-02,
-             2026-10-20, 2026-11-10, 2026-11-24, 2026-12-25]
+             2026-10-20, 2026-11-10, 2026-11-24, 2026-12-25,
+             # 2027: NSE circular NSE/CMTR/78111 (22 Dec 2026). Muhurat session on 2027-10-29 is ignored
+             2027-01-26, 2027-03-10, 2027-03-22, 2027-03-26, 2027-04-14, 2027-04-15,
+             2027-04-19, 2027-05-17, 2027-06-16, 2027-10-29]
 
 gates:                        # hard rejects
   min_price: 50
@@ -90,14 +106,26 @@ setups:
     min_room_r: null          # override gates.min_room_r for pullbacks (null = use the gate)
 
 entry:
+  mode: breakout              # breakout = buy the breakout | retest = wait for a retest of the
+                              # breakout level | split = half each. Used by the backtest and experiments;
+                              # the paper tracker follows both (tracker.strategies)
   trigger_buffer_pct: 0.1     # buy-stop at signal-day high + 0.1%
   max_gap_above_trigger_pct: 1.5  # skip the trade if next day opens above trigger + 1.5%
   trigger_valid_days: 1       # the buy-stop is valid for N sessions after the signal
   stop_buffer_atr: 0.1        # stop sits this far under the setup low
   min_stop_atr: 1.0           # stop is at least this many ATRs below the trigger
+  retest:                     # rules for buying a retest (scanner/retest.py)
+    wait_sessions: 10         # give up this many sessions after the breakout signal
+    touch_atr: 0.5            # retest = low within this many ATRs of the breakout level ...
+    max_vol_ratio: 1.0        # ... on volume no higher than this x the 50-day average
+    fail_atr: 0.5             # a close this many ATRs below the level = failed breakout, cancel
+    min_close_location: 0.6   # confirmation candle: green, above the level, close in the top 40%
   resistance_pivot_window: 5  # swing high = top of +/- N bars
 
 exits:                        # used by the backtest and journal; printed with every pick
+  mode: rules                 # rules = the exits below | fixed = only +target_pct / -stoploss_pct
+  target_pct: 15              # mode: fixed only
+  stoploss_pct: 5             # mode: fixed only
   partial_r: 2.0              # book part of the position at entry + 2R
   partial_pct: 50
   breakeven_after_partial: true
@@ -152,6 +180,32 @@ news:                         # news veto on the final candidates (see scanner/n
     gemini_model: gemini-2.5-flash        # env GEMINI_API_KEY
     groq_model: llama-3.3-70b-versatile   # env GROQ_API_KEY
     timeout: 30
+
+ownership:                    # quarterly shareholding changes (scanner/ownership.py)
+  enabled: true               # holdings digest: 🟢/🔴 entries; scan: ownership_up / ownership_down flags
+  promoter_change_pp: 0.25    # promoter holding change (percentage points) that counts
+  fii_change_pp: 0.5          # foreign institutions
+  mf_change_pp: 0.5           # mutual funds
+  pledge_change_pp: 1.0       # share of promoter holding that is pledged (rise = negative)
+  cache_dir: data/ownership   # parsed filings, so each quarter is downloaded once
+  request_delay_sec: 1.0
+
+deals:                        # NSE bulk and block deals
+  enabled: true               # holdings digest: 🟢/🔴 entries; scan: deals_buying / deals_selling flags
+  holdings_lookback_days: 3   # deals this recent for the holdings digest (repeats are filtered out)
+  scan_lookback_days: 30      # window for flagging scan picks
+  min_net_value_cr: 1.0       # net buying/selling (₹ crore) that counts
+  churn_ratio: 0.8            # a client who bought and sold within 80% of each other is trading, ignored
+
+holdings_news:                # news digest for what you already hold (holdings_news.py)
+  enabled: true
+  file: data/holdings.csv     # symbol, company, kind (stock|etf), optional custom search query
+  state_path: data/holdings_news_state.json  # headlines already sent, so you only get new news
+  lookback_hours: 26          # news this recent (runs twice a day; repeats are filtered out)
+  monday_lookback_hours: 74   # Monday morning also covers the weekend
+  max_items: 8                # headlines per source passed to the classifier
+  include_neutral: false      # true = also list routine/neutral items
+  send_when_empty: true       # send "no material news" when nothing new is found
 
 macro:                        # global / international risk check (see scanner/macro.py)
   enabled: true
@@ -214,7 +268,21 @@ indicators:                   # extra filters, all OFF until the experiments sho
   squeeze_lookback: 126
   squeeze_quantile: 0.25
 
-momentum:                     # monthly rotation (backtest only for now: experiments.py)
+rotation:                     # paper portfolio for the momentum rules below (run_momentum.py)
+  capital: 1000000            # paper money, in rupees
+  path: reports/momentum      # .csv holdings and sales, _value.csv daily value, .html
+  title: India momentum paper portfolio
+
+selective7:                   # paper trades (run_momentum.py): buy sharp dips in the strongest stocks
+  enabled: true               # 7-day closing low above the 200 DMA, sold at a 7-day closing high
+  slots: 10                   # at most this many trades at once, 10% of the account each
+  top_momentum: 50            # only the 50 strongest stocks by momentum
+  max_rsi2: 5                 # only sharp dips
+  market_filter: true         # no new buys while the Nifty 50 is below its 200 DMA
+  path: reports/selective7
+  title: India Selective Double 7s paper trades
+
+momentum:                     # monthly rotation: paper portfolio (rotation) and backtests (experiments.py)
   top_n: 30
   exit_rank: 45               # keep a holding while it ranks within this (cuts turnover)
   regime_filter: true         # go to cash when Nifty 50 closes below its 200 DMA at month end
@@ -244,7 +312,28 @@ notify:
     max_picks: 5
     send_report_file: true
 
+# Trade tracker: every Telegram pick is logged as a BUY in reports/trades.{csv,json,html} and
+# followed daily until it hits the target or the stoploss (then a Telegram alert is sent).
+tracker:
+  enabled: true
+  strategies: [breakout, retest]  # paper-trade every pick both ways: buy the breakout, and wait for a retest
+  target_pct: 15              # exit in profit at entry + 15%
+  stoploss_pct: 5             # exit at entry - 5%
+  wait_sessions: 5            # buy-stop not triggered in this many sessions -> cancelled
+  path: reports/trades        # writes trades.csv, trades.json and trades.html
+
+tracker_wide:                 # the same breakout picks with wide exits, tracked on their own; no Telegram alerts
+  enabled: true
+  strategies: [breakout]
+  target_pct: 50
+  stoploss_pct: 15
+  wait_sessions: 5
+  path: reports/trades_50_15
+  title: India breakout paper trades, +50% / -15%
+  adjust_splits: true         # trades last many months, so a split must not look like a stoploss
+
 output:
+  delete_daily_reports: true  # delete reports/scan_<date>.* after the scan goes out on Telegram
   dir: reports
   log_dir: logs
   data_dir: data

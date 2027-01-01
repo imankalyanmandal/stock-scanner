@@ -3,9 +3,8 @@ import argparse
 import json
 import logging
 
-import yaml
-
 from scanner.backtest import run_backtest
+from scanner.config import load_config
 
 
 def main() -> None:
@@ -16,7 +15,7 @@ def main() -> None:
     ap.add_argument("--end")
     args = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
-    cfg = yaml.safe_load(open(args.config))
+    cfg = load_config(args.config)
     res = run_backtest(cfg, limit=args.limit, start=args.start, end=args.end)
     print(f"\nBacktest {res['period'][0]} -> {res['period'][1]} on {res['symbols']} symbols")
     print(json.dumps(res["overall"], indent=2))

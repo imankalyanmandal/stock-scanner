@@ -14,14 +14,34 @@ from .data import to_yf
 log = logging.getLogger(__name__)
 
 
-def upcoming_events(symbol: str, today: date, lookahead_days: int) -> list[dict]:
-    """Earnings / dividend dates within the window (best effort via yfinance).
+def upcoming_events(symbol: str, today: date, lookahead_days: int, suffix: str = ".NS",
+                    nse=None, need_earnings: bool = True) -> list[dict]:
+    """Earnings / dividend dates within the window.
+
+    nse: an nse_official.Budget. When given, ex-dividend dates come from NSE's corporate-action
+    list and yfinance is asked only for earnings dates, and only when need_earnings (the pipeline
+    already has NSE's board-meeting calendar otherwise). Any NSE failure falls back to yfinance.
 
     Returns [{"type": "earnings" | "ex_dividend" | "dividend", "date": "YYYY-MM-DD"}].
     """
+    if nse is not None:
+        from .nse_official import ex_dividends
+        try:
+            found = ex_dividends(nse, symbol, today, lookahead_days)
+        except Exception as e:
+            log.debug("NSE corporate actions %s failed: %s", symbol, e)
+        else:
+            if need_earnings:
+                found += [e for e in _yf_events(symbol, today, lookahead_days, suffix)
+                          if e["type"] == "earnings"]
+            return found
+    return _yf_events(symbol, today, lookahead_days, suffix)
+
+
+def _yf_events(symbol: str, today: date, lookahead_days: int, suffix: str = ".NS") -> list[dict]:
     found = []
     try:
-        cal = yf.Ticker(to_yf(symbol)).calendar or {}
+        cal = yf.Ticker(to_yf(symbol, suffix)).calendar or {}
     except Exception as e:
         log.debug("calendar %s failed: %s", symbol, e)
         return found
@@ -39,13 +59,15 @@ def upcoming_events(symbol: str, today: date, lookahead_days: int) -> list[dict]
     return found
 
 
+EDITIONS = {"IN": "hl=en-IN&gl=IN&ceid=IN:en", "US": "hl=en-US&gl=US&ceid=US:en"}   # Google News
 _SUFFIX = re.compile(r"\b(limited|ltd\.?|india)\b", re.I)
+_SUFFIX_US = re.compile(r"(\s*\((the|class [a-c])\)|,? \b(inc|corp|corporation|plc|company|co)\b\.?)", re.I)
 
 
-def google_news(query: str, lookback_days: int) -> list[dict]:
-    """Raw Google News RSS search (India edition). Raises on network/parse errors."""
+def google_news(query: str, lookback_days: int, region: str = "IN") -> list[dict]:
+    """Raw Google News RSS search. Raises on network/parse errors."""
     q = quote_plus(f"{query} when:{lookback_days}d")
-    url = f"https://news.google.com/rss/search?q={q}&hl=en-IN&gl=IN&ceid=IN:en"
+    url = f"https://news.google.com/rss/search?q={q}&{EDITIONS[region]}"
     r = requests.get(url, timeout=15, headers={"User-Agent": "Mozilla/5.0"})
     r.raise_for_status()
     root = ET.fromstring(r.content)
@@ -66,16 +88,21 @@ def google_news(query: str, lookback_days: int) -> list[dict]:
 
 
 def fetch_news(company: str, symbol: str, lookback_days: int, fresh_hours: int,
-               max_items: int, include_symbol: bool = False) -> dict:
+               max_items: int, include_symbol: bool = False, query: str | None = None,
+               region: str = "IN") -> dict:
     """Recent headlines from Google News RSS. Returns has_news, fresh flag and items.
 
     Searches the quoted company name; the bare symbol is off by default because short
-    symbols ("RELIANCE", "TITAN") pull in unrelated companies.
+    symbols ("RELIANCE", "TITAN") pull in unrelated companies. `query` replaces the whole
+    search (used for ETFs, which track a theme such as "silver price" rather than a company).
     """
-    name = _SUFFIX.sub("", company).strip(" .,")
-    terms = f'"{name}" OR "{symbol}"' if include_symbol else f'"{name}"'
-    q = quote_plus(f'{terms} (stock OR shares OR NSE) when:{lookback_days}d')
-    url = f"https://news.google.com/rss/search?q={q}&hl=en-IN&gl=IN&ceid=IN:en"
+    if query:
+        q = quote_plus(f'{query} when:{lookback_days}d')
+    else:
+        name = (_SUFFIX_US if region == "US" else _SUFFIX).sub("", company).strip(" .,")
+        terms = f'"{name}" OR "{symbol}"' if include_symbol else f'"{name}"'
+        q = quote_plus(f'{terms} (stock OR shares OR {"earnings" if region == "US" else "NSE"}) when:{lookback_days}d')
+    url = f"https://news.google.com/rss/search?q={q}&{EDITIONS[region]}"
     items = []
     try:
         r = requests.get(url, timeout=15, headers={"User-Agent": "Mozilla/5.0"})

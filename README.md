@@ -42,6 +42,81 @@ The default runs **Tue–Sat**, so each run scans the previous Mon–Fri session
 `schedule.day_of_week: "*"` in `config.yaml` to run literally every day. The Sunday and
 Monday runs would just re-scan Friday's session.
 
+## Paper trades (target +15% / stoploss −5%)
+
+Every stock sent on Telegram is paper-traded in one file set: `reports/trades.csv`,
+`reports/trades.json` and `reports/trades.html` (the readable view). Each pick is followed once per
+strategy in `tracker.strategies`, and the report compares them side by side:
+
+- **breakout:** buys on the first session that trades above the scan's buy-stop (skipped if it opens
+  above the "skip above" price; cancelled if not bought within `tracker.wait_sessions` sessions).
+- **retest:** buys nothing on the breakout. It waits up to `entry.retest.wait_sessions` sessions for a
+  low near the breakout level on below-average volume, then a green candle closing above the level in
+  the top 40% of its range, and buys above that candle's high in the next session. A close well below the level first
+  cancels it as a failed breakout. Rules: `scanner/retest.py`, thresholds under `entry.retest`.
+
+For both:
+
+- **Exit:** target = entry +15%, stoploss = entry −5%, checked from the entry day on. A gap through
+  either level exits at the open; if one day touches both, the stoploss counts.
+- **Alert:** a separate Telegram message when a trade hits either level, with that strategy's running
+  total. The daily scan message lists open trades and stocks waiting for a retest.
+- A stock already active under a strategy isn't added to it again.
+
+The per-day `reports/scan_<date>.*` files are deleted once that day's scan has gone out on
+Telegram (kept only if the send failed). Turn this off with `output.delete_daily_reports: false`.
+Percentages and rules live under `tracker:` in `config.yaml`.
+
+## India momentum paper portfolio
+
+A second India strategy, separate from the daily scan. Once a month it holds the 30 strongest Nifty 500 stocks
+(6- and 12-month momentum) in equal parts, or cash when the Nifty 50 closes below its 200 DMA.
+
+- **Track it here:** `reports/momentum.html`, or `reports/momentum.csv` (holdings and sales) and
+  `reports/momentum_value.csv` (daily value next to the Nifty and an equal-weight portfolio of all the stocks).
+- **When:** the **India paper portfolios** workflow updates it on weekdays after the close. It trades only on
+  the first session of a month. By hand: `python run_momentum.py`.
+- **Rules:** `momentum` and `rotation` in `config.yaml`. The code picks the same trades as the backtest.
+- **Research behind it:** `experiments_india_members.yaml` tests it with the real past Nifty 500 lists.
+
+## India breakouts with wide exits (paper trades)
+
+`reports/trades_50_15.csv` / `.html` tracks the daily scan's breakout picks a second time, sold only at +50% or
+-15%, next to the usual +15% / -5% in `reports/trades.csv`. No Telegram alerts. Settings: `tracker_wide` in
+`config.yaml`. Backtests: `experiments_india_50_15.yaml` and `experiments_india_exit_grid.yaml`.
+
+## Selective Double 7s (paper trades, India and US)
+
+Double 7s with three extra conditions, for fewer and stronger trades: the stock is in the top 50 by momentum, the
+dip is sharp (RSI(2) under 5), and the main index is above its 200 DMA. Sold at a 7-day closing high, no stoploss.
+
+- **India:** `reports/selective7.csv` / `.html`, updated by the **India paper portfolios** workflow after the close.
+- **US:** `reports/us/selective7.csv` / `.html`, updated by the **US stock scan** workflow, next to plain Double 7s.
+- **Settings:** `selective7` in `config.yaml` and `config_us.yaml`. Backtests: `experiments_*_selective.yaml`.
+
+## US market (S&P 500 + Nasdaq 100, paper trades)
+
+The same breakout and retest rules run on US stocks through `config_us.yaml`, which lists only what
+differs from `config.yaml`. The two markets keep separate files, so neither affects the other.
+
+- **Track it here:** `reports/us/trades.csv` for breakouts and retests, `reports/us/double7.csv` for Double 7s.
+  Each has an `.html` readable view.
+- **Breakout and retest exits:** target +30%, stoploss −10% (`tracker` and `exits` in `config_us.yaml`; change both together).
+- **Double 7s:** buy a stock above its 200 DMA that closes at a 7-day low, sell when it closes at a 7-day high.
+  Both happen at the next open. No stoploss and no market filter, as published and as backtested; at most
+  10 trades at once, lowest RSI(2) first. If a day is missed, the next run replays it.
+- **When:** the **US stock scan** workflow runs once per US session, planned for 3:50 AM IST Tue–Sat with backups
+  at 6:50 and 9:50 AM. GitHub often starts jobs hours late; anything before the US open (evening in India) is fine.
+- **By hand:** `python run_scan.py --config config_us.yaml`, or double-click `run_us_scan.bat` on Windows.
+- **Backtest:** `python backtest.py --config config_us.yaml`, or the Backtest workflow with market `us`.
+- **Experiments:** `python experiments.py --config config_us.yaml --spec experiments_us.yaml`, or the
+  Experiments workflow with `experiments_us.yaml`. Reports go to `reports/us/`.
+- **No Telegram** until `notify.telegram.enabled` is true in `config_us.yaml`.
+- **Not used for the US:** delivery %, shareholding, bulk/block deals and quarterly results (NSE-only).
+  Earnings dates come from Yahoo. News and global-risk checks run with US prompts.
+- **Stock splits:** open trades are rescaled when a stock splits (`tracker.adjust_splits`).
+- Paper P&L is before brokerage, currency conversion and tax.
+
 ## Telegram notifications
 
 After each scan you get a summary message (regime, size multiplier, picks with buy-stop, stop, T1
@@ -90,7 +165,7 @@ Each scan also checks every stock with price data, with no liquidity, regime or 
 2. **Close above the 200 DMA.**
 3. **ROE above 20%.** Looked up only for stocks that pass steps 1 and 2.
 
-Results are in `reports/screen_<session>.csv`, the HTML report and the Telegram message. The screen
+Results are in the Telegram message and the HTML report sent with it (the per-day CSV is deleted afterwards). India only. The screen
 is information only: it never changes the swing picks or the journal, and it can't be backtested
 because there is no point-in-time ROE history.
 
@@ -115,6 +190,53 @@ classifies them with **Gemini**, falling back to **Groq**, then to keyword match
 **Pre-market recheck** (`premarket.py`, workflow at ~8:20 AM IST Mon–Fri): re-checks news from the
 last 8 hours for the pending picks and sends a Telegram message: all clear, or which buy-stop to
 cancel.
+
+### News on your holdings
+
+`holdings_news.py` (workflow **Holdings news**, 7:35 AM IST Mon–Sat and 6:05 PM IST Mon–Fri) checks
+news for what you already own and sends one Telegram digest, tagged 🔴 negative / 🟢 positive for
+a holder. It uses the same sources and LLM chain as the news check below (Gemini → Groq → keywords),
+with a holder-focused prompt.
+
+- **Your list:** `data/holdings.csv` (`symbol, company, kind, query`). Edit it when you buy or sell.
+  ETFs set a `query` so they follow what they track (silver price, Nasdaq 100) instead of the fund name.
+- **Only new news:** headlines already sent are remembered in `data/holdings_news_state.json`, so the
+  evening run doesn't repeat the morning's. Monday morning looks back over the weekend.
+- **Settings:** `holdings_news` in `config.yaml` (lookback, neutral items on/off, "no news" message on/off).
+- **Try it:** `python holdings_news.py --no-notify` prints the digest without sending or remembering anything.
+- **No repeats:** only headlines not seen in an earlier digest go to the AI; earlier ones are passed along
+  as "already covered", so the same story under another outlet's headline is not flagged twice.
+- **On time:** GitHub often starts scheduled jobs late, so each digest has a backup schedule, and an
+  outside scheduler can start it on time (below). Automatic runs skip a morning/midday/evening digest that
+  already went out; a manual run always sends.
+
+#### Starting it on time from cron-job.org (free)
+
+1. GitHub → Settings → Developer settings → Fine-grained tokens → new token, only this repository,
+   permission **Contents: Read and write** (needed for repository_dispatch). Copy it.
+2. cron-job.org → Create cronjob, two jobs (7:35 Mon–Sat and 6:05 Mon–Fri, time zone Asia/Kolkata):
+   - URL `https://api.github.com/repos/imankalyanmandal/stock-scanner/dispatches`, method **POST**
+   - Headers `Authorization: Bearer <token>`, `Accept: application/vnd.github+json`
+   - Body `{"event_type": "holdings-news"}`
+3. A 204 response means it started. The GitHub schedules stay on as a fallback.
+
+### Who is buying: shareholding and bulk/block deals
+
+`scanner/ownership.py` reads two NSE sources (settings: `ownership` and `deals` in `config.yaml`):
+
+- **Shareholding, each quarter:** promoter, FII, DII and mutual-fund holding plus the share of promoter
+  holding that is pledged, from the shareholding-pattern XBRL filings (cached in `data/ownership/`).
+  Promoter, FII or MF holding rising (or the pledge falling) by more than the thresholds is **positive**;
+  the reverse is **negative**; both directions at once is **mixed** and not flagged. Promoter and pledge
+  changes count double.
+- **Bulk and block deals:** netted per client and valued in ₹ crore. A client who bought and sold about
+  the same quantity is treated as intraday churn and ignored.
+
+Where they show up:
+- **Holdings digest:** `🟢 SYMBOL · Ownership: FII 10.00% → 12.00% (+2.00pp)` and
+  `🔴 SYMBOL · Deals: Net selling ₹250 cr …`, sent once per new quarter or new set of deals.
+- **Daily scan:** picks get green flags `ownership_up` / `deals_buying` or red flags `ownership_down` /
+  `deals_selling` (deals over the last 30 days). Flags only: they never add or remove a pick.
 
 ### Quarterly results
 
@@ -175,6 +297,11 @@ the keys). Model names are in `config.yaml` under `news.llm`.
   Nifty 50 is under its 200 DMA, costs and liquid-fund yield on cash included, compared with
   Nifty 50 / Nifty 500 buy-and-hold.
 
+`experiments_retest.yaml` (pick it in the workflow's "Variant file" box) compares buying the breakout,
+waiting for a retest (`entry.mode: retest`) and half each (`split`), under the rule-based exits and the
+fixed +15% / −5% exits (`exits.mode: fixed`). Its report also shows how many breakouts never gave a
+retest and what skipping them cost or saved.
+
 Pullbacks are switched off (`setups.pullback.enabled: false`) after losing money in the backtest.
 
 ## Rules
@@ -226,11 +353,28 @@ global gate.
 
 ## Data sources
 
-- Prices: Yahoo Finance via `yfinance` (`.NS` tickers, adjusted). It's free and unofficial, so
-  occasional gaps happen and missing symbols are logged. For production, swap `data.py` to
-  Kite/Upstox.
+- Prices: Yahoo Finance via `yfinance` (`.NS` tickers, split/bonus/dividend adjusted) for the
+  full history. It's free and unofficial, so occasional gaps happen and missing symbols are
+  logged. For production, swap `data.py` to Kite/Upstox.
+- **NSE's official MCP server** (`data.nse_mcp` in `config.yaml`, `scanner/nse_official.py`),
+  used lightly, about 20-30 calls per scan:
+  - Nifty 50, Nifty 500 and India VIX history come from NSE instead of Yahoo.
+  - The latest session's OHLCV for every stock comes from NSE's bulk quotes. If Yahoo's last
+    close differs by more than 0.5% it is replaced; if Yahoo hasn't published the session yet,
+    NSE's bar is appended, so a late Yahoo feed no longer makes the scan stale.
+    A move over `verify_gap_pct` is first checked for a split or bonus; if NSE can't rule one out, the stock waits for Yahoo.
+  - The same prices feed the India paper portfolios. A session is used only once 80% of stocks and the Nifty have it.
+  - Ex-dividend dates for the stocks that pass the gates come from NSE's corporate actions.
+
+  Bulk history is deliberately *not* taken from NSE: its firewall returns HTTP 403 after a few
+  hundred rapid calls, and its prices are unadjusted. Every run is capped (`max_calls`) and stops
+  calling NSE after the first 403; on any failure the Yahoo data is used unchanged. The scan
+  report's `nse_mcp` field shows what NSE supplied. NSE labels this data informational and
+  educational, so keep it to personal use. The **NSE MCP probe** workflow (manual) lists the
+  server's current tools and sample responses if NSE changes something.
 - Delivery %: NSE full bhavcopy for the session date. If unavailable, the delivery score is set
   to neutral and a warning is logged.
-- India VIX: `^INDIAVIX` on Yahoo. If it's missing, the VIX rule is skipped.
+- India VIX: from NSE (above), falling back to `^INDIAVIX` on Yahoo. If both are missing, the
+  VIX rule is skipped.
 
 Screening output only, not investment advice. Entry, stop and target are mechanical estimates.

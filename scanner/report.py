@@ -7,6 +7,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from .ownership import GOOD_FLAGS
+
 SCREEN_COLS = ["symbol", "company", "industry", "close", "bo_day", "base_high", "vol_ratio", "sma200",
                "above_200dma_pct", "roe_pct", "roe_source", "roe_fetched", "roe_stale", "status",
                "excluded"]
@@ -73,8 +75,17 @@ def _setup_line(p):
     return ""
 
 
-def _card(p, watch=False):
-    flags = " ".join(f"<span class=flag>{html.escape(f)}</span>" for f in p["flags"])
+def _card(p, watch=False, cur="₹"):
+    flags = " ".join(f"<span class='flag{' good' if f in GOOD_FLAGS else ''}'>{html.escape(f)}</span>"
+                     for f in p["flags"])
+    own, dl = p.get("ownership") or {}, p.get("deals") or {}
+    who = "".join([
+        f"<div class=m><b>Ownership ({html.escape(str(own.get('prev_quarter', '')))} → "
+        f"{html.escape(str(own.get('quarter', '')))}): {html.escape(own['verdict'])}</b> · "
+        f"{html.escape('; '.join(own.get('reasons', [])) or 'no big changes')}</div>"
+        if own.get("verdict") not in (None, "none", "error") else "",
+        f"<div class=m><b>Bulk/block deals: {html.escape(dl['verdict'])}</b> · net ₹{dl['net_cr']:,.1f} cr · "
+        f"{html.escape('; '.join(dl.get('lines', [])))}</div>" if dl.get("deals") else ""])
     comps = " · ".join(f"{k} {v}" for k, v in p["components"].items())
     nw = p.get("news") or {}
     news = "".join(
@@ -90,7 +101,7 @@ def _card(p, watch=False):
     size = "" if watch else (
         f"<td>{p.get('qty', 0)}</td><td>{_fmt(p.get('position_value'), 0)}</td>"
         f"<td>{_fmt(p.get('risk_amount'), 0)}</td>")
-    size_h = "" if watch else "<th>Qty</th><th>Value ₹</th><th>Risk ₹</th>"
+    size_h = "" if watch else f"<th>Qty</th><th>Value {cur}</th><th>Risk {cur}</th>"
     return f"""
 <div class=card>
   <div class=hd><b>{html.escape(p['symbol'])}</b> <span class=m>{html.escape(str(p['company']))} ·
@@ -102,6 +113,7 @@ def _card(p, watch=False):
   <td>{_fmt(p['stop'])}</td><td>{_fmt(p['t1'])}</td><td>{_fmt(p['risk_per_share'])}</td>
   <td>{_fmt(p['stop_atr'], 1)}</td><td>{_fmt(p['room_r'], 1)}</td>{size}<td>{_fmt(p['rs_rank'], 0)}</td></tr></table>
   <div class=m>{_setup_line(p)}</div>
+  {who}
   <div class=m>{_indicator_line(p)}</div>
   {'' if watch else f"<div class=plan>{html.escape(p.get('exit_plan', ''))}</div>"}
   <div class=m>Score parts: {comps}</div>
@@ -195,7 +207,7 @@ def _html(r: dict) -> str:
     rej = Counter(reason.split(":")[0] if reason.startswith("excluded") else reason
                   for x in r.get("rejected", []) for reason in x["reasons"])
     rej_html = "".join(f"<li>{html.escape(k)}: {v}</li>" for k, v in rej.most_common(20))
-    cards = "".join(_card(p) for p in r["picks"])
+    cards = "".join(_card(p, cur=r.get("currency", "₹")) for p in r["picks"])
     watch = "".join(_card(p, watch=True) for p in r.get("watchlist", []))
     note = f"<p class=warn>{html.escape(r['note'])}</p>" if r.get("note") else ""
     return f"""<!doctype html><html><head><meta charset=utf-8>
@@ -208,6 +220,7 @@ body{{background:var(--bg);color:var(--fg);font:14px/1.5 system-ui,sans-serif;pa
 .hd{{display:flex;gap:8px;align-items:baseline}} .score{{margin-left:auto;font-weight:700;color:var(--acc);font-size:18px}}
 .m{{color:var(--m);font-size:12px}} .tag{{background:var(--acc);color:var(--bg);border-radius:4px;padding:1px 6px;font-size:12px}}
 .flag{{border:1px solid var(--warn);color:var(--warn);border-radius:4px;padding:0 5px;font-size:11px}}
+.flag.good{{border-color:var(--acc);color:var(--acc)}}
 .plan{{margin:6px 0;padding:6px 8px;border-left:3px solid var(--acc);font-size:13px}}
 table{{border-collapse:collapse;margin:8px 0;font-size:12px}} th,td{{padding:3px 8px;border-bottom:1px solid var(--line);text-align:right}}
 .warn{{color:var(--warn);font-weight:600}} a{{color:var(--acc)}} .news{{margin:6px 0 0;padding-left:18px}}
@@ -215,7 +228,7 @@ table{{border-collapse:collapse;margin:8px 0;font-size:12px}} th,td{{padding:3px
 <h1>Stock scan · session {r['session']}</h1>
 {note}
 <p><b>Market:</b> {reg['regime'].upper()} · breadth {reg['breadth_pct']}% above 50 DMA ·
-India VIX {_fmt(reg.get('vix'), 1)} · position size ×{reg['size_mult']}
+{r.get("vix_label", "India VIX")} {_fmt(reg.get('vix'), 1)} · position size ×{reg['size_mult']}
 · {len(r['picks'])} picks · {r.get('passed_gates', '–')} passed all gates of {r.get('evaluated', '–')} evaluated</p>
 <ul>{bench}</ul>
 {_macro(r.get('macro'))}

@@ -1,0 +1,14 @@
+# India: the US Double 7s paper-trade rule on NSE stocks. Backtest only; the India scan does not use it.
+# Costs: 0.25% is config.yaml's round-trip figure, 0.5% adds slippage. Fixed before any result was seen.
+name: india_double7
+period: 10y
+
+dip_variants:
+  D7_cost_0.25: {rule: double7, cost_pct: 0.25}
+  D7_cost_0.5:  {rule: double7, cost_pct: 0.5}
+
+momentum_variants:
+  M1_momentum_always_invested:
+    momentum: {regime_filter: false}
+  EW_all_stocks_equal_weight:       # the same stocks with no selection: carries the same hindsight bias
+    momentum: {top_n: 1000, exit_rank: 1000, regime_filter: false}

@@ -1,0 +1,29 @@
+# India momentum through 2008. No past index lists go back that far, so this uses TODAY'S stocks: returns are
+# far too high and must not be quoted. Only the falls, compared between variants, mean anything.
+# Sensex instead of the Nifty (Yahoo's Nifty starts in late 2007). Prices then are tiny after later splits and
+# rupee turnover was far lower, so those two gates are loosened for every variant alike.
+name: india_crash
+period: 22y
+test_from: 2006-06-01
+benchmarks: {sensex: "^BSESN"}
+config:
+  market: {primary_benchmark: sensex, rs_benchmark: sensex}
+  gates: {min_price: 1, min_median_turnover_cr: 1, min_avg_volume: 10000}
+  universe:
+    liquidity_overrides:
+      niftysmallcap250: {min_median_turnover_cr: 1, min_avg_volume: 10000}
+
+momentum_variants:
+  Live_cash_rule: {}
+  1_smooth_climbers:
+    momentum: {score: smooth}
+  2_near_52w_high:
+    momentum: {score: high52}
+  3a_risk_sizing_plus_cash_rule:
+    momentum: {target_vol_pct: 15}
+  3b_risk_sizing_only:
+    momentum: {target_vol_pct: 15, regime_filter: false}
+  Always_invested:
+    momentum: {regime_filter: false}
+  All_stocks_equal_weight:
+    momentum: {top_n: 1000, exit_rank: 1000, regime_filter: false}

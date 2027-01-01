@@ -296,9 +296,14 @@ def _cfg(tmp_path):
     cfg["journal"] = {"path": str(tmp_path / "journal.csv"), "state_path": str(tmp_path / "state.json")}
     cfg["universe"]["exclude_file"] = str(tmp_path / "none.csv")
     cfg["macro"]["enabled"] = False      # network; tested separately with mocks
+    cfg["data"]["nse_mcp"]["enabled"] = False   # network; tested in test_nse_official.py
     cfg["news"]["enabled"] = False
     cfg["results"]["cache_dir"] = str(tmp_path / "results")
     cfg["results"]["enabled"] = False    # network; tested separately with mocks
+    cfg["ownership"]["enabled"] = cfg["deals"]["enabled"] = False   # network; tested with FakeNSE
+    cfg["ownership"]["cache_dir"] = str(tmp_path / "ownership")
+    cfg["tracker"]["path"] = str(tmp_path / "reports" / "trades")
+    cfg["tracker_wide"]["path"] = str(tmp_path / "reports" / "trades_wide")
     cfg["screen"].update(roe_cache=str(tmp_path / "fundamentals.json"), request_delay_sec=0)
     return cfg
 
@@ -684,6 +689,7 @@ def test_premarket_recheck(monkeypatch, tmp_path):
                        for s in ("GOOD", "BAD")], "2026-10-23", {"regime": "strong", "size_mult": 1})
     J.save(jdf, cfg["journal"]["path"])
     monkeypatch.setattr(premarket, "bse_code_map", lambda *a: {})
+    monkeypatch.setattr("scanner.universe._fetch_csv", lambda fname: None)     # offline: use the cached lists
 
     def fake_check(symbol, company, isin, cfg, codes, max_age_hours=None):
         assert max_age_hours == cfg["news"]["premarket_lookback_hours"]
@@ -1001,6 +1007,594 @@ def test_premarket_stands_down_when_late_or_repeated(tmp_path):
     assert premarket.run(cfg, now=early)["note"] == "already checked today"
 
 
+# ------------------------------------------------------------------ holdings news
+def _holdings_cfg(tmp_path):
+    cfg = copy.deepcopy(CFG)
+    f = tmp_path / "holdings.csv"
+    f.write_text('symbol,company,kind,query\nACME,Acme Industries,stock,\n'
+                 'BADCO,Bad Co,stock,\nQUIET,Quiet Ltd,stock,\nSILV,Silver price,etf,"silver price"\n')
+    cfg["holdings_news"].update(file=str(f), state_path=str(tmp_path / "state.json"))
+    cfg["news"]["sources"]["bse"] = False
+    cfg["ownership"]["enabled"] = cfg["deals"]["enabled"] = False
+    return cfg
+
+
+def _fake_news(monkeypatch):
+    from scanner import holdings as H
+    news = {"Acme Industries": "Acme Industries profit jumps 40%, record order book",
+            "Bad Co": "SEBI show-cause notice to Bad Co promoters",
+            "silver price": "Silver prices slump 5% on strong dollar"}
+    seen_queries = []
+
+    def fake_fetch(company, symbol, days, fresh, max_items, query=None):
+        seen_queries.append(query)
+        t = news.get(query or company)
+        items = [{"title": t, "source": "Test", "link": f"https://example.com/{symbol}",
+                  "published": "", "age_hours": 3.0}] if t else []
+        return {"items": items}
+
+    def fake_llm(prompt, cfg):
+        bad = "notice to Bad Co" in prompt
+        if bad or "Silver prices slump" in prompt:
+            line = "SEBI show-cause notice to Bad Co promoters" if bad else \
+                "Silver prices slump 5% on strong dollar"
+            return json.dumps({"verdict": "negative", "reason": "bad for holders", "key_headline": line})
+        return json.dumps({"verdict": "positive", "reason": "strong results",
+                           "key_headline": "Acme Industries profit jumps 40%, record order book"})
+    monkeypatch.setattr(H, "fetch_news", fake_fetch)
+    monkeypatch.setattr(H, "gemini_text", fake_llm)
+    return seen_queries
+
+
+def test_holdings_news_tags_and_dedupes(monkeypatch, tmp_path):
+    from scanner import holdings as H
+    cfg = _holdings_cfg(tmp_path)
+    queries = _fake_news(monkeypatch)
+    sent = []
+    now = datetime(2026, 11, 10, 7, 35)   # a Tuesday
+    res = H.run(cfg, now, send=lambda t: sent.append(t) or True)
+    by = {r["symbol"]: r for r in res["results"]}
+    assert by["ACME"]["verdict"] == "positive" and by["BADCO"]["verdict"] == "negative"
+    assert by["SILV"]["verdict"] == "negative" and by["QUIET"]["verdict"] == "none"
+    assert "silver price" in queries                       # ETF uses its own query
+    assert res["lookback_hours"] == cfg["holdings_news"]["lookback_hours"]
+    text = "\n".join(sent)
+    assert text.index("Negative") < text.index("Positive")   # bad news first
+    assert "🔴 <b>BADCO</b>" in text and "🟢 <b>ACME</b>" in text
+    assert 'href="https://example.com/ACME"' in text and "QUIET" in text
+
+    sent.clear()                                            # second run: same news, nothing new
+    res2 = H.run(cfg, now, send=lambda t: sent.append(t) or True)
+    assert all(r["already_sent"] for r in res2["results"] if r["verdict"] != "none")
+    assert "No material new news" in sent[0]
+
+
+def test_holdings_news_dry_run_remembers_nothing(monkeypatch, tmp_path):
+    from scanner import holdings as H
+    cfg = _holdings_cfg(tmp_path)
+    _fake_news(monkeypatch)
+    H.run(cfg, datetime(2026, 11, 9, 7, 35), send=None)     # Monday: weekend lookback
+    assert not (tmp_path / "state.json").exists()
+    res = H.run(cfg, datetime(2026, 11, 9, 7, 35), send=None)
+    assert res["lookback_hours"] == cfg["holdings_news"]["monday_lookback_hours"]
+    assert not any(r["already_sent"] for r in res["results"])
+
+
+def test_holdings_news_falls_back_to_keywords(monkeypatch, tmp_path):
+    from scanner import holdings as H
+    cfg = _holdings_cfg(tmp_path)
+    _fake_news(monkeypatch)
+    def boom(prompt, cfg):
+        raise RuntimeError("no key")
+    monkeypatch.setattr(H, "gemini_text", boom)
+    monkeypatch.setattr(H, "groq_text", boom)
+    res = H.run(cfg, datetime(2026, 11, 10, 7, 35), send=None)
+    by = {r["symbol"]: r for r in res["results"]}
+    assert by["BADCO"]["verdict"] == "negative" and by["BADCO"]["method"] == "keywords"
+    assert by["ACME"]["verdict"] == "positive"
+
+
+def test_holdings_file_in_repo_loads():
+    from scanner.holdings import load_holdings
+    h = load_holdings(CFG["holdings_news"]["file"])
+    syms = {x["symbol"] for x in h}
+    assert {"M&M", "WAAREEENER", "SILVERBEES/SILVERIETF", "MON100"} <= syms
+    assert all(x["query"] for x in h if x["kind"] == "etf")
+
+
+def test_holdings_news_reports_fetch_failure(monkeypatch, tmp_path):
+    from scanner import holdings as H
+    cfg = _holdings_cfg(tmp_path)
+    monkeypatch.setattr(H, "fetch_news", lambda *a, **k: {"items": [], "error": "403"})
+    res = H.run(cfg, datetime(2026, 11, 10, 7, 35), send=None)
+    assert "Couldn't fetch any news" in res["messages"][0]
+    assert "No material new news" not in res["messages"][0]
+
+
+# ------------------------------------------------------------------ ownership + deals
+def _shp_xml(promoter, fii, dii, mf, pledge=None):
+    """Minimal shareholding-pattern XBRL in NSE's real tag/context format (fractions of 1)."""
+    t = lambda tag, ctx, v: f'<in-bse-shp:{tag} contextRef="{ctx}" unitRef="pure" decimals="4">{v}</in-bse-shp:{tag}>'
+    P = "ShareholdingAsAPercentageOfTotalNumberOfShares"
+    body = [t(P, "ShareholdingOfPromoterAndPromoterGroup_ContextI", promoter / 100),
+            t(P, "InstitutionsForeign_ContextI", fii / 100), t(P, "InstitutionsDomestic_ContextI", dii / 100),
+            t(P, "MutualFundsOrUTI_ContextI", mf / 100), t(P, "MutualFundsOrUTI_Context15", 0.0146)]
+    if pledge is not None:
+        body.append(t("EncumberedShareUnderPledgedAsPercentageOfTotalNumberOfShares",
+                      "ShareholdingOfPromoterAndPromoterGroup_ContextI", pledge / 100))
+    return "<xbrli:xbrl>" + "".join(body) + "</xbrli:xbrl>"
+
+
+class FakeNSE:
+    """Stands in for NSEClient: shareholding master + XBRL files + deals API."""
+    def __init__(self, filings, deals=None):
+        self.filings, self.deals, self.xbrl_gets = filings, deals or {}, 0
+
+    def json(self, path):
+        if "share-holdings-master" in path:
+            from urllib.parse import unquote
+            raw = path.split("symbol=")[1]
+            assert "&" not in raw, "symbol must be URL-encoded (M&M)"
+            sym = unquote(raw)
+            return [{"date": d, "broadcastDate": b, "xbrl": f"https://x/{sym}_{d}_{b}.xml", "pr_and_prgrp": "1"}
+                    for d, b, _ in self.filings.get(sym, [])]
+        if "bulk-block-short-deals" in path:
+            return {"data": self.deals.get("block" if "block_deals" in path else "bulk", [])}
+        raise AssertionError(path)
+
+    def get(self, url):
+        self.xbrl_gets += 1
+        for sym, rows in self.filings.items():
+            for d, b, xml in rows:
+                if url == f"https://x/{sym}_{d}_{b}.xml":
+                    return type("R", (), {"text": xml})()
+        raise AssertionError(url)
+
+
+def _deal(sym, client, side, qty, price, day="06-NOV-2026"):
+    return {"BD_DT_DATE": day, "BD_SYMBOL": sym, "BD_CLIENT_NAME": client, "BD_BUY_SELL": side,
+            "BD_QTY_TRD": qty, "BD_TP_WATP": price}
+
+
+def test_parse_shp_xbrl_reads_holdings_and_pledge():
+    from scanner.ownership import parse_shp_xbrl
+    r = parse_shp_xbrl(_shp_xml(40.17, 19.43, 27.17, 21.4, pledge=16.47))
+    assert r == {"promoter": 40.17, "fii": 19.43, "dii": 27.17, "mf": 21.4, "pledge": 16.47}
+    assert parse_shp_xbrl(_shp_xml(40, 19, 27, 21))["pledge"] == 0.0    # no pledge tag -> 0
+
+
+def test_shareholding_uses_latest_revision_and_caches(tmp_path):
+    from scanner.ownership import shareholding
+    fake = FakeNSE({"ACME": [
+        ("30-JUN-2026", "17-JUL-2026 15:05:32", _shp_xml(50.0, 10.0, 20.0, 8.0)),
+        ("30-SEP-2026", "08-OCT-2026 17:07:27", _shp_xml(49.0, 11.0, 20.0, 9.0)),
+        ("30-SEP-2026", "20-OCT-2026 10:00:00", _shp_xml(51.0, 12.0, 20.0, 9.5)),   # revised filing
+        ("31-MAR-2026", "15-APR-2026 10:00:00", _shp_xml(52.0, 9.0, 20.0, 7.0))]})
+    sh = shareholding(fake, "ACME", str(tmp_path))
+    assert (sh["quarter"], sh["prev_quarter"]) == ("Q2 FY27", "Q1 FY27")
+    assert sh["latest"]["promoter"] == 51.0 and sh["change"]["fii"] == 2.0 and sh["change"]["mf"] == 1.5
+    n = fake.xbrl_gets
+    shareholding(fake, "ACME", str(tmp_path))
+    assert fake.xbrl_gets == n                                            # second run reads the cache
+
+
+def test_score_ownership_directions():
+    from scanner.ownership import score_ownership
+    cfg = copy.deepcopy(CFG)
+    def sh(prev, latest):
+        keys = ("promoter", "fii", "dii", "mf", "pledge")
+        p, l = dict(zip(keys, prev)), dict(zip(keys, latest))
+        return {"quarter": "Q2 FY27", "prev_quarter": "Q1 FY27", "prev": p, "latest": l,
+                "change": {k: round(l[k] - p[k], 2) for k in keys}}
+    up = score_ownership(sh((40, 18, 25, 20, 0), (41, 19, 25, 21, 0)), cfg)
+    assert up["verdict"] == "positive" and any("Promoter" in r for r in up["reasons"])
+    down = score_ownership(sh((40, 18, 25, 20, 0), (40, 16, 25, 18, 0)), cfg)
+    assert down["verdict"] == "negative" and len(down["reasons"]) == 2
+    pledged = score_ownership(sh((40, 18, 25, 20, 5), (40, 18, 25, 20, 12)), cfg)
+    assert pledged["verdict"] == "negative" and "pledge" in pledged["reasons"][0]
+    released = score_ownership(sh((40, 18, 25, 20, 12), (40, 18, 25, 20, 5)), cfg)
+    assert released["verdict"] == "positive"
+    tiny = score_ownership(sh((40, 18, 25, 20, 0), (40.1, 18.2, 25, 20.3, 0)), cfg)
+    assert tiny["verdict"] == "neutral" and not tiny["reasons"]
+    assert score_ownership({"error": "x"}, cfg)["verdict"] == "none"
+
+
+def test_score_deals_nets_clients_and_ignores_churn():
+    from scanner.ownership import fetch_deals, score_deals
+    fake = FakeNSE({}, {"bulk": [_deal("ACME", "TRADER ONE", "BUY", 189020, 40.9),
+                                 _deal("ACME", "TRADER ONE", "SELL", 189020, 39.1),      # churn
+                                 _deal("ACME", "BIG FUND", "BUY", 500000, 500)],          # ₹25 cr
+                        "block": [_deal("BADCO", "PROMOTER CO", "SELL", 5000000, 501),   # ₹250 cr
+                                  _deal("BADCO", "SOME MF", "BUY", 100000, 501),
+                                  _deal("SMALL", "X", "BUY", 1000, 100)]})
+    from datetime import date
+    rows = fetch_deals(fake, date(2026, 11, 1), date(2026, 11, 7))
+    assert len(rows) == 6 and rows[0]["date"] == "2026-11-06"
+    by = {}
+    for r in rows:
+        by.setdefault(r["symbol"], []).append(r)
+    cfg = copy.deepcopy(CFG)
+    acme = score_deals(by["ACME"], cfg)
+    assert acme["verdict"] == "positive" and acme["net_cr"] == 25.0
+    assert len(acme["lines"]) == 1 and "Big Fund bought" in acme["lines"][0]
+    bad = score_deals(by["BADCO"], cfg)
+    assert bad["verdict"] == "negative" and bad["net_cr"] < -200
+    assert score_deals(by["SMALL"], cfg)["verdict"] == "neutral"            # ₹0.01 cr, below threshold
+    assert score_deals([], cfg)["verdict"] == "none"
+
+
+def test_holdings_digest_includes_ownership_and_deals(monkeypatch, tmp_path):
+    from scanner import holdings as H
+    cfg = _holdings_cfg(tmp_path)
+    cfg["ownership"].update(enabled=True, cache_dir=str(tmp_path / "own"))
+    cfg["deals"]["enabled"] = True
+    _fake_news(monkeypatch)
+    fake = FakeNSE({"ACME": [("30-JUN-2026", "17-JUL-2026 10:00:00", _shp_xml(50, 10, 20, 8)),
+                             ("30-SEP-2026", "08-OCT-2026 10:00:00", _shp_xml(50, 12, 20, 9))],
+                    "BADCO": [("30-JUN-2026", "17-JUL-2026 10:00:00", _shp_xml(60, 10, 20, 8, pledge=2)),
+                              ("30-SEP-2026", "08-OCT-2026 10:00:00", _shp_xml(58, 10, 20, 8, pledge=9))]},
+                   {"block": [_deal("BADCO", "PROMOTER CO", "SELL", 5000000, 501)]})
+    monkeypatch.setattr(H, "NSEClient", lambda **k: fake)
+    sent = []
+    now = datetime(2026, 11, 10, 7, 35)
+    res = H.run(cfg, now, send=lambda t: sent.append(t) or True)
+    rows = {(r["symbol"], r.get("label")): r for r in res["results"]}
+    assert rows[("ACME", "Ownership")]["verdict"] == "positive"
+    assert rows[("BADCO", "Ownership")]["verdict"] == "negative"
+    assert rows[("BADCO", "Deals")]["verdict"] == "negative"
+    text = "\n".join(sent)
+    assert "🟢 <b>ACME</b> · Ownership: FII 10.00% → 12.00% (+2.00pp)" in text
+    assert "🔴 <b>BADCO</b> · Deals: Net selling ₹250.5 cr" in text
+    assert "Promoter pledge 2.0% → 9.0%" in text
+    sent.clear()                                         # same quarter, same deals -> not repeated
+    res2 = H.run(cfg, now, send=lambda t: sent.append(t) or True)
+    assert all(r["already_sent"] for r in res2["results"] if r.get("label"))
+    assert "Ownership" not in sent[0] and "Deals" not in sent[0]
+
+
+def test_scan_annotate_flags_and_rendering(tmp_path):
+    from datetime import date
+    from scanner import notify, report
+    from scanner.ownership import annotate
+    cfg = copy.deepcopy(CFG)
+    cfg["ownership"]["cache_dir"] = str(tmp_path)
+    fake = FakeNSE({"ACME": [("30-JUN-2026", "17-JUL-2026 10:00:00", _shp_xml(50, 10, 20, 8)),
+                             ("30-SEP-2026", "08-OCT-2026 10:00:00", _shp_xml(51, 12, 20, 9))]},
+                   {"bulk": [_deal("ACME", "BIG FUND", "BUY", 500000, 500)]})
+    p = {"symbol": "ACME", "flags": ["earnings_soon"]}
+    annotate([p], fake, cfg, date(2026, 11, 9))
+    assert {"ownership_up", "deals_buying", "earnings_soon"} <= set(p["flags"])
+    assert p["ownership"]["verdict"] == "positive" and p["deals"]["net_cr"] == 25.0
+    fake.filings["M&M"] = fake.filings["ACME"]
+    mm = {"symbol": "M&M", "flags": []}
+    annotate([mm], fake, cfg, date(2026, 11, 9))           # '&' must be encoded in the URL
+    assert mm["ownership"]["verdict"] == "positive"
+    broken = {"symbol": "NOPE", "flags": []}
+    annotate([broken], fake, cfg, date(2026, 11, 9))       # unknown symbol: no crash, no flags
+    assert broken["flags"] == []
+    from scanner.ownership import GOOD_FLAGS
+    assert {"ownership_up", "deals_buying"} == GOOD_FLAGS
+
+
+def test_pipeline_flags_ownership_green_in_telegram_and_report(monkeypatch, tmp_path):
+    syms, uni = _universe(30)
+    data = _market(syms)
+    monkeypatch.setattr(pipeline, "load_universe", lambda *a, **k: uni)
+    monkeypatch.setattr(pipeline, "download_prices", lambda s, **k: {x: data[x] for x in s if x in data})
+    monkeypatch.setattr(pipeline, "fetch_delivery", lambda d: {})
+    monkeypatch.setattr(pipeline, "upcoming_events", lambda *a: [])
+    base = pipeline.run(_cfg(tmp_path / "base"), with_news=False)
+    first = base["picks"][0]["symbol"]
+    cfg = _cfg(tmp_path)
+    cfg["ownership"]["enabled"] = cfg["deals"]["enabled"] = True
+    fake = FakeNSE({first: [("30-JUN-2026", "17-JUL-2026 10:00:00", _shp_xml(50, 10, 20, 8)),
+                            ("30-SEP-2026", "08-OCT-2026 10:00:00", _shp_xml(51, 12, 20, 9))]},
+                   {"bulk": [_deal(first, "BIG FUND", "BUY", 500000, 500)]})
+    monkeypatch.setattr(pipeline, "NSEClient", lambda **k: fake)
+    res = pipeline.run(cfg, with_news=True)
+    p = next(x for x in res["picks"] if x["symbol"] == first)
+    assert {"ownership_up", "deals_buying"} <= set(p["flags"])
+    assert [x["symbol"] for x in res["picks"]] == [x["symbol"] for x in base["picks"]]   # flags only
+    from scanner import notify
+    text = notify.format_summary(res, max_picks=10)
+    assert "🟢 ownership_up, deals_buying" in text
+    html_out = (tmp_path / "reports").rglob("*.html")
+    page = "".join(f.read_text() for f in html_out)
+    assert "class='flag good'>ownership_up" in page and "Big Fund bought" in page
+
+
+# ------------------------------------------------------------------ holdings news robustness
+def test_holdings_news_only_new_headlines_reach_the_llm(monkeypatch, tmp_path):
+    from scanner import holdings as H
+    cfg = _holdings_cfg(tmp_path)
+    titles = {"Acme Industries": ["Acme profit jumps 40% - Mint"]}
+    prompts = []
+
+    def fake_fetch(company, symbol, days, fresh, max_items, query=None):
+        return {"items": [{"title": t, "source": "T", "link": f"https://e.com/{k}", "published": "",
+                           "age_hours": 2.0} for k, t in enumerate(titles.get(company, []))]}
+
+    def fake_llm(prompt, cfg):
+        prompts.append(prompt)
+        repeat = "Already covered" in prompt
+        return json.dumps({"verdict": "neutral" if repeat else "positive", "reason": "r",
+                           "key_headline": "Acme profit jumps 40% - Mint"})
+    monkeypatch.setattr(H, "fetch_news", fake_fetch)
+    monkeypatch.setattr(H, "gemini_text", fake_llm)
+    send = lambda t: True
+    r1 = H.run(cfg, datetime(2026, 11, 10, 7, 35), send=send)
+    assert {r["symbol"]: r["verdict"] for r in r1["results"]}["ACME"] == "positive"
+
+    # evening: same story, now also under another outlet's headline -> only the new line is numbered,
+    # the old one is passed as "already covered", and the story is not flagged again
+    titles["Acme Industries"] = ["Acme profit jumps 40% - Economic Times",        # same title, new outlet
+                                 "Acme Q2: profit up 40% on record orders - Moneycontrol"]
+    prompts.clear()
+    r2 = H.run(cfg, datetime(2026, 11, 10, 18, 5), send=send)
+    acme = next(r for r in r2["results"] if r["symbol"] == "ACME")
+    assert acme["new_items"] == 1 and acme["verdict"] == "neutral"
+    assert "1. [T, 2.0h ago] Acme Q2: profit up 40%" in prompts[0]
+    assert "- Acme profit jumps 40% - Economic Times" in prompts[0] and "2. [" not in prompts[0]
+
+    # next morning: nothing new at all -> no LLM call, nothing flagged
+    prompts.clear()
+    r3 = H.run(cfg, datetime(2026, 11, 11, 7, 35), send=send)
+    assert not prompts and all(r["verdict"] == "none" for r in r3["results"])
+
+
+def test_holdings_news_slot_guard(monkeypatch, tmp_path):
+    from scanner import holdings as H
+    cfg = _holdings_cfg(tmp_path)
+    _fake_news(monkeypatch)
+    sent = []
+    send = lambda t: sent.append(t) or True
+    assert H._slot(datetime(2026, 11, 10, 7, 35)).endswith("-am")
+    assert H._slot(datetime(2026, 11, 10, 15, 19)).endswith("-mid")      # a very late morning run
+    assert H._slot(datetime(2026, 11, 10, 18, 5)).endswith("-pm")
+    H.run(cfg, datetime(2026, 11, 10, 18, 5), send=send, slot_guard=True)
+    n = len(sent)
+    backup = H.run(cfg, datetime(2026, 11, 10, 18, 35), send=send, slot_guard=True)   # backup schedule
+    assert backup["skipped"] and len(sent) == n
+    manual = H.run(cfg, datetime(2026, 11, 10, 18, 40), send=send)                   # manual run: always
+    assert not manual["skipped"] and len(sent) > n
+    nxt = H.run(cfg, datetime(2026, 11, 11, 7, 35), send=send, slot_guard=True)      # next slot runs
+    assert not nxt["skipped"]
+    # a failed send does not mark the slot, so the backup retries
+    (tmp_path / "f").mkdir()
+    cfg2 = _holdings_cfg(tmp_path / "f")
+    H.run(cfg2, datetime(2026, 11, 10, 7, 35), send=lambda t: False, slot_guard=True)
+    assert not H.run(cfg2, datetime(2026, 11, 10, 8, 5), send=send, slot_guard=True)["skipped"]
+
+
+def test_holdings_state_reads_old_format(tmp_path):
+    from scanner.holdings import load_state
+    p = tmp_path / "s.json"
+    p.write_text(json.dumps({"ACME": ["abc123"]}))
+    st = load_state(p)
+    assert st == {"sent": {"ACME": ["abc123"]}, "seen": {}, "slots": {}}
+    assert load_state(tmp_path / "missing.json") == {"sent": {}, "seen": {}, "slots": {}}
+
+
+def test_holdings_baseline_marks_seen_without_sending(monkeypatch, tmp_path):
+    from scanner import holdings as H
+    cfg = _holdings_cfg(tmp_path)
+    _fake_news(monkeypatch)
+    calls = []
+    monkeypatch.setattr(H, "gemini_text", lambda p, c: calls.append(p) or "{}")
+    b = H.baseline(cfg, datetime(2026, 11, 10, 18, 50))
+    assert b["slot"].endswith("-pm") and b["seen_added"]["ACME"] == 1 and not calls
+    assert H.run(cfg, datetime(2026, 11, 10, 19, 5), send=lambda t: True, slot_guard=True)["skipped"]
+    res = H.run(cfg, datetime(2026, 11, 11, 7, 35), send=lambda t: True)
+    assert not calls and all(r["verdict"] == "none" for r in res["results"])
+
+
+# ------------------------------------------------------------------ trade tracker
+from scanner import tracker as T
+
+
+def _tbars(rows, start="2026-12-01"):
+    idx = pd.bdate_range(start, periods=len(rows))
+    return pd.DataFrame(rows, columns=["open", "high", "low", "close"], index=idx)
+
+
+def _pick(sym="AAA", trigger=100.0, max_entry=102.0):
+    return {"symbol": sym, "company": sym + " Ltd", "industry": "X", "setup": "breakout",
+            "trigger": trigger, "max_entry": max_entry}
+
+
+def test_tracker_fill_then_target(tmp_path):
+    cfg = {"tracker": {"path": str(tmp_path / "trades")}}
+    rows = T.add_picks([], [_pick()], "2026-11-30")
+    rows = T.add_picks(rows, [_pick()], "2026-12-01")          # already tracked: not added again
+    assert len(rows) == 1 and rows[0]["action"] == "BUY" and rows[0]["status"] == "WAITING"
+    px = {"AAA": _tbars([[99, 101, 98, 100.5],                    # fills at the buy-stop 100
+                        [101, 106, 99, 105],                      # no exit
+                        [106, 116, 105, 114]])}                   # high >= 115 -> target
+    closed = T.update(rows, px, cfg)
+    r = rows[0]
+    assert r["entry_price"] == 100 and r["target"] == 115 and r["stoploss"] == 95
+    assert closed == [r] and r["status"] == "TARGET_HIT" and r["exit_price"] == 115
+    assert r["pnl_pct"] == 15 and r["days_held"] == 2 and r["alerted"] is False
+    msg = T.exit_message(r, rows)
+    assert "Trade profitable: AAA" in msg and "+15.00%" in msg
+    T.save(rows, cfg)
+    again = T.load(cfg["tracker"]["path"])
+    assert again[0]["status"] == "TARGET_HIT" and again[0]["recommended_on"] == "2026-11-30"
+    assert (tmp_path / "trades.html").exists() and (tmp_path / "trades.json").exists()
+    assert T.update(again, px, cfg) == []                         # nothing processed twice
+
+
+def test_tracker_stop_gap_and_expiry(tmp_path):
+    cfg = {"tracker": {"path": str(tmp_path / "trades"), "wait_sessions": 2}}
+    rows = T.add_picks([], [_pick("AAA"), _pick("BBB"), _pick("CCC")], "2026-11-30")
+    px = {"AAA": _tbars([[100.5, 101, 99, 100], [96, 97, 94, 95]]),   # fill 100.5, then low < 95.475
+          "BBB": _tbars([[103, 104, 102, 103]]),                       # opens above skip level
+          "CCC": _tbars([[98, 99, 97, 98], [98, 99, 97, 98]])}         # never triggers
+    T.update(rows, px, cfg)
+    a, b, c = rows
+    assert a["status"] == "STOPLOSS_HIT" and a["exit_price"] == a["stoploss"] and a["pnl_pct"] == -5
+    assert b["status"] == "SKIPPED_GAP" and c["status"] == "NOT_TRIGGERED"
+    assert "Stoploss hit: AAA" in T.exit_message(a, rows)
+    sm = T.summary(rows)
+    assert sm["closed"] == 1 and sm["losses"] == 1 and sm["not_bought"] == 2
+
+
+def test_exit_alert_sent_once_and_daily_files_deleted(monkeypatch, tmp_path):
+    import run_scan
+    cfg = _cfg(tmp_path)
+    rows = T.add_picks([], [_pick()], "2026-11-30")
+    T.update(rows, {"AAA": _tbars([[100, 100, 99, 100], [100, 120, 99, 118]])}, cfg)
+    T.save(rows, cfg)
+    out = tmp_path / "reports"
+    for name in ("scan_2026-11-27.html", "scan_2026-11-27.csv", "scan_2026-11-30.json"):
+        (out / name).write_text("x")
+    monkeypatch.setattr(run_scan, "run", lambda *a, **k: {"session": "2026-11-30", "duplicate": True, "stale": None})
+    sent = []
+    monkeypatch.setattr(run_scan.notify, "_call", lambda m, d, **k: sent.append(d["text"]) or True)
+    r = run_scan.scan_and_notify(cfg)
+    run_scan.scan_and_notify(cfg)
+    assert len(sent) == 1 and "Trade profitable: AAA" in sent[0]
+    assert r["notify"]["exit_alerts"] == "1/1 sent" and r["notify"]["deleted_daily_files"] == 3
+    assert not list(out.glob("scan_*")) and (out / "trades.csv").exists()
+
+
+# ------------------------------------------------------------------ retest entry + fixed exits
+from scanner import retest as RT
+
+
+def _rb(o, h, l, c, vol=80.0):
+    return {"open": o, "high": h, "low": l, "close": c, "volume": vol, "vol_avg50": 100.0, "atr": 2.0}
+
+
+def test_retest_confirms_only_after_a_quiet_retest_that_holds():
+    w = RT.new_watch(100, 2)
+    assert RT.step(w, _rb(104, 106, 103, 105), CFG)[0] == "watching"           # strong, but no retest yet
+    assert RT.step(w, _rb(103, 103, 100.5, 100.8), CFG)[0] == "watching"       # retest, red candle
+    state, plan = RT.step(w, _rb(101, 103, 100.4, 102.8), CFG)                 # green, closes high
+    assert state == "confirmed" and plan["trigger"] == pytest.approx(103 * 1.001)
+    assert plan["stop"] == pytest.approx(100.4 - 0.2) and plan["max_entry"] > plan["trigger"]
+
+    loud = RT.new_watch(100, 2)
+    assert RT.step(loud, _rb(101, 103, 100.4, 102.8, vol=150), CFG)[0] == "watching"   # heavy-volume dip
+    blocked = RT.new_watch(100, 2)
+    assert RT.step(blocked, _rb(101, 103, 100.4, 102.8), CFG, can_buy=False)[0] == "watching"
+
+
+def test_retest_failure_and_expiry():
+    assert RT.step(RT.new_watch(100, 2), _rb(100, 100, 98, 98.9), CFG)[0] == "failed"   # > 0.5 ATR below
+    w = RT.new_watch(100, 2)
+    states = [RT.step(w, _rb(110, 112, 109, 111), CFG)[0] for _ in range(10)]
+    assert states == ["watching"] * 9 + ["expired"]
+
+
+def test_fixed_exits():
+    cfg = copy.deepcopy(CFG)
+    cfg["exits"]["mode"] = "fixed"
+    plan = {"trigger": 100.0, "max_entry": 101.5, "stop": 99.0}
+    def sim(rows):
+        f = _tbars([[99, 99, 98, 99]] + rows)
+        return simulate({**{c: f[c].to_numpy() for c in f}, "ema20": f["close"].to_numpy(), "_index": f.index}, 0, plan, cfg)
+    win = sim([[100, 101, 98, 100]] + [[100, 101, 96, 100]] * 40 + [[110, 116, 109, 115]])   # no time exit
+    assert win["exit_reason"] == "target" and win["pct_return"] == 15 and win["risk_pct"] == 5
+    assert win["r_multiple"] == pytest.approx((15 - CFG["exits"]["cost_pct"]) / 5, abs=1e-3)
+    assert sim([[100, 101, 94, 96]])["exit_reason"] == "stop"                    # stopped on the entry day
+    both = sim([[100, 101, 99, 100], [100, 116, 94, 100]])
+    assert both["exit_reason"] == "stop"
+    gap = sim([[100, 101, 99, 100], [90, 91, 89, 90]])
+    assert gap["exit_reason"] == "gap_stop" and gap["pct_return"] == -10
+
+
+def test_tracker_follows_both_strategies(tmp_path):
+    cfg = copy.deepcopy(CFG)
+    cfg["tracker"]["path"] = str(tmp_path / "trades")
+    pick = {**_pick("AAA", 106, 107.6), "base_high": 100.0, "atr": 2.0}
+    rows = T.add_picks([], [pick], "2026-11-30", cfg["tracker"]["strategies"])
+    rows = T.add_picks(rows, [pick], "2026-12-01", cfg["tracker"]["strategies"])
+    assert [(r["strategy"], r["status"]) for r in rows] == [("breakout", "WAITING"), ("retest", "WATCHING")]
+    bars = [_rb(105, 107, 102, 103), _rb(103, 103, 100.5, 100.8), _rb(101, 103, 100.4, 102.8),
+            _rb(103, 105, 102.5, 104), _rb(104, 119, 103, 118)]
+    f = pd.DataFrame(bars, index=pd.bdate_range("2026-12-01", periods=5))
+    for n in range(1, 6):                       # one run per day, through the saved files each time
+        T.update(rows, {"AAA": f.iloc[:n]}, cfg)
+        T.save(rows, cfg)
+        if n == 1:
+            assert "waiting for a retest of 100.00" in "\n".join(T.summary_lines(rows))
+        if n == 3:
+            assert rows[1]["status"] == "WAITING" and rows[1]["buy_above"] == 103.1
+            assert "retest held" in "\n".join(T.summary_lines(rows))
+        rows = T.load(cfg["tracker"]["path"])
+    bo, rt = rows
+    assert bo["entry_price"] == 106 and bo["status"] == "STOPLOSS_HIT"     # the dip to 100.5 stops it out
+    assert rt["entry_price"] == 103.1 and rt["status"] == "TARGET_HIT" and rt["pnl_pct"] == 15
+    st = T.by_strategy(rows)
+    assert st["retest"]["wins"] == 1 and st["breakout"]["losses"] == 1
+    assert "retest entry" in T.exit_message(rt, rows)
+    assert "Which strategy is working" in (tmp_path / "trades.html").read_text()
+
+
+def test_tracker_entry_day_stop_and_failed_breakout(tmp_path):
+    cfg = copy.deepcopy(CFG)
+    rows = T.add_picks([], [{**_pick("AAA", 106, 107.6), "base_high": 100.0, "atr": 2.0}], "2026-11-30",
+                       ["breakout", "retest"])
+    f = pd.DataFrame([_rb(105, 107, 97, 98)], index=pd.bdate_range("2026-12-01", periods=1))
+    closed = T.update(rows, {"AAA": f}, cfg)
+    assert closed == [rows[0]] and rows[0]["status"] == "STOPLOSS_HIT" and rows[0]["days_held"] == 0
+    assert rows[1]["status"] == "BREAKOUT_FAILED" and T.summary(rows)["not_bought"] == 1
+
+
+def _retest_market(n_syms=24, n=900):
+    syms, uni = _universe(n_syms)
+    data = {}
+    for i, s in enumerate(syms):
+        rng = np.random.default_rng(100 + i)
+        r = rng.normal(0.0011, 0.012, n)
+        data[s] = ohlc(100 * np.cumprod(1 + r), vol=2e6 * np.exp(rng.normal(0, 0.5, n)) * (1 + 20 * np.abs(r)),
+                       rng_pct=0.02, seed=i)
+    data["^NSEI"] = data["^CRSLDX"] = ohlc(uptrend(n, start=20000, drift=0.0012, noise=0.003, seed=5))
+    return uni, data
+
+
+def test_backtest_and_tracker_agree_on_retest_trades(tmp_path):
+    from scanner import backtest
+    uni, data = _retest_market()
+    cfg = _cfg(tmp_path)
+    cfg["entry"]["mode"], cfg["exits"]["mode"] = "retest", "fixed"
+    cfg["sizing"]["max_open_positions"] = 1000
+    cfg["market"]["weak_action"] = "half"                   # same market rule for both: always allowed
+    cfg["market"]["vix_symbol"] = None
+    res = backtest.run_backtest(cfg, universe=uni, prices=data, write=False)
+    t = res["trades_df"]
+    t = t[t["status"].isin(["closed", "open", "failed_breakout", "retest_expired", "skipped_gap"])]
+    assert t["status"].isin(["closed", "open"]).sum() >= 5 and (t["status"] == "failed_breakout").any()
+    feats, _, _ = pipeline.load_market_data(cfg, list(uni["symbol"]), "5y", data)
+    want = {"failed_breakout": {"BREAKOUT_FAILED", "NOT_TRIGGERED"}, "skipped_gap": {"SKIPPED_GAP"},
+            "retest_expired": {"NOT_TRIGGERED", "BREAKOUT_FAILED"}, "open": {"OPEN"},
+            "closed": {"TARGET_HIT", "STOPLOSS_HIT"}}
+    for _, b in t.iterrows():
+        f = feats[b["symbol"]]
+        i = f.index.get_loc(pd.Timestamp(b["signal_date"]))
+        m = metrics_at(arrays(f), i, cfg, 90.0)
+        rows = T.add_picks([], [{**m, "symbol": b["symbol"]}], b["signal_date"], ["retest"])
+        T.update(rows, {b["symbol"]: f}, cfg)
+        r = rows[0]
+        assert r["status"] in want[b["status"]], (b.to_dict(), r)
+        if b["status"] in ("closed", "open"):
+            assert r["entry_date"] == b["fill_date"] and r["entry_price"] == pytest.approx(b["fill_price"], abs=0.011)
+        if b["status"] == "closed":
+            assert r["exit_date"] == b["exit_date"] and r["pnl_pct"] == pytest.approx(b["pct_return"], abs=0.02)
+
+
+def test_split_mode_uses_half_positions_and_reports(tmp_path):
+    from scanner.experiments import run_experiments
+    uni, data = _retest_market(n=700)
+    spec = yaml.safe_load(open("experiments_retest.yaml"))
+    res = run_experiments(_cfg(tmp_path), spec, universe=uni, prices=data, out_dir=str(tmp_path))
+    assert not res["errors"] and len(res["breakout"]) == 6
+    assert res["breakout"]["B1_retest_rule_exits"]["retest"]["signals"] > 0
+    assert not res["breakout"]["A1_breakout_rule_exits"]["retest"]
+    assert "What happened to the breakouts that waited" in res["markdown"]
+
+
 # ------------------------------------------------------------------ breakout screen
 def screen_cfg(tmp_path):
     cfg = copy.deepcopy(CFG)
@@ -1131,3 +1725,13 @@ def test_pipeline_survives_screen_failure(monkeypatch, tmp_path):
     monkeypatch.setattr(pipeline, "run_screen", boom)
     res = pipeline.run(_cfg(tmp_path), with_news=False)
     assert res["screen"] == {"error": "ValueError: bad data"} and "session" in res
+
+
+def test_screen_is_india_only_and_its_daily_file_is_deleted(tmp_path):
+    import run_scan
+    from scanner.config import load_config
+    assert not load_config("config_us.yaml")["screen"]["enabled"]
+    for n in ("screen_2026-12-30.csv", "screen_2026-12-31.csv", "scan_2026-12-30.html", "trades.csv"):
+        (tmp_path / n).write_text("x")
+    run_scan.delete_daily_reports(str(tmp_path), keep="2026-12-31")
+    assert {p.name for p in tmp_path.iterdir()} == {"screen_2026-12-31.csv", "trades.csv"}
