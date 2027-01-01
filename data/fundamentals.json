@@ -1,11 +1,66 @@
 {
+ "AEGISLOG": {
+  "roe_pct": 17.27,
+  "source": "yahoo_info",
+  "fetched": "2027-01-01"
+ },
+ "AETHER": {
+  "roe_pct": 10.13,
+  "source": "yahoo_info",
+  "fetched": "2027-01-01"
+ },
+ "BAJFINANCE": {
+  "roe_pct": 19.03,
+  "source": "yahoo_info",
+  "fetched": "2027-01-01"
+ },
+ "BIOCON": {
+  "roe_pct": 0.97,
+  "source": "yahoo_info",
+  "fetched": "2027-01-01"
+ },
+ "CPPLUS": {
+  "roe_pct": 22.56,
+  "source": "yahoo_info",
+  "fetched": "2027-01-01"
+ },
+ "CRAFTSMAN": {
+  "roe_pct": 12.35,
+  "source": "yahoo_info",
+  "fetched": "2027-01-01"
+ },
+ "GLENMARK": {
+  "roe_pct": 13.96,
+  "source": "yahoo_info",
+  "fetched": "2027-01-01"
+ },
  "ICICIGI": {
   "roe_pct": 13.63,
   "source": "yahoo_info",
   "fetched": "2027-01-01"
  },
+ "SANSERA": {
+  "roe_pct": 12.56,
+  "source": "yahoo_info",
+  "fetched": "2027-01-01"
+ },
+ "SONACOMS": {
+  "roe_pct": 11.88,
+  "source": "yahoo_info",
+  "fetched": "2027-01-01"
+ },
+ "SUNPHARMA": {
+  "roe_pct": 13.1,
+  "source": "yahoo_info",
+  "fetched": "2027-01-01"
+ },
  "TBOTEK": {
   "roe_pct": 17.49,
+  "source": "yahoo_info",
+  "fetched": "2027-01-01"
+ },
+ "YESBANK": {
+  "roe_pct": 8.17,
   "source": "yahoo_info",
   "fetched": "2027-01-01"
  }
