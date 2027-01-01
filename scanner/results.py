@@ -184,13 +184,14 @@ def pick_filings(rows: list[dict]) -> dict:
                 9: 30, 10: 31, 11: 30, 12: 31}[m]
         return date(y, m, last)
     return {"basis": "consolidated" if basis else "standalone", "latest": find(latest_to),
-            "prev": find(shift(latest_to, 3)), "year_ago": find(shift(latest_to, 12))}
+            "prev": find(shift(latest_to, 3)), "year_ago": find(shift(latest_to, 12)),
+            "prev_year_ago": find(shift(latest_to, 15))}
 
 
 def parse_xbrl(xml: bytes | str, start: date, end: date) -> dict:
     """Non-dimensional facts for the [start, end] period -> {metric: value}, plus all tags seen."""
     root = ET.fromstring(xml if isinstance(xml, bytes) else xml.encode())
-    ctx = {}
+    ctx, at_end = {}, set()
     for c in root.iter(f"{{{XBRLI}}}context"):
         per = c.find(f"{{{XBRLI}}}period")
         if per is None:
@@ -198,10 +199,19 @@ def parse_xbrl(xml: bytes | str, start: date, end: date) -> dict:
         s, e = per.findtext(f"{{{XBRLI}}}startDate"), per.findtext(f"{{{XBRLI}}}endDate")
         dims = c.find(f".//{{{XBRLI}}}segment") is not None or c.find(f".//{{{XBRLI}}}scenario") is not None
         ctx[c.get("id")] = (s, e, dims)
+        if not dims and per.findtext(f"{{{XBRLI}}}instant") == end.isoformat():
+            at_end.add(c.get("id"))
     want = (start.isoformat(), end.isoformat())
     facts: dict[str, float] = {}
+    sheet: dict[str, float] = {}          # balance sheet on the last day; only half-year and year-end filings have one
     for el in root:
         if not isinstance(el.tag, str) or "}" not in el.tag or el.get("contextRef") not in ctx:
+            continue
+        if el.get("contextRef") in at_end:
+            try:
+                sheet.setdefault(el.tag.split("}", 1)[1], float((el.text or "").strip()))
+            except ValueError:
+                pass
             continue
         s, e, dims = ctx[el.get("contextRef")]
         if dims or (s, e) != want:
@@ -211,6 +221,8 @@ def parse_xbrl(xml: bytes | str, start: date, end: date) -> dict:
         except ValueError:
             continue
     out = {k: next((facts[t] for t in tags if t in facts), None) for k, tags in TAGS.items()}
+    loans = [sheet[t] for t in ("BorrowingsCurrent", "BorrowingsNoncurrent") if t in sheet]
+    out["debt"] = sum(loans) if loans else None
     out["_revenue_tag"] = next((t for t in TAGS["revenue"] if t in facts), None)
     out["_tags"] = sorted(facts)
     return out
@@ -258,7 +270,7 @@ def snapshot(client: NSEClient, symbol: str, cache_dir: str = "data/results") ->
     try:
         cached = json.loads(path.read_text())
         if cached.get("seq") == latest["seq"] and cached.get("xbrl") == latest["xbrl"] \
-                and cached.get("version") == 4:
+                and cached.get("version") == 5:
             return cached
     except (OSError, ValueError):
         pass
@@ -268,10 +280,16 @@ def snapshot(client: NSEClient, symbol: str, cache_dir: str = "data/results") ->
         if q:
             parsed[k] = parse_xbrl(client.get(q["xbrl"]).content, q["from"], q["to"])
     L, P, Y = parsed.get("latest", {}), parsed.get("prev", {}), parsed.get("year_ago", {})
+    now, before, sheet_q = L, Y, latest        # June and December quarters have no balance sheet: use the one before
+    if L.get("debt") is None and P.get("debt") is not None:
+        now, sheet_q, before = P, sel["prev"], {}
+        q = sel.get("prev_year_ago")
+        if q:
+            before = parse_xbrl(client.get(q["xbrl"]).content, q["from"], q["to"])
     bank = L.get("_revenue_tag") == "InterestEarned"   # operating margin isn't meaningful for banks
     clean = all(x.get("expenses") for x in (L, Y) if x)      # the same formula for both quarters
     out = {
-        "version": 4, "source": "nse", "bank": bank, "symbol": symbol, "seq": latest["seq"], "xbrl": latest["xbrl"],
+        "version": 5, "source": "nse", "bank": bank, "symbol": symbol, "seq": latest["seq"], "xbrl": latest["xbrl"],
         "basis": sel["basis"],
         "quarter": quarter_label(latest["to"]), "period_end": latest["to"].isoformat(),
         "filed": latest["filed"].isoformat() if latest["filed"] else None,
@@ -288,6 +306,9 @@ def snapshot(client: NSEClient, symbol: str, cache_dir: str = "data/results") ->
         "sales_to_expenses_year_ago": None if bank else _sales_to_expenses(Y),
         "loss": (L.get("net_profit") or 0) < 0,
         "one_offs_left_out": clean,
+        "debt_date": sheet_q["to"].isoformat() if now.get("debt") is not None else None,
+        "debt_cr": _cr(now.get("debt")), "debt_year_ago_cr": _cr(before.get("debt")),
+        "debt_sales_cr": _cr(now.get("revenue")), "debt_sales_year_ago_cr": _cr(before.get("revenue")),
         "missing": [k for k in ("revenue", "net_profit") if L.get(k) is None],
         "tags_seen": L.get("_tags", [])[:80] if L.get("revenue") is None or L.get("net_profit") is None else [],
     }

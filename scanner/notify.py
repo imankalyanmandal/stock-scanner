@@ -123,7 +123,8 @@ def quality_lines(rows: list[dict] | None, limit: int = 10) -> list[str]:
         line = f"   <b>{e(r['symbol'])}</b> {e(r['score'])}"
         if r["checked"]:
             line += (f" · margin {icon.get(r['margin_ok'], '–')} · sales/expenses {icon.get(r['expenses_ok'], '–')}"
-                     f" · sales {icon.get(r['sales_ok'], '–')}")
+                     f" · sales {icon.get(r['sales_ok'], '–')} · sales/debt {icon.get(r['debt_ok'], '–')}"
+                     + (" (debt free)" if r["debt_cr"] == 0 else ""))
         elif r["score"] == "n/a":
             line += " (financial company)"
         out.append(line)
