@@ -29,7 +29,7 @@ jobs:
           rows = Q.run([], [uni[s] for s in names], cfg, lambda s: get_snapshot(c, s, cfg))
           for r in rows: print("VERIFY", json.dumps({k: r[k] for k in Q.COLUMNS if k not in ("session", "company", "found_by")}))
           for s in names:
-              try: d = json.load(open(f"/tmp/rc/{s}.json")); print("RAW", s, d["basis"], d["period_end"], d["revenue_cr"], d["net_profit_cr"])
+              try: d = json.load(open(f"/tmp/rc/{s}.json")); print("RAW", s, d["basis"], d["period_end"], d["revenue_cr"], d["net_profit_cr"], d["one_offs_left_out"], d["op_margin_pct"], d["op_margin_year_ago_pct"])
               except OSError: print("RAW", s, "none")
           for l in notify.quality_lines(rows): print("TG", l)
           P

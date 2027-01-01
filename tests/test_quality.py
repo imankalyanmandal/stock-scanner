@@ -88,3 +88,11 @@ def test_scan_writes_the_file_and_leaves_picks_alone(monkeypatch, tmp_path):
     assert picks[True] == picks[False] and len(picks[True]) >= 2
     rows = list(csv.DictReader(open(tmp_path / "True" / "quality.csv", encoding="utf-8")))
     assert {r["session"] for r in rows} == {END} and {p[0] for p in picks[True]} <= {r["symbol"] for r in rows}
+
+
+def test_margin_leaves_out_one_off_items():
+    """A one-time charge lowers profit before tax, not what the business earns from operations."""
+    q = {"revenue": 100.0, "expenses": 80.0, "finance_costs": 2.0, "depreciation": 5.0, "other_income": 3.0, "pbt": 23.0}
+    hit = {**q, "pbt": 13.0}
+    assert results._margin(q) == results._margin(q, True) == results._margin(hit, True) == 27.0
+    assert results._margin(hit) == 17.0

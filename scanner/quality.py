@@ -35,7 +35,7 @@ def check(row: dict, s: dict | None, cfg: dict) -> dict:
     out.update({k: "" if v is None else v for k, v in values.items()})
     out.update(passed=sum(done), checked=len(done), score=f"{sum(done)}/{len(done)}" if done else "no data")
     if len(done) < len(tests):
-        out["note"] = "some figures missing" if done else str(s.get("error") or "no quarterly figures")[:120]
+        out["note"] = "some figures missing" if done else str(s.get("error") or "no figures from a year ago")[:120]
     return out
 
 
