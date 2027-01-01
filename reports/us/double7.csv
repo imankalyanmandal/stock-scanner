@@ -1,12 +1,12 @@
 id,symbol,company,industry,status,signal_date,rsi2,entry_date,entry_price,last_date,last_close,current_pct,exit_date,exit_price,result,pnl_pct,pnl_after_cost_pct,index_pct,days_held
-1,CLX,Clorox,Consumer Staples,OPEN,2026-12-23,7.0,2026-12-24,104.38,2026-12-30,102.74,-1.57,,,,,,,3.0
-2,TGT,Target Corporation,Consumer Staples,OPEN,2026-12-24,15.9,2026-12-28,160.26,2026-12-30,158.41,-1.15,,,,,,,2.0
-3,NCLH,Norwegian Cruise Line Holdings,Consumer Discretionary,OPEN,2026-12-28,8.8,2026-12-29,17.8,2026-12-30,17.97,0.96,,,,,,,1.0
-4,MRNA,Moderna,Health Care,SELL_NEXT_OPEN,2026-12-28,9.8,2026-12-29,235.3,2026-12-30,259.88,10.45,,,,,,,1.0
-5,ULTA,Ulta Beauty,Consumer Discretionary,OPEN,2026-12-28,10.3,2026-12-29,602.78,2026-12-30,590.36,-2.06,,,,,,,1.0
-6,RCL,Royal Caribbean Group,Consumer Discretionary,OPEN,2026-12-28,14.1,2026-12-29,301.31,2026-12-30,306.89,1.85,,,,,,,1.0
-7,EL,Estée Lauder Companies (The),Consumer Staples,OPEN,2026-12-28,14.9,2026-12-29,101.83,2026-12-30,101.13,-0.69,,,,,,,1.0
-8,CHD,Church & Dwight,Consumer Staples,OPEN,2026-12-28,15.4,2026-12-29,108.25,2026-12-30,107.33,-0.85,,,,,,,1.0
-9,VTRS,Viatris,Health Care,OPEN,2026-12-28,17.5,2026-12-29,19.31,2026-12-30,19.12,-0.98,,,,,,,1.0
-10,EW,Edwards Lifesciences,Health Care,OPEN,2026-12-28,20.0,2026-12-29,105.32,2026-12-30,104.26,-1.01,,,,,,,1.0
-11,CVNA,Carvana,Consumer Discretionary,BUY_NEXT_OPEN,2026-12-30,3.4,,,2026-12-30,78.02,,,,,,,,
+1,CLX,Clorox,Consumer Staples,OPEN,2026-12-23,7.0,2026-12-24,104.38,2026-12-31,101.58,-2.68,,,,,,,4.0
+2,TGT,Target Corporation,Consumer Staples,OPEN,2026-12-24,15.9,2026-12-28,160.26,2026-12-31,156.95,-2.07,,,,,,,3.0
+3,NCLH,Norwegian Cruise Line Holdings,Consumer Discretionary,OPEN,2026-12-28,8.8,2026-12-29,17.8,2026-12-31,17.06,-4.16,,,,,,,2.0
+4,MRNA,Moderna,Health Care,CLOSED,2026-12-28,9.8,2026-12-29,235.3,2026-12-30,259.88,10.73,2026-12-31,260.54,PROFIT,10.73,10.17,-1.25,2.0
+5,ULTA,Ulta Beauty,Consumer Discretionary,OPEN,2026-12-28,10.3,2026-12-29,602.78,2026-12-31,583.54,-3.19,,,,,,,2.0
+6,RCL,Royal Caribbean Group,Consumer Discretionary,OPEN,2026-12-28,14.1,2026-12-29,301.31,2026-12-31,297.06,-1.41,,,,,,,2.0
+7,EL,Estée Lauder Companies (The),Consumer Staples,OPEN,2026-12-28,14.9,2026-12-29,101.83,2026-12-31,100.79,-1.02,,,,,,,2.0
+8,CHD,Church & Dwight,Consumer Staples,OPEN,2026-12-28,15.4,2026-12-29,108.25,2026-12-31,107.3,-0.88,,,,,,,2.0
+9,VTRS,Viatris,Health Care,OPEN,2026-12-28,17.5,2026-12-29,19.31,2026-12-31,19.05,-1.35,,,,,,,2.0
+10,EW,Edwards Lifesciences,Health Care,OPEN,2026-12-28,20.0,2026-12-29,105.32,2026-12-31,103.63,-1.6,,,,,,,2.0
+11,CVNA,Carvana,Consumer Discretionary,OPEN,2026-12-30,3.4,2026-12-31,76.93,2026-12-31,77.39,0.6,,,,,,,0.0
