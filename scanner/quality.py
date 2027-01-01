@@ -4,6 +4,8 @@ Latest quarter against the same quarter last year, from the companies' NSE filin
   margin    operating margin the same or higher (a dip up to `margin_tolerance_pp` still counts as the same)
   expenses  sales / total expenses (interest and depreciation included) higher
   sales     sales higher
+  debt      sales / debt higher, or (almost) no debt. Debt is in the half-year and year-end filings only, so after a
+            June or December quarter the latest balance sheet is compared with the one a year before it
 Financial companies are marked "not applicable": these ratios don't describe lenders and insurers.
 """
 import csv
@@ -13,7 +15,26 @@ from pathlib import Path
 log = logging.getLogger(__name__)
 COLUMNS = ["session", "symbol", "company", "industry", "found_by", "score", "passed", "checked", "quarter",
            "margin_pct", "margin_year_ago_pct", "margin_ok", "sales_to_expenses", "sales_to_expenses_year_ago",
-           "expenses_ok", "sales_growth_pct", "sales_ok", "note"]
+           "expenses_ok", "sales_growth_pct", "sales_ok",
+           "sales_to_debt", "sales_to_debt_year_ago", "debt_cr", "debt_year_ago_cr", "debt_date", "debt_ok", "note"]
+
+
+def debt_check(s: dict, small_pct: float) -> tuple[dict, bool | None]:
+    """(values to show, passed). None when a figure needed for the answer is missing."""
+    d, d0, r, r0 = (s.get(k) for k in ("debt_cr", "debt_year_ago_cr", "debt_sales_cr", "debt_sales_year_ago_cr"))
+
+    def ratio(sales, debt):
+        return round(sales / debt, 2) if sales and debt else None
+    now, before = ratio(r, d), ratio(r0, d0)
+    shown = {"sales_to_debt": now, "sales_to_debt_year_ago": before, "debt_cr": d, "debt_year_ago_cr": d0,
+             "debt_date": s.get("debt_date")}
+    if d is None or not r:
+        return shown, None
+    if d <= r * small_pct / 100:
+        return shown, True
+    if d0 is None or not r0:
+        return shown, None
+    return shown, d0 > 0 and now > before
 
 
 def check(row: dict, s: dict | None, cfg: dict) -> dict:
@@ -29,9 +50,10 @@ def check(row: dict, s: dict | None, cfg: dict) -> dict:
     tests = {"margin_ok": None if None in (m, m0) else round(m - m0, 2) >= -float(cfg["quality"]["margin_tolerance_pp"]),
              "expenses_ok": None if None in (e, e0) else e > e0,
              "sales_ok": None if g is None else g > 0}
+    debt, tests["debt_ok"] = debt_check(s, float(cfg["quality"].get("small_debt_pct", 5)))
     done = [v for v in tests.values() if v is not None]
     values = {"margin_pct": m, "margin_year_ago_pct": m0, "sales_to_expenses": e, "sales_to_expenses_year_ago": e0,
-              "sales_growth_pct": g, **{k: None if v is None else ("yes" if v else "no") for k, v in tests.items()}}
+              "sales_growth_pct": g, **debt, **{k: None if v is None else ("yes" if v else "no") for k, v in tests.items()}}
     out.update({k: "" if v is None else v for k, v in values.items()})
     out.update(passed=sum(done), checked=len(done), score=f"{sum(done)}/{len(done)}" if done else "no data")
     if len(done) < len(tests):

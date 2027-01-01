@@ -5,6 +5,8 @@ and sends the top 3–5 swing setups (stage-2 uptrend leaders only) with a buy-s
 first target, position size and exit plan. Every pick is logged to a journal and replayed against
 real prices, and `backtest.py` runs the exact same rules over 5 years of history.
 
+How the filters work and how a stock becomes a pick: [SCANNER_LOGIC.md](SCANNER_LOGIC.md).
+
 ## Quick start
 
 ```bash
@@ -244,7 +246,8 @@ Where they show up:
 - **Results calendar** (NSE board meetings with purpose "Financial Results"): a stock whose results
   are due within 14 days is rejected (`earnings_in_hold_window`). Yahoo dates are the fallback.
 - **Quality checks** when a scan finds 2 or more stocks (trade picks and breakout screen together), information only:
-  operating margin same or higher, sales / total expenses higher, and sales higher than the same quarter last year.
+  operating margin same or higher, sales / total expenses higher, sales higher, and sales / debt higher (or almost no debt) than the same quarter last
+  year. Debt is filed twice a year, so after June and December quarters the latest balance sheet is used.
   Financial companies are marked n/a. Saved in `reports/quality_checks.csv`. Settings: `quality` in `config.yaml`.
 - **Results snapshot** for each pick and watchlist stock, information only: latest quarter's revenue
   and net profit, YoY and QoQ growth, operating margin vs a year ago (not shown for banks), filing
