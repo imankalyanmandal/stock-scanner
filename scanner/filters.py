@@ -12,6 +12,7 @@ import math
 import numpy as np
 import pandas as pd
 
+from . import patterns as P
 from .indicators import adx, atr, bb_width, ema, macd, pivot_highs, rsi, sma, supertrend
 
 MIN_BARS = 220  # 200 DMA + a little slope history
@@ -95,7 +96,7 @@ def features(df: pd.DataFrame, cfg: dict, bench_close: pd.Series | None = None) 
         f["bench_ret63"] = b / b.shift(63) - 1
     else:
         f["bench_ret21"] = f["bench_ret63"] = np.nan
-    return f
+    return P.add_columns(f, cfg) if P.settings(cfg)["enabled"] else f
 
 
 def liquidity_requirements(universe: pd.DataFrame, cfg: dict) -> dict[str, tuple[float, float]]:
@@ -226,7 +227,19 @@ def metrics_at(A: dict, i: int, cfg: dict, rs_rank: float | None = None,
 
     setup, info, setup_fail = "none", {}, ""
     bo_day = int(A["bo_day"][i])
-    if bo_day and bo_day <= st["breakout"]["max_day"] and st["breakout"].get("enabled", True):
+    pats = P.settings(cfg)
+    pat = P.match(A, i, cfg) if pats["enabled"] and pats["role"] == "setup" else None
+    if pats["enabled"] and pats["role"] == "confirm" and bo_day \
+            and not P.match(A, i - (bo_day - 1), cfg, back=pats["confirm_bars"]):
+        bo_day = 0              # an ordinary breakout without a chart pattern behind it
+    if pat:
+        bh, bl = A["base_high"][i], A["base_low"][i]
+        setup, level, _ = pat
+        info = {"bo_day": 1, "base_high": level,
+                "contraction": float(A["base_rng10"][i] / (bh - bl)) if bh > bl else 1.0,
+                "setup_vol_ratio": float(A["vol_ratio"][i]), "setup_close_loc": float(A["close_loc"][i]),
+                "setup_low": float(A["low"][i]), "trigger_base": float(A["high"][i])}
+    elif bo_day and bo_day <= st["breakout"]["max_day"] and st["breakout"].get("enabled", True):
         j = i - (bo_day - 1)  # the breakout bar
         bh, bl = A["base_high"][j], A["base_low"][j]
         setup = "breakout"
@@ -260,7 +273,8 @@ def metrics_at(A: dict, i: int, cfg: dict, rs_rank: float | None = None,
     conf_end = max(lo_j, i - w + 1)
     piv = A["high"][lo_j:conf_end][A["pivot"][lo_j:conf_end].astype(bool)]
     levels = np.concatenate([piv, A["high"][max(0, i - w):i]])
-    over = levels[levels > trigger]
+    # a pattern breaks out just under its own rim, so that rim is not overhead resistance
+    over = levels[levels > (max(trigger, pat[2]) if pat else trigger)]
     resistance = float(over.min()) if over.size else None
     room_r = (resistance - trigger) / risk if resistance is not None else math.inf
 
@@ -349,9 +363,10 @@ def evaluate(m: dict, cfg: dict, sector_ctx: dict | None = None,
     # setup quality
     if m["setup"] == "none":
         R.append(f"no_setup{':' + m['setup_fail'] if m.get('setup_fail') else ''}")
-    elif m["setup"] == "breakout":
+    elif m["setup"] == "breakout" or m["setup"] in P.KINDS:
         b = st["breakout"]
-        if m["base_depth_pct"] > b["max_base_depth_pct"]:
+        # a pattern has its own depth rules, so the 20-day base limit is only for plain breakouts
+        if m["setup"] == "breakout" and m["base_depth_pct"] > b["max_base_depth_pct"]:
             R.append("base_too_deep")
         if m["setup_vol_ratio"] < b["min_vol_ratio"]:
             R.append("breakout_low_volume")
@@ -396,7 +411,7 @@ def evaluate(m: dict, cfg: dict, sector_ctx: dict | None = None,
 
     # score (each component 0..1)
     vr = m.get("setup_vol_ratio")
-    if m["setup"] == "breakout":
+    if m["setup"] == "breakout" or m["setup"] in P.KINDS:
         vol_s = _clip01((vr - 1.0) / 1.5)
         tight_s = _clip01((0.8 - m["contraction"]) / 0.5)
     elif m["setup"] == "pullback":

@@ -12,6 +12,7 @@ from pathlib import Path
 import pandas as pd
 
 from .backtest import run_backtest
+from . import combine as CB
 from .config import deep_merge
 from .dips import only_after_joining, run_dips
 from .trade_stats import slot_account
@@ -71,7 +72,7 @@ def run_experiments(cfg: dict, spec: dict, universe: pd.DataFrame | None = None,
     cfg = deep_merge(cfg, {"backtest": {"period": period}})
 
     test_from = pd.Timestamp(spec["test_from"]) if spec.get("test_from") else None
-    breakout, errors = {}, {}
+    breakout, errors, logs = {}, {}, {}
     for name, over in (spec.get("breakout_variants") or {}).items():
         log.info("Breakout variant %s", name)
         try:
@@ -92,6 +93,7 @@ def run_experiments(cfg: dict, spec: dict, universe: pd.DataFrame | None = None,
             errors[name] = f"{type(e).__name__}: {e}"
             continue
         tdf = res.pop("trades_df")
+        logs[name] = tdf
         h1, h2 = _halves(tdf, res["period"])
         done = tdf[tdf["status"].isin(["closed", "open"])] if len(tdf) else tdf
         if len(done) and done["pct_return"].notna().all():
@@ -105,7 +107,11 @@ def run_experiments(cfg: dict, spec: dict, universe: pd.DataFrame | None = None,
                 avg_pct_1st_half=round(float(net[yr < mid].mean()), 2), avg_pct_2nd_half=round(float(net[yr >= mid].mean()), 2),
                 avg_pct_with_open=round(float(net.mean()), 2),
                 avg_pct_by_signal_year={int(k): [round(float(v.mean()), 1), len(v)] for k, v in net.groupby(yr.dt.year)})
-        breakout[name] = {"overrides": over, "period": res["period"], "overall": res["overall"],
+        monthly = None
+        if name in {x for pair in (spec.get("blends") or {}).values() for x in pair} and len(done):
+            monthly = CB.monthly(CB.daily_account(done, prices, vcfg["sizing"]["max_open_positions"], vcfg["exits"]["cost_pct"],
+                                                  cfg["momentum"].get("cash_yield_pct", 0), *res["period"]))
+        breakout[name] = {"equity_monthly": monthly, "overrides": over, "period": res["period"], "overall": res["overall"],
                           "by_setup": res["by_setup"], "first_half": h1, "second_half": h2,
                           "exit_reasons": res["exit_reasons"], "retest": res.get("retest") or {}, "by_year": res["by_year"]}
 
@@ -150,7 +156,21 @@ def run_experiments(cfg: dict, spec: dict, universe: pd.DataFrame | None = None,
                 log.exception("variant %s failed", name)
                 errors[name] = f"{type(e).__name__}: {e}"
 
-    result = {"run_date": date.today().isoformat(), "period_setting": period,
+    curves = {n: x.get("equity_monthly") for g in (breakout, momentum, dips) for n, x in g.items()}
+    blends = {}
+    for name, pair in (spec.get("blends") or {}).items():
+        idle = [x for x in pair if x not in errors and not curves.get(x)]
+        if idle:
+            errors[name] = f"no trades in {', '.join(idle)}"
+            continue
+        try:
+            blends[name] = CB.blend(*(curves[x] for x in pair)) | {"of": list(pair)}
+        except Exception as e:  # noqa: BLE001
+            log.exception("blend %s failed", name)
+            errors[name] = f"{type(e).__name__}: {e}"
+    checks = CB.verdicts(breakout, spec["pass_rule"]) if spec.get("pass_rule") else {}
+    overlap = CB.overlaps(logs, spec["overlap"]) if spec.get("overlap") else {}
+    result = {"blends": blends, "pass_check": checks, "overlap": overlap, "run_date": date.today().isoformat(), "period_setting": period,
               "symbols": len(symbols), "breakout": breakout, "momentum": momentum, "dips": dips, "member_price_coverage_pct": cover,
               "errors": errors}
     d = Path(out_dir or cfg["output"]["dir"])
@@ -207,6 +227,7 @@ def to_markdown(r: dict) -> str:
         L += ["", "Variant settings:", ""]
         L += [f"- **{n}**: `{json.dumps(b['overrides'])}`" for n, b in r["breakout"].items()]
         L.append("")
+    L += CB.to_markdown(r)
     if r.get("member_price_coverage_pct"):
         L += ["Index members with price data, % by year (the rest left the market and is missing): "
               + ", ".join(f"{y}: {v}" for y, v in r["member_price_coverage_pct"].items()), ""]

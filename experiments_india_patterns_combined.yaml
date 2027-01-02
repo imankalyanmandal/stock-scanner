@@ -1,0 +1,64 @@
+# INDIA: chart patterns combined with the existing strategies. Fixed before any result was seen.
+#   Breakout_or_pattern    buy either signal            Breakout_with_pattern  only breakouts that also complete a pattern
+#   Patterns_retest        wait for a retest            Patterns_top50         only the 50 strongest stocks by momentum
+#   Blends put half the money in each strategy. Every swing account has 5 slots of 20%; *_all buys every signal.
+name: india_patterns_combined
+period: 12y
+test_from: "2017-01-02"
+membership:
+  index: data/research/nifty_members/NIFTY500.csv
+  smallcap: data/research/nifty_members/NIFTYSMALLCAP250.csv
+
+breakout_variants:
+  Breakout_15_5: {backtest: {stocks: members}, exits: {mode: fixed, target_pct: 15, stoploss_pct: 5}}
+  Patterns_15_5: {backtest: {stocks: members}, exits: {mode: fixed, target_pct: 15, stoploss_pct: 5}, setups: {breakout: {enabled: false}, patterns: {enabled: true, kinds: [cup, flag, vcp]}}}
+  Breakout_or_pattern_15_5: {backtest: {stocks: members}, exits: {mode: fixed, target_pct: 15, stoploss_pct: 5}, setups: {patterns: {enabled: true, kinds: [cup, flag, vcp]}}}
+  Breakout_with_pattern_15_5: {backtest: {stocks: members}, exits: {mode: fixed, target_pct: 15, stoploss_pct: 5}, setups: {patterns: {enabled: true, role: confirm, kinds: [cup, flag, vcp]}}}
+  Patterns_retest_15_5: {backtest: {stocks: members}, exits: {mode: fixed, target_pct: 15, stoploss_pct: 5}, setups: {breakout: {enabled: false}, patterns: {enabled: true, kinds: [cup, flag, vcp]}}, entry: {mode: retest}}
+  Patterns_top50_15_5: {backtest: {stocks: members}, exits: {mode: fixed, target_pct: 15, stoploss_pct: 5}, setups: {breakout: {enabled: false}, patterns: {enabled: true, kinds: [cup, flag, vcp]}}, rs: {momentum_top_n: 50}}
+  Breakout_15_5_all: {backtest: {stocks: members}, exits: {mode: fixed, target_pct: 15, stoploss_pct: 5}, sizing: {max_open_positions: 1000}, selection: {top_n: 1000, max_per_sector: 1000}}
+  Breakout_or_pattern_15_5_all: {backtest: {stocks: members}, exits: {mode: fixed, target_pct: 15, stoploss_pct: 5}, setups: {patterns: {enabled: true, kinds: [cup, flag, vcp]}}, sizing: {max_open_positions: 1000}, selection: {top_n: 1000, max_per_sector: 1000}}
+  Breakout_with_pattern_15_5_all: {backtest: {stocks: members}, exits: {mode: fixed, target_pct: 15, stoploss_pct: 5}, setups: {patterns: {enabled: true, role: confirm, kinds: [cup, flag, vcp]}}, sizing: {max_open_positions: 1000}, selection: {top_n: 1000, max_per_sector: 1000}}
+  Patterns_retest_15_5_all: {backtest: {stocks: members}, exits: {mode: fixed, target_pct: 15, stoploss_pct: 5}, setups: {breakout: {enabled: false}, patterns: {enabled: true, kinds: [cup, flag, vcp]}}, entry: {mode: retest}, sizing: {max_open_positions: 1000}, selection: {top_n: 1000, max_per_sector: 1000}}
+  Patterns_top50_15_5_all: {backtest: {stocks: members}, exits: {mode: fixed, target_pct: 15, stoploss_pct: 5}, setups: {breakout: {enabled: false}, patterns: {enabled: true, kinds: [cup, flag, vcp]}}, rs: {momentum_top_n: 50}, sizing: {max_open_positions: 1000}, selection: {top_n: 1000, max_per_sector: 1000}}
+  Breakout_50_15: {backtest: {stocks: members}, exits: {mode: fixed, target_pct: 50, stoploss_pct: 15}}
+  Patterns_50_15: {backtest: {stocks: members}, exits: {mode: fixed, target_pct: 50, stoploss_pct: 15}, setups: {breakout: {enabled: false}, patterns: {enabled: true, kinds: [cup, flag, vcp]}}}
+  Breakout_or_pattern_50_15: {backtest: {stocks: members}, exits: {mode: fixed, target_pct: 50, stoploss_pct: 15}, setups: {patterns: {enabled: true, kinds: [cup, flag, vcp]}}}
+  Breakout_with_pattern_50_15: {backtest: {stocks: members}, exits: {mode: fixed, target_pct: 50, stoploss_pct: 15}, setups: {patterns: {enabled: true, role: confirm, kinds: [cup, flag, vcp]}}}
+  Patterns_retest_50_15: {backtest: {stocks: members}, exits: {mode: fixed, target_pct: 50, stoploss_pct: 15}, setups: {breakout: {enabled: false}, patterns: {enabled: true, kinds: [cup, flag, vcp]}}, entry: {mode: retest}}
+  Patterns_top50_50_15: {backtest: {stocks: members}, exits: {mode: fixed, target_pct: 50, stoploss_pct: 15}, setups: {breakout: {enabled: false}, patterns: {enabled: true, kinds: [cup, flag, vcp]}}, rs: {momentum_top_n: 50}}
+  Breakout_50_15_all: {backtest: {stocks: members}, exits: {mode: fixed, target_pct: 50, stoploss_pct: 15}, sizing: {max_open_positions: 1000}, selection: {top_n: 1000, max_per_sector: 1000}}
+  Breakout_or_pattern_50_15_all: {backtest: {stocks: members}, exits: {mode: fixed, target_pct: 50, stoploss_pct: 15}, setups: {patterns: {enabled: true, kinds: [cup, flag, vcp]}}, sizing: {max_open_positions: 1000}, selection: {top_n: 1000, max_per_sector: 1000}}
+  Breakout_with_pattern_50_15_all: {backtest: {stocks: members}, exits: {mode: fixed, target_pct: 50, stoploss_pct: 15}, setups: {patterns: {enabled: true, role: confirm, kinds: [cup, flag, vcp]}}, sizing: {max_open_positions: 1000}, selection: {top_n: 1000, max_per_sector: 1000}}
+  Patterns_retest_50_15_all: {backtest: {stocks: members}, exits: {mode: fixed, target_pct: 50, stoploss_pct: 15}, setups: {breakout: {enabled: false}, patterns: {enabled: true, kinds: [cup, flag, vcp]}}, entry: {mode: retest}, sizing: {max_open_positions: 1000}, selection: {top_n: 1000, max_per_sector: 1000}}
+  Patterns_top50_50_15_all: {backtest: {stocks: members}, exits: {mode: fixed, target_pct: 50, stoploss_pct: 15}, setups: {breakout: {enabled: false}, patterns: {enabled: true, kinds: [cup, flag, vcp]}}, rs: {momentum_top_n: 50}, sizing: {max_open_positions: 1000}, selection: {top_n: 1000, max_per_sector: 1000}}
+
+momentum_variants:
+  Momentum: {momentum: {members_only: true}}
+
+dip_variants:
+  Selective7: {rule: double7, top_momentum: 50, max_rsi2: 5, market_filter: true, members_only: true}
+
+blends:
+  Patterns_15_5_and_Selective7: [Patterns_15_5, Selective7]
+  Patterns_15_5_and_Momentum: [Patterns_15_5, Momentum]
+  Breakout_15_5_and_Selective7: [Breakout_15_5, Selective7]
+  Breakout_15_5_and_Momentum: [Breakout_15_5, Momentum]
+  Patterns_15_5_and_Breakout: [Patterns_15_5, Breakout_15_5]
+  Patterns_50_15_and_Selective7: [Patterns_50_15, Selective7]
+  Patterns_50_15_and_Momentum: [Patterns_50_15, Momentum]
+  Breakout_50_15_and_Selective7: [Breakout_50_15, Selective7]
+  Breakout_50_15_and_Momentum: [Breakout_50_15, Momentum]
+  Patterns_50_15_and_Breakout: [Patterns_50_15, Breakout_50_15]
+
+pass_rule:
+  min_trades: 100
+  pairs:
+    Breakout_or_pattern_15_5_all: Breakout_15_5_all
+    Breakout_with_pattern_15_5_all: Breakout_15_5_all
+    Patterns_retest_15_5_all: Breakout_15_5_all
+    Patterns_top50_15_5_all: Breakout_15_5_all
+    Breakout_or_pattern_50_15_all: Breakout_50_15_all
+    Breakout_with_pattern_50_15_all: Breakout_50_15_all
+    Patterns_retest_50_15_all: Breakout_50_15_all
+    Patterns_top50_50_15_all: Breakout_50_15_all

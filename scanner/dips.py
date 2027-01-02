@@ -123,4 +123,6 @@ def run_dips(feats: dict, cfg: dict, settings: dict, dates_from: pd.Timestamp | 
     return {"overall": trade_stats(t), "first_half": h1, "second_half": h2, "open_at_end": len(held),
             "account": _series_stats(equity), "invested_pct": round(100 * float(np.mean(used)), 1),
             "period": [equity.index[0].date().isoformat(), equity.index[-1].date().isoformat()],
-            "cost_pct": round(side * 200, 3), "settings": s, "trades_df": t}
+            "cost_pct": round(side * 200, 3), "settings": s, "trades_df": t,
+            "equity_monthly": {d.date().isoformat(): round(float(v), 4)
+                               for d, v in equity.groupby(equity.index.to_period("M")).tail(1).items()}}

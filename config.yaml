@@ -104,6 +104,8 @@ setups:
     max_vol_ratio: 1.0        # pullback bars' avg volume vs 50-day avg (volume dry-up)
     min_close_location: 0.6   # reversal day closes in the top 40% of its range
     min_room_r: null          # override gates.min_room_r for pullbacks (null = use the gate)
+  patterns:                   # cup and handle, bull flag, VCP (scanner/patterns.py); thresholds live there
+    enabled: false            # research only until the backtest passes
 
 entry:
   mode: breakout              # breakout = buy the breakout | retest = wait for a retest of the

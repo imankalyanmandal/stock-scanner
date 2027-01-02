@@ -7,19 +7,20 @@ on:
         description: "Variant file to run"
         default: experiments.yaml
         type: choice
-        options: [experiments.yaml, experiments_blend.yaml, experiments_smallcap.yaml, experiments_retest.yaml, experiments_us.yaml, experiments_us_30_15.yaml, experiments_us_published.yaml, experiments_india_double7.yaml, experiments_india_members.yaml, experiments_us_ten_years.yaml, experiments_india_ten_years.yaml, experiments_india_ssrn.yaml, experiments_india_crash.yaml, experiments_india_selective.yaml, experiments_us_selective.yaml, experiments_india_50_15.yaml, experiments_us_50_15.yaml, experiments_india_exit_grid.yaml]
+        options: [experiments.yaml, experiments_blend.yaml, experiments_smallcap.yaml, experiments_retest.yaml, experiments_us.yaml, experiments_us_30_15.yaml, experiments_us_published.yaml, experiments_india_double7.yaml, experiments_india_members.yaml, experiments_us_ten_years.yaml, experiments_india_ten_years.yaml, experiments_india_ssrn.yaml, experiments_india_crash.yaml, experiments_india_selective.yaml, experiments_us_selective.yaml, experiments_india_50_15.yaml, experiments_us_50_15.yaml, experiments_india_exit_grid.yaml, experiments_india_patterns.yaml, experiments_us_patterns.yaml, experiments_india_patterns_combined.yaml, experiments_us_patterns_combined.yaml]
 
 permissions:
   contents: write         # commits the experiments report to reports/
 
 concurrency:
-  group: repo-commits     # don't race the daily scan's commit
+  # on main: don't race the daily scan's commit. On a branch: a queue per spec, so long runs never hold up the scans
+  group: ${{ github.ref_name == 'main' && 'repo-commits' || format('experiments-{0}', inputs.spec) }}
   cancel-in-progress: false
 
 jobs:
   experiments:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -40,5 +41,8 @@ jobs:
           git config user.email "41898294+github-actions[bot]@users.noreply.github.com"
           git add reports
           git diff --cached --quiet || git commit -m "Experiments report $(date -u +%F)"
-          git pull --rebase --autostash origin "$GITHUB_REF_NAME"
-          git push
+          for i in 1 2 3 4 5; do        # another run may push at the same moment
+            git pull --rebase --autostash origin "$GITHUB_REF_NAME" && git push && exit 0
+            sleep $((i * 5))
+          done
+          exit 1

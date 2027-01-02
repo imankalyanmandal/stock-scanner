@@ -177,7 +177,7 @@ def run_backtest(cfg: dict, limit: int | None = None, start: str | None = None,
         for p in picks:
             s = p["symbol"]
             p.update(signal_date=d.date().isoformat(), regime=reg["regime"], size_mult=reg["size_mult"])
-            if mode != "breakout" and p["setup"] == "breakout" \
+            if mode != "breakout" and p["setup"] != "pullback" \
                     and s not in watched and (s, "retest") not in held:
                 watches.append({**RT.new_watch(p["base_high"], p["atr"]), "pick": p})
             if mode != "retest" and (s, "breakout") not in held and has_room():
@@ -222,9 +222,13 @@ def summarize(tdf: pd.DataFrame, cfg: dict) -> dict:
     if tdf.empty:
         return {"overall": {"trades": 0}, "status_counts": {}, "by_setup": {}, "by_regime": {},
                 "by_year": {}, "exit_reasons": {}, "equity": []}
+    # signals that were never bought carry none of these columns
+    tdf = tdf.reindex(columns=list(dict.fromkeys([*tdf.columns, "exit_date", "r_multiple", "pct_return", "risk_pct",
+                                                  "bars_held", "exit_reason"])))
     filled = tdf[tdf["status"].isin(["closed", "open"])].copy()
     closed = tdf[tdf["status"] == "closed"].copy()
-    closed["year"] = closed["exit_date"].str[:4]
+    closed["exit_date"] = closed["exit_date"].astype(object)
+    closed["year"] = [str(x)[:4] for x in closed["exit_date"]]
     risk = cfg["sizing"]["risk_per_trade_pct"]
     eq = closed.sort_values("exit_date")
     w = eq["weight"] if "weight" in eq else 1.0

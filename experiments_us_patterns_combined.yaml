@@ -1,0 +1,41 @@
+# US: chart patterns combined with the existing strategies. Fixed before any result was seen.
+#   Breakout_or_pattern    buy either signal            Breakout_with_pattern  only breakouts that also complete a pattern
+#   Patterns_retest        wait for a retest            Patterns_top50         only the 50 strongest stocks by momentum
+#   Blends put half the money in each strategy. Every swing account has 5 slots of 20%; *_all buys every signal.
+name: us_patterns_combined
+period: 12y
+test_from: "2017-01-02"
+
+breakout_variants:
+  Breakout_30_10: {backtest: {stocks: joined}, exits: {mode: fixed, target_pct: 30, stoploss_pct: 10}}
+  Patterns_30_10: {backtest: {stocks: joined}, exits: {mode: fixed, target_pct: 30, stoploss_pct: 10}, setups: {breakout: {enabled: false}, patterns: {enabled: true, kinds: [cup, flag, vcp]}}}
+  Breakout_or_pattern_30_10: {backtest: {stocks: joined}, exits: {mode: fixed, target_pct: 30, stoploss_pct: 10}, setups: {patterns: {enabled: true, kinds: [cup, flag, vcp]}}}
+  Breakout_with_pattern_30_10: {backtest: {stocks: joined}, exits: {mode: fixed, target_pct: 30, stoploss_pct: 10}, setups: {patterns: {enabled: true, role: confirm, kinds: [cup, flag, vcp]}}}
+  Patterns_retest_30_10: {backtest: {stocks: joined}, exits: {mode: fixed, target_pct: 30, stoploss_pct: 10}, setups: {breakout: {enabled: false}, patterns: {enabled: true, kinds: [cup, flag, vcp]}}, entry: {mode: retest}}
+  Patterns_top50_30_10: {backtest: {stocks: joined}, exits: {mode: fixed, target_pct: 30, stoploss_pct: 10}, setups: {breakout: {enabled: false}, patterns: {enabled: true, kinds: [cup, flag, vcp]}}, rs: {momentum_top_n: 50}}
+  Breakout_30_10_all: {backtest: {stocks: joined}, exits: {mode: fixed, target_pct: 30, stoploss_pct: 10}, sizing: {max_open_positions: 1000}, selection: {top_n: 1000, max_per_sector: 1000}}
+  Breakout_or_pattern_30_10_all: {backtest: {stocks: joined}, exits: {mode: fixed, target_pct: 30, stoploss_pct: 10}, setups: {patterns: {enabled: true, kinds: [cup, flag, vcp]}}, sizing: {max_open_positions: 1000}, selection: {top_n: 1000, max_per_sector: 1000}}
+  Breakout_with_pattern_30_10_all: {backtest: {stocks: joined}, exits: {mode: fixed, target_pct: 30, stoploss_pct: 10}, setups: {patterns: {enabled: true, role: confirm, kinds: [cup, flag, vcp]}}, sizing: {max_open_positions: 1000}, selection: {top_n: 1000, max_per_sector: 1000}}
+  Patterns_retest_30_10_all: {backtest: {stocks: joined}, exits: {mode: fixed, target_pct: 30, stoploss_pct: 10}, setups: {breakout: {enabled: false}, patterns: {enabled: true, kinds: [cup, flag, vcp]}}, entry: {mode: retest}, sizing: {max_open_positions: 1000}, selection: {top_n: 1000, max_per_sector: 1000}}
+  Patterns_top50_30_10_all: {backtest: {stocks: joined}, exits: {mode: fixed, target_pct: 30, stoploss_pct: 10}, setups: {breakout: {enabled: false}, patterns: {enabled: true, kinds: [cup, flag, vcp]}}, rs: {momentum_top_n: 50}, sizing: {max_open_positions: 1000}, selection: {top_n: 1000, max_per_sector: 1000}}
+
+momentum_variants:
+  Momentum: {momentum: {joined_only: true}}
+
+dip_variants:
+  Selective7: {rule: double7, top_momentum: 50, max_rsi2: 5, market_filter: true, joined_only: true}
+
+blends:
+  Patterns_30_10_and_Selective7: [Patterns_30_10, Selective7]
+  Patterns_30_10_and_Momentum: [Patterns_30_10, Momentum]
+  Breakout_30_10_and_Selective7: [Breakout_30_10, Selective7]
+  Breakout_30_10_and_Momentum: [Breakout_30_10, Momentum]
+  Patterns_30_10_and_Breakout: [Patterns_30_10, Breakout_30_10]
+
+pass_rule:
+  min_trades: 100
+  pairs:
+    Breakout_or_pattern_30_10_all: Breakout_30_10_all
+    Breakout_with_pattern_30_10_all: Breakout_30_10_all
+    Patterns_retest_30_10_all: Breakout_30_10_all
+    Patterns_top50_30_10_all: Breakout_30_10_all

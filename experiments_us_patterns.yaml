@@ -1,0 +1,35 @@
+# US: each chart pattern on its own, next to the current breakout. Fixed before any result was seen.
+#   *_all  = every signal is bought (no slot limit): measures the quality of the signal itself
+#   others = a real account with 5 slots of 20%
+# To pass: at least 100 trades, profitable after costs in BOTH halves, and a better average trade than the breakout.
+name: us_patterns
+period: 12y
+test_from: "2017-01-02"
+
+breakout_variants:
+  Breakout_30_10_all: {backtest: {stocks: joined}, exits: {mode: fixed, target_pct: 30, stoploss_pct: 10}, sizing: {max_open_positions: 1000}, selection: {top_n: 1000, max_per_sector: 1000}}
+  Cup_30_10_all: {backtest: {stocks: joined}, exits: {mode: fixed, target_pct: 30, stoploss_pct: 10}, setups: {breakout: {enabled: false}, patterns: {enabled: true, kinds: [cup]}}, sizing: {max_open_positions: 1000}, selection: {top_n: 1000, max_per_sector: 1000}}
+  Flag_30_10_all: {backtest: {stocks: joined}, exits: {mode: fixed, target_pct: 30, stoploss_pct: 10}, setups: {breakout: {enabled: false}, patterns: {enabled: true, kinds: [flag]}}, sizing: {max_open_positions: 1000}, selection: {top_n: 1000, max_per_sector: 1000}}
+  VCP_30_10_all: {backtest: {stocks: joined}, exits: {mode: fixed, target_pct: 30, stoploss_pct: 10}, setups: {breakout: {enabled: false}, patterns: {enabled: true, kinds: [vcp]}}, sizing: {max_open_positions: 1000}, selection: {top_n: 1000, max_per_sector: 1000}}
+  Patterns_30_10_all: {backtest: {stocks: joined}, exits: {mode: fixed, target_pct: 30, stoploss_pct: 10}, setups: {breakout: {enabled: false}, patterns: {enabled: true, kinds: [cup, flag, vcp]}}, sizing: {max_open_positions: 1000}, selection: {top_n: 1000, max_per_sector: 1000}}
+  Breakout_30_10: {backtest: {stocks: joined}, exits: {mode: fixed, target_pct: 30, stoploss_pct: 10}}
+  Cup_30_10: {backtest: {stocks: joined}, exits: {mode: fixed, target_pct: 30, stoploss_pct: 10}, setups: {breakout: {enabled: false}, patterns: {enabled: true, kinds: [cup]}}}
+  Flag_30_10: {backtest: {stocks: joined}, exits: {mode: fixed, target_pct: 30, stoploss_pct: 10}, setups: {breakout: {enabled: false}, patterns: {enabled: true, kinds: [flag]}}}
+  VCP_30_10: {backtest: {stocks: joined}, exits: {mode: fixed, target_pct: 30, stoploss_pct: 10}, setups: {breakout: {enabled: false}, patterns: {enabled: true, kinds: [vcp]}}}
+  Patterns_30_10: {backtest: {stocks: joined}, exits: {mode: fixed, target_pct: 30, stoploss_pct: 10}, setups: {breakout: {enabled: false}, patterns: {enabled: true, kinds: [cup, flag, vcp]}}}
+
+pass_rule:
+  min_trades: 100
+  pairs:
+    Cup_30_10_all: Breakout_30_10_all
+    Flag_30_10_all: Breakout_30_10_all
+    VCP_30_10_all: Breakout_30_10_all
+    Patterns_30_10_all: Breakout_30_10_all
+
+overlap:
+  days: 7
+  pairs:
+    Cup_30_10_all: Breakout_30_10_all
+    Flag_30_10_all: Breakout_30_10_all
+    VCP_30_10_all: Breakout_30_10_all
+    Patterns_30_10_all: Breakout_30_10_all

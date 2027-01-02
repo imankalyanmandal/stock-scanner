@@ -1,0 +1,52 @@
+# INDIA: each chart pattern on its own, next to the current breakout. Fixed before any result was seen.
+#   *_all  = every signal is bought (no slot limit): measures the quality of the signal itself
+#   others = a real account with 5 slots of 20%
+# To pass: at least 100 trades, profitable after costs in BOTH halves, and a better average trade than the breakout.
+name: india_patterns
+period: 12y
+test_from: "2017-01-02"
+membership:
+  index: data/research/nifty_members/NIFTY500.csv
+  smallcap: data/research/nifty_members/NIFTYSMALLCAP250.csv
+
+breakout_variants:
+  Breakout_15_5_all: {backtest: {stocks: members}, exits: {mode: fixed, target_pct: 15, stoploss_pct: 5}, sizing: {max_open_positions: 1000}, selection: {top_n: 1000, max_per_sector: 1000}}
+  Cup_15_5_all: {backtest: {stocks: members}, exits: {mode: fixed, target_pct: 15, stoploss_pct: 5}, setups: {breakout: {enabled: false}, patterns: {enabled: true, kinds: [cup]}}, sizing: {max_open_positions: 1000}, selection: {top_n: 1000, max_per_sector: 1000}}
+  Flag_15_5_all: {backtest: {stocks: members}, exits: {mode: fixed, target_pct: 15, stoploss_pct: 5}, setups: {breakout: {enabled: false}, patterns: {enabled: true, kinds: [flag]}}, sizing: {max_open_positions: 1000}, selection: {top_n: 1000, max_per_sector: 1000}}
+  VCP_15_5_all: {backtest: {stocks: members}, exits: {mode: fixed, target_pct: 15, stoploss_pct: 5}, setups: {breakout: {enabled: false}, patterns: {enabled: true, kinds: [vcp]}}, sizing: {max_open_positions: 1000}, selection: {top_n: 1000, max_per_sector: 1000}}
+  Patterns_15_5_all: {backtest: {stocks: members}, exits: {mode: fixed, target_pct: 15, stoploss_pct: 5}, setups: {breakout: {enabled: false}, patterns: {enabled: true, kinds: [cup, flag, vcp]}}, sizing: {max_open_positions: 1000}, selection: {top_n: 1000, max_per_sector: 1000}}
+  Breakout_15_5: {backtest: {stocks: members}, exits: {mode: fixed, target_pct: 15, stoploss_pct: 5}}
+  Cup_15_5: {backtest: {stocks: members}, exits: {mode: fixed, target_pct: 15, stoploss_pct: 5}, setups: {breakout: {enabled: false}, patterns: {enabled: true, kinds: [cup]}}}
+  Flag_15_5: {backtest: {stocks: members}, exits: {mode: fixed, target_pct: 15, stoploss_pct: 5}, setups: {breakout: {enabled: false}, patterns: {enabled: true, kinds: [flag]}}}
+  VCP_15_5: {backtest: {stocks: members}, exits: {mode: fixed, target_pct: 15, stoploss_pct: 5}, setups: {breakout: {enabled: false}, patterns: {enabled: true, kinds: [vcp]}}}
+  Patterns_15_5: {backtest: {stocks: members}, exits: {mode: fixed, target_pct: 15, stoploss_pct: 5}, setups: {breakout: {enabled: false}, patterns: {enabled: true, kinds: [cup, flag, vcp]}}}
+  Breakout_50_15_all: {backtest: {stocks: members}, exits: {mode: fixed, target_pct: 50, stoploss_pct: 15}, sizing: {max_open_positions: 1000}, selection: {top_n: 1000, max_per_sector: 1000}}
+  Cup_50_15_all: {backtest: {stocks: members}, exits: {mode: fixed, target_pct: 50, stoploss_pct: 15}, setups: {breakout: {enabled: false}, patterns: {enabled: true, kinds: [cup]}}, sizing: {max_open_positions: 1000}, selection: {top_n: 1000, max_per_sector: 1000}}
+  Flag_50_15_all: {backtest: {stocks: members}, exits: {mode: fixed, target_pct: 50, stoploss_pct: 15}, setups: {breakout: {enabled: false}, patterns: {enabled: true, kinds: [flag]}}, sizing: {max_open_positions: 1000}, selection: {top_n: 1000, max_per_sector: 1000}}
+  VCP_50_15_all: {backtest: {stocks: members}, exits: {mode: fixed, target_pct: 50, stoploss_pct: 15}, setups: {breakout: {enabled: false}, patterns: {enabled: true, kinds: [vcp]}}, sizing: {max_open_positions: 1000}, selection: {top_n: 1000, max_per_sector: 1000}}
+  Patterns_50_15_all: {backtest: {stocks: members}, exits: {mode: fixed, target_pct: 50, stoploss_pct: 15}, setups: {breakout: {enabled: false}, patterns: {enabled: true, kinds: [cup, flag, vcp]}}, sizing: {max_open_positions: 1000}, selection: {top_n: 1000, max_per_sector: 1000}}
+  Breakout_50_15: {backtest: {stocks: members}, exits: {mode: fixed, target_pct: 50, stoploss_pct: 15}}
+  Cup_50_15: {backtest: {stocks: members}, exits: {mode: fixed, target_pct: 50, stoploss_pct: 15}, setups: {breakout: {enabled: false}, patterns: {enabled: true, kinds: [cup]}}}
+  Flag_50_15: {backtest: {stocks: members}, exits: {mode: fixed, target_pct: 50, stoploss_pct: 15}, setups: {breakout: {enabled: false}, patterns: {enabled: true, kinds: [flag]}}}
+  VCP_50_15: {backtest: {stocks: members}, exits: {mode: fixed, target_pct: 50, stoploss_pct: 15}, setups: {breakout: {enabled: false}, patterns: {enabled: true, kinds: [vcp]}}}
+  Patterns_50_15: {backtest: {stocks: members}, exits: {mode: fixed, target_pct: 50, stoploss_pct: 15}, setups: {breakout: {enabled: false}, patterns: {enabled: true, kinds: [cup, flag, vcp]}}}
+
+pass_rule:
+  min_trades: 100
+  pairs:
+    Cup_15_5_all: Breakout_15_5_all
+    Flag_15_5_all: Breakout_15_5_all
+    VCP_15_5_all: Breakout_15_5_all
+    Patterns_15_5_all: Breakout_15_5_all
+    Cup_50_15_all: Breakout_50_15_all
+    Flag_50_15_all: Breakout_50_15_all
+    VCP_50_15_all: Breakout_50_15_all
+    Patterns_50_15_all: Breakout_50_15_all
+
+overlap:
+  days: 7
+  pairs:
+    Cup_15_5_all: Breakout_15_5_all
+    Flag_15_5_all: Breakout_15_5_all
+    VCP_15_5_all: Breakout_15_5_all
+    Patterns_15_5_all: Breakout_15_5_all
